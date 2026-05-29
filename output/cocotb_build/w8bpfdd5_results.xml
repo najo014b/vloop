@@ -1,0 +1,8 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1780021809" />
+    <testcase name="fifo_llm_vs_software_test" classname="test_fifo_cocotb" file="C:\Users\narsi\Desktop\proje\v\testbench\test_fifo_cocotb.py" lineno="54" time="0.031552791595458984" sim_time_ns="490.0" ratio_time="15529.529249973553">
+      <failure error_type="AssertionError" error_msg="Scoreboard found 32 mismatches" />
+    </testcase>
+  </testsuite>
+</testsuites>

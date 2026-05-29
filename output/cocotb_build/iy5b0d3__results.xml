@@ -1,0 +1,8 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1780023049" />
+    <testcase name="fifo_llm_vs_software_test" classname="test_fifo_cocotb" file="C:\Users\narsi\Desktop\proje\v\testbench\test_fifo_cocotb.py" lineno="56" time="0.03650641441345215" sim_time_ns="0.0" ratio_time="0.0">
+      <failure error_type="RuntimeError" error_msg="Attempting settings a value during the ReadOnly phase." />
+    </testcase>
+  </testsuite>
+</testsuites>

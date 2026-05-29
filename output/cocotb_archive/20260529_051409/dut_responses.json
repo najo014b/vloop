@@ -1,0 +1,402 @@
+[
+  {
+    "cycle": 0,
+    "empty": 1,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 1,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 2,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 3,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 4,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 5,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 6,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 7,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 8,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 9,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 10,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 11,
+    "empty": 0,
+    "full": 0,
+    "data_read": 1,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 12,
+    "empty": 0,
+    "full": 0,
+    "data_read": 2,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 13,
+    "empty": 0,
+    "full": 0,
+    "data_read": 3,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 14,
+    "empty": 0,
+    "full": 0,
+    "data_read": 4,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 15,
+    "empty": 0,
+    "full": 0,
+    "data_read": 5,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 16,
+    "empty": 0,
+    "full": 0,
+    "data_read": 6,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 17,
+    "empty": 0,
+    "full": 0,
+    "data_read": 7,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 18,
+    "empty": 0,
+    "full": 0,
+    "data_read": 8,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 19,
+    "empty": 0,
+    "full": 0,
+    "data_read": 0,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 20,
+    "empty": 0,
+    "full": 0,
+    "data_read": 255,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 21,
+    "empty": 0,
+    "full": 0,
+    "data_read": 255,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 22,
+    "empty": 0,
+    "full": 0,
+    "data_read": 255,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 23,
+    "empty": 0,
+    "full": 0,
+    "data_read": 255,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 24,
+    "empty": 0,
+    "full": 0,
+    "data_read": 85,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 25,
+    "empty": 0,
+    "full": 0,
+    "data_read": 85,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 26,
+    "empty": 0,
+    "full": 0,
+    "data_read": 85,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 27,
+    "empty": 0,
+    "full": 0,
+    "data_read": 85,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 28,
+    "empty": 0,
+    "full": 0,
+    "data_read": 90,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 29,
+    "empty": 0,
+    "full": 0,
+    "data_read": 90,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 30,
+    "empty": 0,
+    "full": 0,
+    "data_read": 90,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 31,
+    "empty": 0,
+    "full": 0,
+    "data_read": 90,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 32,
+    "empty": 0,
+    "full": 0,
+    "data_read": 95,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 33,
+    "empty": 0,
+    "full": 0,
+    "data_read": 95,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 34,
+    "empty": 0,
+    "full": 0,
+    "data_read": 95,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 35,
+    "empty": 0,
+    "full": 0,
+    "data_read": 95,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 36,
+    "empty": 0,
+    "full": 0,
+    "data_read": 357,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 37,
+    "empty": 0,
+    "full": 0,
+    "data_read": 357,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 38,
+    "empty": 0,
+    "full": 0,
+    "data_read": 357,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 39,
+    "empty": 0,
+    "full": 0,
+    "data_read": 357,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 40,
+    "empty": 0,
+    "full": 0,
+    "data_read": 408,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 41,
+    "empty": 0,
+    "full": 0,
+    "data_read": 408,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 42,
+    "empty": 0,
+    "full": 0,
+    "data_read": 408,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 43,
+    "empty": 0,
+    "full": 0,
+    "data_read": 408,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 44,
+    "empty": 0,
+    "full": 0,
+    "data_read": 459,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 45,
+    "empty": 0,
+    "full": 0,
+    "data_read": 459,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 46,
+    "empty": 0,
+    "full": 0,
+    "data_read": 459,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 47,
+    "empty": 0,
+    "full": 0,
+    "data_read": 459,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 48,
+    "empty": 0,
+    "full": 0,
+    "data_read": 510,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  },
+  {
+    "cycle": 49,
+    "empty": 0,
+    "full": 0,
+    "data_read": 510,
+    "source": "dut",
+    "note": "DUT internal count is not exposed by fifo.vhd"
+  }
+]

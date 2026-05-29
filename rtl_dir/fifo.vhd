@@ -69,6 +69,8 @@ architecture Behavioral of fifo is
 begin
 
 fifo_proc: process(syn_clock)
+    variable do_write : boolean;
+    variable do_read  : boolean;
     begin
         if (syn_clock'event and syn_clock= '1') then
             if syn_reset = '1' then
@@ -79,16 +81,23 @@ fifo_proc: process(syn_clock)
 
 
             else
-                if (write = '1' and full_f = '0') then
+                do_write := write = '1' and full_f = '0';
+                do_read  := read = '1' and empty_f = '0';
+
+                if do_write then
                     r_fifo_data(wr_ptr) <= data_write;
                     wr_ptr <= (wr_ptr + 1) mod f_DEPTH;
-                    count <= count + 1;
                 end if;
 
                 -- READ
-                if (read = '1' and empty_f = '0') then
+                if do_read then
                     data_out_reg <= r_fifo_data(rd_ptr);
                     rd_ptr <= (rd_ptr + 1) mod f_DEPTH;
+                end if;
+
+                if do_write and not do_read then
+                    count <= count + 1;
+                elsif do_read and not do_write then
                     count <= count - 1;
                 end if;
             

@@ -1,0 +1,412 @@
+"""
+main.py - Generate FIFO stimulus with pydantic_ai and run the software model
+Demonstrates: coverplan -> LLM prompt -> stimulus -> software model -> coverage report
+"""
+import argparse
+import os
+import random
+import json
+import subprocess
+import sys
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+load_dotenv(ROOT_DIR / ".env")
+
+from targeter import PartialBinTargeter
+from software_model.software_model import FIFOSoftwareModel
+from rtl_dir.coverplan import evaluate_coverage, fitness_score
+from scoreboard import run_scoreboard, print_report
+from models import FIFOStimulus, FIFOTransaction
+
+
+ROOT_OUTPUT_FILES = (
+    "stim_001.json",
+    "sw_responses.json",
+    "dut_responses.json",
+    "coverage_hits.json",
+    "stim_001_sv.txt",
+)
+
+
+def prepare_run_output_dir(output_dir: Path, run_name: str | None = None) -> Path:
+    output_dir.mkdir(exist_ok=True)
+
+    archive_root = output_dir / "archive"
+    old_files = [output_dir / name for name in ROOT_OUTPUT_FILES if (output_dir / name).exists()]
+    if old_files:
+        archive_dir = archive_root / datetime.now().strftime("%Y%m%d_%H%M%S")
+        archive_dir.mkdir(parents=True, exist_ok=True)
+        for old_file in old_files:
+            shutil.move(str(old_file), str(archive_dir / old_file.name))
+        print(f" Archived previous root outputs to {archive_dir}")
+
+    runs_root = output_dir / "runs"
+    runs_root.mkdir(exist_ok=True)
+    base_name = run_name or datetime.now().strftime("run_%Y%m%d_%H%M%S")
+    run_dir = runs_root / base_name
+    suffix = 1
+    while run_dir.exists():
+        run_dir = runs_root / f"{base_name}_{suffix:02d}"
+        suffix += 1
+    run_dir.mkdir(parents=True)
+
+    (output_dir / "latest_run.txt").write_text(str(run_dir), encoding="utf-8")
+    return run_dir
+
+
+def clone_stimulus(stimulus: FIFOStimulus, stimulus_id: str) -> FIFOStimulus:
+    return FIFOStimulus(
+        stimulus_id=stimulus_id,
+        target_bins=set(stimulus.target_bins),
+        transactions=[txn.model_copy() for txn in stimulus.transactions],
+    )
+
+
+def _subprocess_path_env() -> str:
+    path_parts = [os.environ.get("PATH", "")]
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    if local_app_data:
+        path_parts.extend(
+            [
+                str(Path(local_app_data) / "Microsoft" / "WinGet" / "Packages" / "ghdl.ghdl.ucrt64.mcode_Microsoft.Winget.Source_8wekyb3d8bbwe" / "bin"),
+                str(Path(local_app_data) / "Microsoft" / "WinGet" / "Packages" / "ezwinports.make_Microsoft.Winget.Source_8wekyb3d8bbwe" / "bin"),
+            ]
+        )
+    return os.pathsep.join(path_parts)
+
+
+def run_dut_for_stimulus(stimulus: FIFOStimulus, dut_output_dir: Path) -> tuple[list, list, Path]:
+    dut_output_dir.mkdir(parents=True, exist_ok=True)
+    stimulus_path = dut_output_dir / "candidate_stimulus.json"
+    stimulus_path.write_text(stimulus.model_dump_json(indent=2), encoding="utf-8")
+
+    env = os.environ.copy()
+    env["PATH"] = _subprocess_path_env()
+    env["STIMULUS_JSON"] = str(stimulus_path)
+    env["COCOTB_OUTPUT_DIR"] = str(dut_output_dir)
+
+    completed = subprocess.run(
+        [sys.executable, "-m", "pytest", "testbench/test_fifo_runner.py", "-q"],
+        cwd=ROOT_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+
+    (dut_output_dir / "pytest_stdout.txt").write_text(completed.stdout, encoding="utf-8")
+    (dut_output_dir / "pytest_stderr.txt").write_text(completed.stderr, encoding="utf-8")
+
+    mismatches_path = dut_output_dir / "mismatches.json"
+    dut_responses_path = dut_output_dir / "dut_responses.json"
+    if not mismatches_path.exists():
+        raise RuntimeError(
+            f"Cocotb did not produce mismatches.json for {stimulus.stimulus_id}. "
+            f"pytest exit code={completed.returncode}. See {dut_output_dir}."
+        )
+
+    mismatches = json.loads(mismatches_path.read_text(encoding="utf-8"))
+    dut_responses = []
+    if dut_responses_path.exists():
+        dut_responses = json.loads(dut_responses_path.read_text(encoding="utf-8"))
+
+    return mismatches, dut_responses, dut_output_dir
+
+
+def evaluate_stimulus(
+    stimulus: FIFOStimulus,
+    model: FIFOSoftwareModel,
+    dut_output_dir: Path | None = None,
+):
+    sw_responses = model.run(stimulus)
+    hits = evaluate_coverage(stimulus, sw_responses)
+    score = fitness_score(hits)
+    mismatches = run_scoreboard(stimulus, sw_responses)
+    dut_responses = []
+
+    if dut_output_dir is not None:
+        mismatches, dut_responses, dut_output_dir = run_dut_for_stimulus(stimulus, dut_output_dir)
+
+    fitness = score - min(len(mismatches), 12) * 0.25
+    return score, fitness, hits, mismatches, sw_responses, dut_responses, dut_output_dir
+
+
+def crossover(parent_a: FIFOStimulus, parent_b: FIFOStimulus, stimulus_id: str) -> FIFOStimulus:
+    point = random.randint(1, len(parent_a.transactions) - 2)
+    txns = [
+        *(txn.model_copy() for txn in parent_a.transactions[:point]),
+        *(txn.model_copy() for txn in parent_b.transactions[point:]),
+    ]
+
+    normalized = []
+    for cycle, txn in enumerate(txns):
+        normalized.append(
+            FIFOTransaction(
+                cycle=cycle,
+                syn_reset=1 if cycle == 0 else int(txn.syn_reset),
+                wr_en=int(txn.wr_en),
+                rd_en=int(txn.rd_en),
+                wr_data=int(txn.wr_data) & 0xFFFF,
+            )
+        )
+
+    return FIFOStimulus(
+        stimulus_id=stimulus_id,
+        target_bins=set(parent_a.target_bins) | set(parent_b.target_bins),
+        transactions=normalized,
+    )
+
+
+def mutate(stimulus: FIFOStimulus, mutation_rate: float) -> FIFOStimulus:
+    mutated = clone_stimulus(stimulus, stimulus.stimulus_id)
+
+    for txn in mutated.transactions[1:]:
+        if random.random() >= mutation_rate:
+            continue
+
+        choice = random.choice(("wr_en", "rd_en", "idle", "data"))
+        if choice == "wr_en":
+            txn.wr_en = 1 - int(txn.wr_en)
+        elif choice == "rd_en":
+            txn.rd_en = 1 - int(txn.rd_en)
+        elif choice == "idle":
+            txn.wr_en = 0
+            txn.rd_en = 0
+        else:
+            txn.wr_data = random.choice((0x0000, 0x00FF, random.randint(0, 0xFFFF)))
+
+    mutated.transactions[0].syn_reset = 1
+    return mutated
+
+
+def make_next_population(ranked, population_size: int, generation: int, mutation_rate: float):
+    elite_count = max(1, population_size // 4)
+    elites = [clone_stimulus(item["stimulus"], f"gen{generation:03d}_elite{i:03d}") for i, item in enumerate(ranked[:elite_count])]
+    next_population = elites[:]
+
+    parent_pool = [item["stimulus"] for item in ranked[: max(2, population_size // 2)]]
+    while len(next_population) < population_size:
+        parent_a, parent_b = random.sample(parent_pool, 2)
+        child = crossover(parent_a, parent_b, f"gen{generation:03d}_ga{len(next_population):03d}")
+        next_population.append(mutate(child, mutation_rate))
+
+    return next_population[:population_size]
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate FIFO stimulus with pydantic_ai.")
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="pydantic_ai model name, for example openai:gpt-4.1. Overrides PYDANTIC_AI_MODEL.",
+    )
+    parser.add_argument("--population-size", type=int, default=6, help="Number of stimuli per generation.")
+    parser.add_argument("--generations", type=int, default=100, help="Maximum GA generations.")
+    parser.add_argument("--target-score", type=float, default=12.0, help="Stop when best fitness reaches this score.")
+    parser.add_argument("--mutation-rate", type=float, default=0.08, help="Per-transaction mutation probability.")
+    parser.add_argument("--seed", type=int, default=1, help="Random seed for GA crossover and mutation.")
+    parser.add_argument("--run-name", default=None, help="Optional output/runs folder name for this run.")
+    parser.add_argument("--fifo-depth", type=int, default=32, help="FIFO depth used by the software model.")
+    parser.add_argument(
+        "--dut-mode",
+        choices=("all", "off"),
+        default="all",
+        help="Run every population member through the VHDL DUT with cocotb, or disable DUT execution.",
+    )
+    args = parser.parse_args()
+    if args.population_size < 2:
+        parser.error("--population-size must be at least 2 for crossover")
+    random.seed(args.seed)
+
+    print("=" * 60)
+    print(" FIFO LLM + GA Verification - pydantic_ai Mode")
+    print("=" * 60)
+
+    # Step 1: Read coverplan, show LLM prompt
+    targeter = PartialBinTargeter("output/fifo_coverplan.json", model_name=args.model)
+    print(f" Model: {targeter.model_name}")
+
+    output_dir = Path("output")
+    run_dir = prepare_run_output_dir(output_dir, args.run_name)
+    print(f" Output run directory: {run_dir}")
+
+    # Step 1: Read coverplan, show LLM prompt
+    print("\n[1] LLM Prompt:\n")
+    print(targeter.llm_prompt())
+
+    # Step 2: Generate initial chromosome population with pydantic_ai
+    print(f"\n[2] Generating initial population N={args.population_size}")
+    population = [
+        targeter.generate_targeted_stimulus(f"gen000_llm{i:03d}")
+        for i in range(args.population_size)
+    ]
+
+    # Step 3: GA loop - execute SW and DUT, collect coverage/errors, score, evolve, feedback missed bins
+    model = FIFOSoftwareModel(depth=args.fifo_depth, width=16)
+    best = None
+    best_responses = []
+    best_dut_responses = []
+    best_generation = 0
+    generation_log = []
+
+    for generation in range(args.generations):
+        evaluated = []
+        for stim in population:
+            dut_output_dir = None
+            if args.dut_mode == "all":
+                dut_output_dir = run_dir / "dut" / f"gen{generation:03d}" / stim.stimulus_id
+
+            score, fitness, hits, mismatches, sw_responses, dut_responses, dut_result_dir = evaluate_stimulus(
+                stim,
+                model,
+                dut_output_dir=dut_output_dir,
+            )
+            evaluated.append(
+                {
+                    "stimulus": stim,
+                    "score": score,
+                    "fitness": fitness,
+                    "hits": hits,
+                    "mismatches": mismatches,
+                    "responses": sw_responses,
+                    "dut_responses": dut_responses,
+                    "dut_result_dir": str(dut_result_dir) if dut_result_dir else None,
+                }
+            )
+
+        ranked = sorted(evaluated, key=lambda item: item["fitness"], reverse=True)
+        current_best = ranked[0]
+        if best is None or current_best["fitness"] > best["fitness"]:
+            best = current_best
+            best_responses = current_best["responses"]
+            best_dut_responses = current_best["dut_responses"]
+            best_generation = generation
+
+        missed_bins = {bin_id for bin_id, hit in best["hits"].items() if not hit}
+        generation_log.append(
+            {
+                "generation": generation,
+                "current_best_stimulus": current_best["stimulus"].stimulus_id,
+                "current_best_score": current_best["score"],
+                "current_best_fitness": current_best["fitness"],
+                "current_best_mismatches": len(current_best["mismatches"]),
+                "overall_best_stimulus": best["stimulus"].stimulus_id,
+                "overall_best_score": best["score"],
+                "overall_best_fitness": best["fitness"],
+                "overall_best_mismatches": len(best["mismatches"]),
+                "missed_bins": sorted(missed_bins),
+                "population": [
+                    {
+                        "stimulus_id": item["stimulus"].stimulus_id,
+                        "score": item["score"],
+                        "fitness": item["fitness"],
+                        "mismatches": len(item["mismatches"]),
+                        "dut_result_dir": item["dut_result_dir"],
+                    }
+                    for item in ranked
+                ],
+            }
+        )
+        print(
+            f" Generation {generation:03d}: "
+            f"best={current_best['score']:.0f}/12 dut_mismatches={len(current_best['mismatches'])} "
+            f"overall={best['score']:.0f}/12 overall_dut_mismatches={len(best['mismatches'])} "
+            f"missed={sorted(missed_bins)}"
+        )
+
+        if best["score"] >= args.target_score and len(best["mismatches"]) == 0:
+            print(" Termination: target coverage satisfied")
+            break
+
+        population = make_next_population(ranked, args.population_size, generation + 1, args.mutation_rate)
+
+        if missed_bins:
+            llm_index = len(population) - 1
+            population[llm_index] = targeter.generate_targeted_stimulus(
+                f"gen{generation + 1:03d}_llm_feedback",
+                focus_bins=missed_bins,
+            )
+    else:
+        print(" Termination: generation limit reached")
+
+    stim = clone_stimulus(best["stimulus"], "stim_001")
+    hits = best["hits"]
+    score = best["score"]
+    mismatches = best["mismatches"]
+    sw_responses = best_responses
+    dut_responses = best_dut_responses
+
+    print(f"\n[4] Best Stimulus: {stim.stimulus_id} from generation {best_generation}")
+    print(f" Targets : {sorted(stim.target_bins)}")
+    print(f" Cycles  : {len(stim.transactions)}")
+
+    print("\n[5] Scoreboard:")
+    print_report(mismatches, stim.stimulus_id)
+
+    print(f"\n[6] Coverage Report ({score:.0f}/12 bins):")
+    for bin_id, hit in hits.items():
+        status = "HIT" if hit else "MISS"
+        print(f" {bin_id:4s}: {status}")
+
+    # Step 7: Save outputs
+    with open(run_dir / "stim_001.json", "w") as f:
+        f.write(stim.model_dump_json(indent=2))
+    print(f"\n[7] Saved: {run_dir / 'stim_001.json'}")
+
+    with open(run_dir / "sw_responses.json", "w") as f:
+        json.dump([r.model_dump() for r in sw_responses], f, indent=2)
+    print(f" Saved: {run_dir / 'sw_responses.json'}")
+
+    with open(run_dir / "dut_responses.json", "w") as f:
+        json.dump(dut_responses, f, indent=2)
+    print(f" Saved: {run_dir / 'dut_responses.json'}")
+
+    with open(run_dir / "mismatches.json", "w") as f:
+        json.dump(mismatches, f, indent=2)
+    print(f" Saved: {run_dir / 'mismatches.json'}")
+
+    with open(run_dir / "coverage_hits.json", "w") as f:
+        json.dump(hits, f, indent=2)
+    print(f" Saved: {run_dir / 'coverage_hits.json'}")
+
+    with open(run_dir / "generation_log.json", "w") as f:
+        json.dump(generation_log, f, indent=2)
+    print(f" Saved: {run_dir / 'generation_log.json'}")
+
+    with open(run_dir / "run_config.json", "w") as f:
+        json.dump(
+            {
+                "model": targeter.model_name,
+                "population_size": args.population_size,
+                "generations": args.generations,
+                "target_score": args.target_score,
+                "mutation_rate": args.mutation_rate,
+                "seed": args.seed,
+                "fifo_depth": args.fifo_depth,
+                "dut_mode": args.dut_mode,
+                "best_generation": best_generation,
+                "best_score": score,
+                "best_fitness": best["fitness"],
+                "best_mismatches": len(mismatches),
+            },
+            f,
+            indent=2,
+        )
+    print(f" Saved: {run_dir / 'run_config.json'}")
+
+    sv_file = stim.to_sv_stimulus_file()
+    with open(run_dir / "stim_001_sv.txt", "w") as f:
+        f.write(sv_file)
+    print(f" Saved: {run_dir / 'stim_001_sv.txt'} (SV-compatible signal table)")
+
+    print("\n" + "=" * 60)
+
+
+if __name__ == "__main__":
+    main()
