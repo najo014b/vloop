@@ -355,8 +355,6 @@ def main():
     parser.add_argument("--generations", type=int, default=10000, help="Maximum GA generations (will terminate early if coverage goal met).")
     parser.add_argument("--target-score", type=float, default=12.0, help="Stop when best fitness reaches this score.")
     parser.add_argument("--diversity-threshold", type=float, default=0.08, help="Trigger LLM if population diversity drops below this.")
-    parser.add_argument("--llm-batch-size", type=int, default=10,
-                        help="Stimuli per LLM call (default 10 → 5 calls for N=50).")
     parser.add_argument("--min-hits", type=int, default=3,
                         help="Min clean hits per bin to declare 100%% functional coverage.")
     parser.add_argument("--mutation-rate", type=float, default=0.08, help="Per-transaction mutation probability.")
@@ -392,13 +390,11 @@ def main():
     _init_focus  = set(targeter.selector.select(_init_active))
     print(targeter.llm_prompt(active_bins=_init_active, focus_bins=_init_focus))
 
-    # Step 2: Generate initial population — batch calls (batch_size per API call)
-    print(f"\n[2] Generating initial population N={args.population_size} "
-          f"({args.llm_batch_size} stimuli per LLM call)")
+    # Step 2: Generate initial population — one LLM call returns all N stimuli
+    print(f"\n[2] Generating initial population N={args.population_size} (one LLM call)")
     population = targeter.generate_population(
         args.population_size,
         stimulus_id_prefix="gen000_llm",
-        batch_size=args.llm_batch_size,
     )
     print(f"    Initial population ready: {len(population)} stimuli")
 
@@ -522,7 +518,6 @@ def main():
                 llm_slots,
                 stimulus_id_prefix=f"gen{generation + 1:03d}_feedback",
                 focus_bins=missed_bins,
-                batch_size=min(llm_slots, args.llm_batch_size),
             )
             for i, stim in enumerate(new_stims):
                 population[-(i + 1)] = stim

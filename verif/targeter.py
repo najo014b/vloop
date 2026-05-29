@@ -121,22 +121,33 @@ def _retry_with_exponential_backoff(
             last_error = e
             error_msg = str(e).lower()
             
-            # Check if error is retryable (503 UNAVAILABLE or similar temporary errors)
-            if any(code in error_msg for code in ["503", "unavailable", "high demand", "temporarily", "rate limit", "500", "502"]):
+            # Quota exhausted (daily/monthly hard limit) — retrying will never help
+            if any(s in error_msg for s in ["perday", "per_day", "free_tier", "quota_exceeded",
+                                             "daily", "monthly", "billing"]):
+                raise RuntimeError(
+                    "API quota exhausted (daily/monthly limit reached). "
+                    "Enable billing or wait for the quota window to reset. "
+                    f"Original error: {e}"
+                ) from e
+
+            # Temporary errors — retryable with exponential backoff
+            if any(code in error_msg for code in ["503", "502", "500", "429",
+                                                    "unavailable", "overload",
+                                                    "high demand", "temporarily",
+                                                    "rate limit", "resource_exhausted"]):
                 if attempt < max_retries:
                     print(
                         f"[Retry {attempt + 1}/{max_retries}] "
-                        f"API temporary error (503/overload). "
+                        f"API temporary error ({type(e).__name__}). "
                         f"Waiting {delay:.1f}s before retry..."
                     )
                     time.sleep(delay)
-                    # Exponential backoff with cap
                     delay = min(delay * 1.5, max_delay)
                 else:
-                    print(f"[Retry Failed] Exhausted {max_retries} retries. Giving up.")
+                    print(f"[Retry Failed] Exhausted {max_retries} retries.")
                     break
             else:
-                # Non-retryable error, raise immediately
+                # Non-retryable error (auth, bad request, etc.) — raise immediately
                 raise
     
     # All retries exhausted
@@ -311,56 +322,53 @@ class PartialBinTargeter:
         count: int,
         stimulus_id_prefix: str,
         focus_bins: Set[str] | None = None,
-        batch_size: int = 10,
     ) -> List[FIFOStimulus]:
         """
-        Generate `count` stimuli using ONE LLM call per batch of `batch_size`.
+        Generate `count` stimuli in ONE LLM call.
 
-        e.g. count=50, batch_size=10 → 5 API calls instead of 50.
-        Each call returns a GeneratedFIFOPopulation (list of stimuli).
-        Invalid stimuli are skipped and re-generated via fallback single calls.
+        The batch_agent system prompt says "Return a list of diverse stimuli"
+        and output_type=GeneratedFIFOPopulation enforces the list schema, so
+        one API call is sufficient — no loop needed.
+        Invalid stimuli are skipped and backfilled via single-call fallback.
         """
         target_bins = {b["id"] for b in self.coverplan_data.get("bins", [])}
         results: List[FIFOStimulus] = []
 
-        for batch_start in range(0, count, batch_size):
-            n_this = min(batch_size, count - batch_start)
+        active = self.tracker.active_bins(self.all_bins, threshold=0.6)
+        if focus_bins:
+            forced = [b for b in focus_bins if b not in set(active)]
+            active = forced + active
+        focused = set(self.selector.select(active, focus_override=focus_bins or set()))
 
-            active = self.tracker.active_bins(self.all_bins, threshold=0.6)
-            if focus_bins:
-                forced = [b for b in focus_bins if b not in set(active)]
-                active = forced + active
-            focused = set(self.selector.select(active, focus_override=focus_bins or set()))
+        prompt = f"Generate {count} stimuli.\n" + self.llm_prompt(active_bins=active, focus_bins=focused)
 
-            prompt = f"Generate {n_this} stimuli.\n" + self.llm_prompt(active_bins=active, focus_bins=focused)
+        result = _retry_with_exponential_backoff(
+            self.batch_agent.run_sync,
+            prompt,
+            max_retries=5,
+            initial_delay=2.0,
+        )
+        population = result.output
 
-            result = _retry_with_exponential_backoff(
-                self.batch_agent.run_sync,
-                prompt,
-                max_retries=5,
-                initial_delay=2.0,
-            )
-            population = result.output
+        for i, gen_stim in enumerate(population.stimuli[:count]):
+            sid = f"{stimulus_id_prefix}_{i:03d}"
+            try:
+                self._validate_llm_transactions(gen_stim.transactions)
+                results.append(FIFOStimulus(
+                    stimulus_id=sid,
+                    target_bins=target_bins,
+                    transactions=gen_stim.transactions,
+                ))
+            except ValueError as e:
+                print(f"  [Population] Skipping invalid stimulus {sid}: {e}")
 
-            for i, gen_stim in enumerate(population.stimuli[:n_this]):
-                sid = f"{stimulus_id_prefix}_{batch_start + i:03d}"
-                try:
-                    self._validate_llm_transactions(gen_stim.transactions)
-                    results.append(FIFOStimulus(
-                        stimulus_id=sid,
-                        target_bins=target_bins,
-                        transactions=gen_stim.transactions,
-                    ))
-                except ValueError as e:
-                    print(f"  [Batch] Skipping invalid stimulus {sid}: {e}")
+        print(f"  [Population] {len(population.stimuli)} returned by LLM, {len(results)} valid")
 
-            print(f"  [Batch {batch_start // batch_size + 1}] {len(population.stimuli[:n_this])} stimuli generated, {len(results)} valid so far")
-
-        # Fallback: re-generate any invalid slots with single calls
+        # Backfill any invalid slots with targeted single calls
         while len(results) < count:
             idx = len(results)
             sid = f"{stimulus_id_prefix}_{idx:03d}_retry"
-            print(f"  [Fallback] Single call for missing slot {idx}")
+            print(f"  [Fallback] Generating missing slot {idx}")
             try:
                 results.append(self.generate_targeted_stimulus(sid, focus_bins=focus_bins))
             except Exception as e:
