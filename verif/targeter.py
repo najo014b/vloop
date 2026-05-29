@@ -10,56 +10,76 @@ from pydantic import BaseModel, Field
 from models import FIFOStimulus, FIFOTransaction
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-if str(ROOT_DIR / "rtl_dir") not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR / "rtl_dir"))
+for _p in (ROOT_DIR / "rtl_dir", ROOT_DIR / "verif"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
-try:
-    from coverplan import get_bin_descriptions, get_bin_bug_classes, DEPTH as _PLAN_DEPTH
-    _BIN_DESCS: List[Dict[str, str]] = get_bin_descriptions()
-    _BUG_CLASSES: Dict[str, str] = get_bin_bug_classes()
-except Exception:
-    _BIN_DESCS = []
-    _BUG_CLASSES = {}
-    _PLAN_DEPTH = 32
+_PLAN_FILE = ROOT_DIR / "output" / "fifo_coverplan.json"
 
 
-SYSTEM_PROMPT = f"""
-You generate structured FIFO verification stimulus designed for AGGRESSIVE BUG DETECTION.
+def _load_plan() -> Dict[str, Any]:
+    if _PLAN_FILE.exists():
+        return json.loads(_PLAN_FILE.read_text(encoding="utf-8"))
+    return {"dut": "fifo", "depth": 32, "width": 16, "bins": []}
 
-DUT interface (synchronous, all inputs registered on rising clock edge):
-  syn_reset : 1 bit  — synchronous reset, clears FIFO to empty
-  wr_en     : 1 bit  — write enable
-  rd_en     : 1 bit  — read enable
-  wr_data   : 16 bits — data to write
-FIFO depth = {_PLAN_DEPTH}, width = 16 bits.
 
-Return EXACTLY 50 transactions in the structured output schema.
+_PLAN = _load_plan()
+_DEPTH: int = _PLAN.get("depth", 32)
+_WIDTH: int = _PLAN.get("width", 16)
 
-Hard rules:
-  - cycle runs 0 .. 49 with no gaps
-  - cycle 0 must have syn_reset=1, wr_en=0, rd_en=0
-  - wr_data corner values 0x0000 AND 0x00FF must appear in write transactions
-  - do NOT invent fields outside the schema
+# Per-bin formal specs: id -> {description, pre_cond, operation, bug_class}
+_BIN_SPECS: Dict[str, Dict[str, str]] = {
+    b["id"]: {
+        "description": b.get("description", ""),
+        "pre_cond":    b.get("pre_cond", ""),
+        "operation":   b.get("operation", ""),
+        "bug_class":   b.get("bug_class", ""),
+    }
+    for b in _PLAN.get("bins", [])
+}
 
-Bug-detection strategy — your stimulus MUST include ALL of the following patterns:
-  1. FILL sequence: consecutive wr_en=1 cycles from empty until full (depth={_PLAN_DEPTH})
-  2. OVERFLOW probe: one extra wr_en=1 after FIFO is already full (count must stay at {_PLAN_DEPTH})
-  3. DRAIN sequence: consecutive rd_en=1 cycles until FIFO is empty
-  4. UNDERFLOW probe: one extra rd_en=1 after FIFO is already empty (count must stay at 0)
-  5. SIMULTANEOUS read+write in the mid-fill zone (count stable)
-  6. BOUNDARY transitions: write when count=={_PLAN_DEPTH - 1} (->full) and read when count==1 (->empty)
-  7. RESET mid-burst: assert syn_reset in the middle of a write run, then verify reset took effect
+# ─── Static system prompt (DUT interface + output format rules) ─────────────
 
-Coverage bins to target:
+_SYSTEM_PROMPT = f"""
+You are a hardware verification engineer.  Your job is to generate FIFO stimulus
+designed for aggressive DUT bug detection.
+
+=== DUT INTERFACE ===
+Entity : fifo   (synchronous — all inputs sampled on rising clock edge)
+
+  Inputs:
+    syn_reset  [1-bit]   Synchronous clear (active-high).  Resets FIFO to empty.
+    write      [1-bit]   Write enable.  Stimulus field: wr_en
+    read       [1-bit]   Read  enable.  Stimulus field: rd_en
+    data_write [{_WIDTH}-bit] Write data.  Stimulus field: wr_data  (integer 0–{(1 << _WIDTH) - 1})
+
+  Outputs monitored:
+    data_read  [{_WIDTH}-bit]  Data output of most recent read
+    empty      [1-bit]   1 when FIFO contains 0 entries
+    full       [1-bit]   1 when FIFO contains {_DEPTH} entries
+
+  Parameters: depth = {_DEPTH} words, data width = {_WIDTH} bits
+
+=== REQUIRED OUTPUT FORMAT ===
+Return ONLY this JSON object — no markdown fences, no commentary, nothing else:
+
+{{
+  "transactions": [
+    {{"cycle": 0, "syn_reset": 1, "wr_en": 0, "rd_en": 0, "wr_data": 0}},
+    {{"cycle": 1, "syn_reset": 0, "wr_en": 1, "rd_en": 0, "wr_data": 0}},
+    {{"cycle": 2, "syn_reset": 0, "wr_en": 0, "rd_en": 1, "wr_data": 0}},
+    ...
+    {{"cycle": 49, "syn_reset": 0, "wr_en": 0, "rd_en": 0, "wr_data": 0}}
+  ]
+}}
+
+Hard constraints (violation = rejected output):
+  1. Exactly 50 transactions, cycles 0 through 49, no gaps, in ascending order.
+  2. cycle 0 must have syn_reset=1, wr_en=0, rd_en=0.
+  3. wr_data corner value   0  (=0x0000) must appear in at least one write cycle.
+  4. wr_data corner value 255  (=0x00FF) must appear in at least one write cycle.
+  5. All values are plain integers; wr_data range 0–{(1 << _WIDTH) - 1}.
 """.strip()
-
-for _b in _BIN_DESCS:
-    SYSTEM_PROMPT += f"\n  {_b['id']}: {_b['description']}"
-    _bc = _BUG_CLASSES.get(_b["id"], "")
-    if _bc:
-        SYSTEM_PROMPT += f"  [detects: {_bc}]"
-
-SYSTEM_PROMPT += "\n\nReturn exactly 50 transactions and no explanatory prose."
 
 
 class GeneratedFIFOStimulus(BaseModel):
@@ -67,29 +87,52 @@ class GeneratedFIFOStimulus(BaseModel):
 
 
 class PartialBinTargeter:
-    def __init__(self, coverplan_json_path: str, model_name: str | None = None) -> None:
+    """
+    LLM-driven stimulus generator.
+
+    Internally owns a BinSuccessTracker (persisted to disk) and a BinSelector
+    (round-robin, in-memory per run).  Each call to generate_targeted_stimulus()
+    computes which bins are still below the 60 % clean-hit threshold (active bins),
+    selects a focused batch via round-robin, and builds a tight structured prompt
+    containing only the DUT interface, the active bins with their formal pre/op
+    specs, and the exact JSON format.
+    """
+
+    def __init__(
+        self,
+        coverplan_json_path: str,
+        model_name: str | None = None,
+        tracker_path: Path | None = None,
+        selector_batch_size: int = 4,
+    ) -> None:
+        from bin_tracker import BinSuccessTracker, BinSelector
+
         self.coverplan_json_path = Path(coverplan_json_path)
         self.coverplan_data = self._load_coverplan_json()
         self.model_name = model_name or os.getenv("PYDANTIC_AI_MODEL", "openai:gpt-4.1")
+        self.all_bins: List[str] = [b["id"] for b in self.coverplan_data.get("bins", [])]
+
+        _tracker_file = tracker_path or (ROOT_DIR / "output" / "bin_success_rates.json")
+        self.tracker = BinSuccessTracker(_tracker_file)
+        self.selector = BinSelector(self.all_bins, batch_size=selector_batch_size)
 
         try:
             from pydantic_ai import Agent
         except ImportError as exc:
-            raise RuntimeError(
-                "pydantic-ai is required. Install requirements and configure provider API key."
-            ) from exc
+            raise RuntimeError("pydantic-ai is required.") from exc
 
         try:
             self.agent = Agent(
                 self.model_name,
                 output_type=GeneratedFIFOStimulus,
-                system_prompt=SYSTEM_PROMPT,
+                system_prompt=_SYSTEM_PROMPT,
             )
         except Exception as exc:
             raise RuntimeError(
-                f"Could not initialize pydantic_ai model {self.model_name!r}. "
-                "Check provider package and API key."
+                f"Could not initialise pydantic_ai model {self.model_name!r}: {exc}"
             ) from exc
+
+    # ── data loading ──────────────────────────────────────────────────────────
 
     def _load_coverplan_json(self) -> Dict[str, Any]:
         if self.coverplan_json_path.exists():
@@ -99,51 +142,116 @@ class PartialBinTargeter:
             "bins": [{"id": f"B{i}", "description": f"Coverage bin {i}"} for i in range(1, 13)],
         }
 
-    def llm_prompt(self, focus_bins: Set[str] | None = None) -> str:
-        bins = self.coverplan_data.get("bins", [])
-        lines = ["Generate FIFO stimulus targeting these coverage bins:"]
-        for b in bins:
-            bin_id = b.get("id", "")
-            marker = " [FOCUS — currently uncovered]" if focus_bins and bin_id in focus_bins else ""
-            bug_class = _BUG_CLASSES.get(bin_id, "")
-            bug_hint = f"  (detects: {bug_class})" if bug_class else ""
-            lines.append(f"  {bin_id}: {b.get('description', '')}{marker}{bug_hint}")
-        lines.append("")
-        if focus_bins:
+    # ── prompt builder ────────────────────────────────────────────────────────
+
+    def llm_prompt(
+        self,
+        active_bins: List[str],
+        focus_bins: Set[str],
+    ) -> str:
+        """
+        Build the per-call user prompt.
+
+        active_bins  — bins still below 60 % clean-hit rate (shown in prompt).
+        focus_bins   — subset to mark [FOCUS] (selected by round-robin + override).
+        """
+        lines: List[str] = []
+
+        lines.append("=== ACTIVE COVERAGE BINS FOR THIS STIMULUS ===")
+        if not active_bins:
             lines.append(
-                "PRIORITY — these bins are still uncovered, design your stimulus specifically to hit them: "
-                + ", ".join(sorted(focus_bins))
+                "All bins have reached the 60 % clean-hit threshold. "
+                "Generate a broad stress stimulus covering all FIFO corner cases."
             )
-        lines.append("Return exactly 50 transactions and no explanatory prose.")
+        else:
+            lines.append(
+                f"({len(active_bins)} of {len(self.all_bins)} bins still below "
+                "60 % clean-hit rate — excluded bins are already well-exercised.)"
+            )
+            lines.append("")
+            lines.append(f"  {'ID':<5} {'Description':<55} {'Pre-condition':<20} {'Operation':<25} Notes")
+            lines.append("  " + "-" * 125)
+            for b in active_bins:
+                spec = _BIN_SPECS.get(b, {})
+                focus  = " [FOCUS]" if b in focus_bins else ""
+                pre    = spec.get("pre_cond",  "—")
+                op     = spec.get("operation", "—")
+                desc   = spec.get("description", "")[:54]
+                bug    = spec.get("bug_class", "")
+                bug_s  = f"detects:{bug}" if bug else ""
+                lines.append(f"  {b:<5}{focus:<9} {desc:<55} {pre:<20} {op:<25} {bug_s}")
+
+        lines.append("")
+        focused_active = focus_bins & set(active_bins)
+        if focused_active:
+            lines.append(
+                "PRIORITY — design burst/boundary sequences specifically to trigger: "
+                + ", ".join(sorted(focused_active))
+            )
+        lines.append(
+            "Generate exactly 50 transactions as defined in the system prompt."
+        )
         return "\n".join(lines)
+
+    # ── tracker interface ─────────────────────────────────────────────────────
+
+    def record_evaluation(
+        self,
+        hits: Dict[str, bool],
+        mismatches: List[Any],
+    ) -> None:
+        """Call once per evaluated stimulus to update success-rate statistics."""
+        self.tracker.record_evaluation(hits, mismatches)
+
+    def save_tracker(self) -> None:
+        """Persist success-rate statistics to disk."""
+        self.tracker.save()
+
+    # ── validation ────────────────────────────────────────────────────────────
 
     def _validate_llm_transactions(self, transactions: List[FIFOTransaction]) -> None:
         cycles = [txn.cycle for txn in transactions]
         if cycles != list(range(50)):
-            raise ValueError(f"Invalid cycles from LLM: expected 0..49, got {cycles}")
-
+            raise ValueError(f"Invalid cycle sequence: expected 0..49, got {cycles}")
         if transactions[0].syn_reset != 1:
-            raise ValueError("LLM stimulus: cycle 0 must assert syn_reset=1")
-
-        wr_values = {txn.wr_data for txn in transactions if txn.wr_en == 1}
-        missing = {0x0000, 0x00FF} - wr_values
+            raise ValueError("cycle 0 must assert syn_reset=1")
+        wr_vals = {txn.wr_data for txn in transactions if txn.wr_en == 1}
+        missing = {0x0000, 0x00FF} - wr_vals
         if missing:
-            formatted = ", ".join(f"0x{v:04X}" for v in sorted(missing))
-            raise ValueError(f"LLM stimulus missing required wr_data corners: {formatted}")
+            raise ValueError(
+                "Missing required wr_data corners: "
+                + ", ".join(f"0x{v:04X}" for v in sorted(missing))
+            )
+
+    # ── generation ────────────────────────────────────────────────────────────
 
     def generate_targeted_stimulus(
         self,
         stimulus_id: str,
         focus_bins: Set[str] | None = None,
     ) -> FIFOStimulus:
-        target_bins: Set[str] = {b["id"] for b in self.coverplan_data.get("bins", [])}
+        """
+        Generate one stimulus.
 
-        result = self.agent.run_sync(self.llm_prompt(focus_bins=focus_bins))
+        active_bins  = all bins below 60 % success rate (from tracker)
+        focused_bins = round-robin batch, with caller focus_bins always pinned first
+        """
+        active = self.tracker.active_bins(self.all_bins, threshold=0.6)
+
+        # Caller-forced bins always shown, even if they somehow hit the threshold
+        if focus_bins:
+            forced_extra = [b for b in focus_bins if b not in set(active)]
+            active = forced_extra + active
+
+        focused = set(self.selector.select(active, focus_override=focus_bins or set()))
+
+        prompt = self.llm_prompt(active_bins=active, focus_bins=focused)
+        result = self.agent.run_sync(prompt)
         generated = result.output
         self._validate_llm_transactions(generated.transactions)
 
         return FIFOStimulus(
             stimulus_id=stimulus_id,
-            target_bins=target_bins,
+            target_bins={b["id"] for b in self.coverplan_data.get("bins", [])},
             transactions=generated.transactions,
         )

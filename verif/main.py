@@ -332,9 +332,11 @@ def main():
     run_dir = prepare_run_output_dir(output_dir, args.run_name)
     print(f" Output run directory: {run_dir}")
 
-    # Step 1: Read coverplan, show LLM prompt
-    print("\n[1] LLM Prompt:\n")
-    print(targeter.llm_prompt())
+    # Step 1: Show initial LLM prompt (active bins at run start)
+    print("\n[1] Initial LLM Prompt:\n")
+    _init_active = targeter.tracker.active_bins(targeter.all_bins)
+    _init_focus  = set(targeter.selector.select(_init_active))
+    print(targeter.llm_prompt(active_bins=_init_active, focus_bins=_init_focus))
 
     # Step 2: Generate initial chromosome population with pydantic_ai
     print(f"\n[2] Generating initial population N={args.population_size}")
@@ -363,6 +365,7 @@ def main():
                 model,
                 dut_output_dir=dut_output_dir,
             )
+            targeter.record_evaluation(hits, mismatches)
             evaluated.append(
                 {
                     "stimulus": stim,
@@ -385,6 +388,8 @@ def main():
             best_generation = generation
 
         missed_bins = {bin_id for bin_id, hit in best["hits"].items() if not hit}
+        active_bins = targeter.tracker.active_bins(targeter.all_bins)
+        skipped_bins = [b for b in targeter.all_bins if b not in active_bins]
         generation_log.append(
             {
                 "generation": generation,
@@ -397,6 +402,12 @@ def main():
                 "overall_best_fitness": best["fitness"],
                 "overall_best_mismatches": len(best["mismatches"]),
                 "missed_bins": sorted(missed_bins),
+                "active_bins": sorted(active_bins),
+                "skipped_bins": sorted(skipped_bins),
+                "bin_success_rates": {
+                    b: round(targeter.tracker.success_rate(b), 3)
+                    for b in targeter.all_bins
+                },
                 "population": [
                     {
                         "stimulus_id": item["stimulus"].stimulus_id,
@@ -413,7 +424,8 @@ def main():
             f" Generation {generation:03d}: "
             f"best={current_best['score']:.0f}/12 dut_mismatches={len(current_best['mismatches'])} "
             f"overall={best['score']:.0f}/12 overall_dut_mismatches={len(best['mismatches'])} "
-            f"missed={sorted(missed_bins)}"
+            f"missed={sorted(missed_bins)} "
+            f"active={len(active_bins)}/skip={len(skipped_bins)}"
         )
 
         if best["score"] >= args.target_score and len(best["mismatches"]) == 0:
@@ -475,6 +487,17 @@ def main():
     with open(run_dir / "generation_log.json", "w") as f:
         json.dump(generation_log, f, indent=2)
     print(f" Saved: {run_dir / 'generation_log.json'}")
+
+    targeter.save_tracker()
+    with open(run_dir / "bin_success_rates.json", "w") as f:
+        json.dump(targeter.tracker.get_stats(), f, indent=2)
+    print(f" Saved: {run_dir / 'bin_success_rates.json'} (bin clean-hit rates)")
+
+    print("\n[Bin Success Rates]")
+    for b in targeter.all_bins:
+        rate = targeter.tracker.success_rate(b)
+        status = "SKIP (>=60%)" if rate >= 0.6 else "active"
+        print(f"  {b:<4}: {rate:.0%}  {status}")
 
     with open(run_dir / "run_config.json", "w") as f:
         json.dump(
