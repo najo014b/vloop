@@ -1,0 +1,28 @@
+[
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 37,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 37,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 42,
+    "inferred_count": 32,
+    "dut_full": 0,
+    "expected_full": 1
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 42,
+    "dut": 0,
+    "sw": 1
+  }
+]

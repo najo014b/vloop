@@ -1,0 +1,65 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____________________ test_fifo_vhdl_with_saved_stimulus ______________________
+
+    def test_fifo_vhdl_with_saved_stimulus():
+        stimulus_json = os.getenv("STIMULUS_JSON")
+        latest_run_file = ROOT_DIR / "output" / "latest_run.txt"
+    
+        if stimulus_json is None and latest_run_file.exists():
+            run_dir = Path(latest_run_file.read_text(encoding="utf-8").strip())
+            if not run_dir.is_absolute():
+                run_dir = ROOT_DIR / run_dir
+            latest_stimulus = run_dir / "stim_001.json"
+            if latest_stimulus.exists():
+                stimulus_json = str(latest_stimulus)
+    
+        if stimulus_json is None:
+            stimulus_json = str(ROOT_DIR / "output" / "stim_001.json")
+    
+        if not Path(stimulus_json).exists():
+            raise FileNotFoundError(
+                f"Stimulus file not found: {stimulus_json}. "
+                "Run verif/main.py first or set STIMULUS_JSON."
+            )
+    
+        source_stimulus = Path(stimulus_json).resolve()
+        stimulus_text = source_stimulus.read_text(encoding="utf-8")
+        cocotb_output_dir = _prepare_cocotb_output_dir()
+        stable_stimulus = cocotb_output_dir / "input_stimulus.json"
+        stable_stimulus.write_text(stimulus_text, encoding="utf-8")
+    
+        pythonpath = os.pathsep.join(
+            [
+                str(ROOT_DIR / "testbench"),
+                str(ROOT_DIR / "verif"),
+                str(ROOT_DIR / "software_model"),
+                str(ROOT_DIR / "rtl_dir"),
+            ]
+        )
+    
+        extra_env = {
+            "PYTHONPATH": pythonpath + os.pathsep + os.getenv("PYTHONPATH", ""),
+            "STIMULUS_JSON": str(stable_stimulus),
+            "COCOTB_OUTPUT_DIR": str(cocotb_output_dir),
+        }
+    
+>       run(
+            vhdl_sources=[str(ROOT_DIR / "rtl_dir" / "fifo.vhd")],
+            toplevel="fifo",
+            module="test_fifo_cocotb",
+            simulator="ghdl",
+            sim_build=str(ROOT_DIR / "output" / "cocotb_build"),
+            extra_env=extra_env,
+        )
+E       SystemExit: Process ghdl terminated with error 1
+
+testbench\test_fifo_runner.py:86: SystemExit
+------------------------------ Captured log call ------------------------------
+INFO     cocotb:simulator.py:295 Running command: ghdl -i --work=fifo C:\Users\narsi\Desktop\proje\v\rtl_dir\fifo.vhd
+INFO     cocotb:simulator.py:295 Running command: ghdl -m --work=fifo fifo
+INFO     cocotb:simulator.py:295 Running command: ghdl -r --work=fifo fifo --vpi=C:\Users\narsi\miniconda3\Lib\site-packages\cocotb\libs\cocotbvpi_ghdl.dll
+ERROR    cocotb:simulator.py:266 C:\Users\narsi\AppData\Local\Microsoft\WinGet\Packages\ghdl.ghdl.ucrt64.mcode_Microsoft.Winget.Source_8wekyb3d8bbwe\bin\ghdl.exe:error: cannot find entity or configuration fifo
+=========================== short test summary info ===========================
+FAILED testbench/test_fifo_runner.py::test_fifo_vhdl_with_saved_stimulus - Sy...
+1 failed in 0.60s

@@ -1,0 +1,24 @@
+[
+  {
+    "bin": "B7",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty cleared unexpectedly after underflow attempt",
+    "cycle": 1,
+    "dut_empty": 0
+  },
+  {
+    "bin": "B6",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full cleared unexpectedly after overflow attempt",
+    "cycle": 39,
+    "dut_full": 0
+  },
+  {
+    "bin": "B5",
+    "type": "post_assert_fail",
+    "msg": "simultaneous read+write changed count unexpectedly",
+    "pre_count": 0,
+    "post_count": 1,
+    "cycle": 1
+  }
+]

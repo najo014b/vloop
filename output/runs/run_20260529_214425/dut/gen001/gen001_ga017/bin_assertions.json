@@ -1,0 +1,9 @@
+[
+  {
+    "bin": "B6",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full cleared unexpectedly after overflow attempt",
+    "cycle": 35,
+    "dut_full": 0
+  }
+]

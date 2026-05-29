@@ -1,0 +1,74 @@
+[
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 33,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 33,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 37,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 37,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 40,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 40,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 45,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 45,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 49,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 49,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "bin": "B7",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty cleared unexpectedly after underflow attempt",
+    "cycle": 1,
+    "dut_empty": 0
+  }
+]

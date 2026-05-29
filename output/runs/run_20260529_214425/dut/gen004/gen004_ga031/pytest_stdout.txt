@@ -1,0 +1,100 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____________________ test_fifo_vhdl_with_saved_stimulus ______________________
+
+    def test_fifo_vhdl_with_saved_stimulus():
+        stimulus_json = os.getenv("STIMULUS_JSON")
+        latest_run_file = ROOT_DIR / "output" / "latest_run.txt"
+    
+        if stimulus_json is None and latest_run_file.exists():
+            run_dir = Path(latest_run_file.read_text(encoding="utf-8").strip())
+            if not run_dir.is_absolute():
+                run_dir = ROOT_DIR / run_dir
+            latest_stimulus = run_dir / "stim_001.json"
+            if latest_stimulus.exists():
+                stimulus_json = str(latest_stimulus)
+    
+        if stimulus_json is None:
+            stimulus_json = str(ROOT_DIR / "output" / "stim_001.json")
+    
+        if not Path(stimulus_json).exists():
+            raise FileNotFoundError(
+                f"Stimulus file not found: {stimulus_json}. "
+                "Run verif/main.py first or set STIMULUS_JSON."
+            )
+    
+        source_stimulus = Path(stimulus_json).resolve()
+        stimulus_text = source_stimulus.read_text(encoding="utf-8")
+        cocotb_output_dir = _prepare_cocotb_output_dir()
+        stable_stimulus = cocotb_output_dir / "input_stimulus.json"
+        stable_stimulus.write_text(stimulus_text, encoding="utf-8")
+    
+        pythonpath = os.pathsep.join(
+            [
+                str(ROOT_DIR / "testbench"),
+                str(ROOT_DIR / "verif"),
+                str(ROOT_DIR / "software_model"),
+                str(ROOT_DIR / "rtl_dir"),
+            ]
+        )
+    
+        extra_env = {
+            "PYTHONPATH": pythonpath + os.pathsep + os.getenv("PYTHONPATH", ""),
+            "STIMULUS_JSON": str(stable_stimulus),
+            "COCOTB_OUTPUT_DIR": str(cocotb_output_dir),
+        }
+    
+>       run(
+            vhdl_sources=[str(ROOT_DIR / "rtl_dir" / "fifo.vhd")],
+            toplevel="fifo",
+            module="test_fifo_cocotb",
+            simulator="ghdl",
+            sim_build=str(ROOT_DIR / "output" / "cocotb_build"),
+            extra_env=extra_env,
+        )
+E       SystemExit: FAILED 1 tests.
+
+testbench\test_fifo_runner.py:86: SystemExit
+------------------------------ Captured log call ------------------------------
+INFO     cocotb:simulator.py:295 Running command: ghdl -i --work=fifo C:\Users\narsi\Desktop\proje\v\rtl_dir\fifo.vhd
+INFO     cocotb:simulator.py:295 Running command: ghdl -m --work=fifo fifo
+INFO     cocotb:simulator.py:295 Running command: ghdl -r --work=fifo fifo --vpi=C:\Users\narsi\miniconda3\envs\lenv\Lib\site-packages\cocotb\libs\cocotbvpi_ghdl.dll
+ERROR    cocotb:simulator.py:266 loading VPI module 'C:\Users\narsi\miniconda3\envs\lenv\Lib\site-packages\cocotb\libs\cocotbvpi_ghdl.dll'
+INFO     cocotb:simulator.py:266      -.--ns INFO     gpi                                ..mbed\gpi_embed.cpp:94   in _embed_init_python              Using Python 3.10.11 interpreter at C:\Users\narsi\miniconda3\envs\lenv\python.exe
+INFO     cocotb:simulator.py:266      -.--ns ERROR    gpi                                ..mbed\gpi_embed.cpp:155  in _embed_init_python              Unexpected sys.executable value (expected 'C:\Users\narsi\miniconda3\envs\lenv\python.exe', got 'C:\Users\narsi\AppData\Local\Microsoft\WinGet\Packages\ghdl.ghdl.ucrt64.mcode_Microsoft.Winget.Source_8wekyb3d8bbwe\bin\ghdl.exe')
+ERROR    cocotb:simulator.py:266 VPI module loaded!
+INFO     cocotb:simulator.py:266      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb                             Running on GHDL version 6.0.0 (6.0.0.r0.ge589c698c.dirty) [Dunoon edition]
+INFO     cocotb:simulator.py:266      0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb                             Seeding Python random module with 1780084995
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from C:\Users\narsi\miniconda3\envs\lenv\lib\site-packages\cocotb
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb                             Running tests
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb.regression                  running test_fifo_cocotb.fifo_llm_vs_software_test (1/1)
+INFO     cocotb:simulator.py:266      0.00ns WARNING  py.warnings                        C:\Users\narsi\Desktop\proje\v\testbench\test_fifo_cocotb.py:182: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+INFO     cocotb:simulator.py:266                                                           cocotb.start_soon(Clock(dut.syn_clock, 10, units="ns").start())
+INFO     cocotb:simulator.py:266   FAIL: 6 violation(s) for gen004_ga031
+INFO     cocotb:simulator.py:266     [ 3x] dut_full_inferred_violation
+INFO     cocotb:simulator.py:266     [ 3x] full_mismatch
+INFO     cocotb:simulator.py:266          {'type': 'dut_full_inferred_violation', 'cycle': 36, 'inferred_count': 31, 'dut_full': 1, 'expected_full': 0}
+INFO     cocotb:simulator.py:266          {'type': 'full_mismatch', 'cycle': 36, 'dut': 1, 'sw': 0}
+INFO     cocotb:simulator.py:266          {'type': 'dut_full_inferred_violation', 'cycle': 38, 'inferred_count': 32, 'dut_full': 0, 'expected_full': 1}
+INFO     cocotb:simulator.py:266          {'type': 'full_mismatch', 'cycle': 38, 'dut': 0, 'sw': 1}
+INFO     cocotb:simulator.py:266          {'type': 'dut_full_inferred_violation', 'cycle': 40, 'inferred_count': 32, 'dut_full': 0, 'expected_full': 1}
+INFO     cocotb:simulator.py:266          {'type': 'full_mismatch', 'cycle': 40, 'dut': 0, 'sw': 1}
+INFO     cocotb:simulator.py:266    495.00ns WARNING  ..e_test.fifo_llm_vs_software_test Found 6 violation(s): 6 scoreboard, 0 bin assertions
+INFO     cocotb:simulator.py:266                                                         Traceback (most recent call last):
+INFO     cocotb:simulator.py:266                                                           File "C:\Users\narsi\Desktop\proje\v\testbench\test_fifo_cocotb.py", line 278, in fifo_llm_vs_software_test
+INFO     cocotb:simulator.py:266                                                             raise AssertionError(
+INFO     cocotb:simulator.py:266                                                         AssertionError: Found 6 violation(s): 6 scoreboard, 0 bin assertions
+INFO     cocotb:simulator.py:266    495.00ns WARNING  cocotb.regression                  test_fifo_cocotb.fifo_llm_vs_software_test failed
+INFO     cocotb:simulator.py:266    495.00ns INFO     cocotb.regression                  ****************************************************************************************************
+INFO     cocotb:simulator.py:266                                                         ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+INFO     cocotb:simulator.py:266                                                         ****************************************************************************************************
+INFO     cocotb:simulator.py:266                                                         ** test_fifo_cocotb.fifo_llm_vs_software_test   FAIL         495.00           0.05      10636.12  **
+INFO     cocotb:simulator.py:266                                                         ****************************************************************************************************
+INFO     cocotb:simulator.py:266                                                         ** TESTS=1 PASS=0 FAIL=1 SKIP=0                              495.00           0.06       8166.77  **
+INFO     cocotb:simulator.py:266                                                         ****************************************************************************************************
+ERROR    cocotb:simulator.py:217 Failed: test_fifo_cocotb::fifo_llm_vs_software_test
+=========================== short test summary info ===========================
+FAILED testbench/test_fifo_runner.py::test_fifo_vhdl_with_saved_stimulus - Sy...
+1 failed in 3.12s

@@ -1,0 +1,26 @@
+[
+  {
+    "bin": "B4",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty not set after read-to-empty",
+    "cycle": 4,
+    "dut_empty": 0,
+    "inferred_count": 1
+  },
+  {
+    "bin": "B4",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty not set after read-to-empty",
+    "cycle": 7,
+    "dut_empty": 0,
+    "inferred_count": 1
+  },
+  {
+    "bin": "B4",
+    "type": "post_assert_fail",
+    "msg": "read-to-empty did not set empty flag",
+    "pre_count": 1,
+    "post_empty": 0,
+    "cycle": 4
+  }
+]

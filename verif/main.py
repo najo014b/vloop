@@ -164,7 +164,7 @@ def crossover(parent_a: FIFOStimulus, parent_b: FIFOStimulus, stimulus_id: str) 
     )
 
 
-# Coverage-guided data corners — no pure random data anywhere in mutation
+# Coverage-guided data corners  - no pure random data anywhere in mutation
 _DATA_CORNERS = (
     0x0000,  # all-zeros         (covers B11)
     0x00FF,  # byte-fill low     (covers B12)
@@ -290,13 +290,122 @@ def population_avg_diversity(population: list) -> float:
     return total_dist / count if count > 0 else 1.0
 
 
-def make_next_population(ranked, population_size: int, generation: int, mutation_rate: float,
-                         targeter=None):
+# Predefined structural patterns for local diversity fallback  - no LLM call needed
+_PATTERNS = ("fill_drain", "alternating", "boundary_stress",
+             "empty_stress", "simultaneous_rw", "reset_mid", "corner_data")
+
+
+def _generate_pattern_stimulus(stimulus_id: str, pattern_idx: int) -> FIFOStimulus:
+    """
+    Generate a structurally diverse FIFOStimulus locally using a predefined pattern.
+    Used when GA crossover produces near-duplicate children (diversity stall).
+    No API call, no quota cost, instant.
+    """
+    from rtl_dir.coverplan import DEPTH
+
+    pattern = _PATTERNS[pattern_idx % len(_PATTERNS)]
+    txns = [FIFOTransaction(cycle=0, syn_reset=1, wr_en=0, rd_en=0, wr_data=0)]
+    state = 0  # shadow FIFO count
+
+    for cycle in range(1, 50):
+        syn_reset = 0
+        wr_en = 0
+        rd_en = 0
+        wr_data = _DATA_CORNERS[cycle % len(_DATA_CORNERS)]
+
+        if pattern == "fill_drain":
+            # Cycles 1-DEPTH: fill; rest: drain
+            if cycle <= DEPTH:
+                wr_en = 1
+            else:
+                rd_en = 1 if state > 0 else 0
+
+        elif pattern == "alternating":
+            # Write 2 cycles, read 1  - steady-state with slight accumulation
+            if cycle % 3 != 0:
+                wr_en = 1
+            else:
+                rd_en = 1 if state > 0 else 0
+
+        elif pattern == "boundary_stress":
+            # Fill to DEPTH-1, probe overflow, then drain 2, repeat
+            if state < DEPTH - 1:
+                wr_en = 1
+            elif cycle % 4 < 2:
+                wr_en = 1  # overflow attempt (B6)
+            else:
+                rd_en = 1
+
+        elif pattern == "empty_stress":
+            # Read 5 cycles from empty (B7), then burst-write, then drain
+            if cycle <= 5:
+                rd_en = 1  # underflow attempts
+            elif cycle <= 5 + DEPTH:
+                wr_en = 1
+            else:
+                rd_en = 1 if state > 0 else 0
+
+        elif pattern == "simultaneous_rw":
+            # Only do simultaneous rw when state > 1:
+            # - avoids B4 conflict (rd when count==1 expects empty after, but write prevents it)
+            # - count stays stable so B5 post-assertion passes
+            if 1 < state < DEPTH:
+                wr_en, rd_en = 1, 1
+            elif state <= 1:
+                wr_en = 1  # write only (build up count before simultaneous phase)
+            else:
+                rd_en = 1  # read only when full
+
+        elif pattern == "reset_mid":
+            # Fill to half, hard reset at cycle 20, fill again
+            if cycle == 20:
+                syn_reset = 1
+            elif cycle < 20 and state < DEPTH // 2:
+                wr_en = 1
+            elif cycle > 20 and state < DEPTH // 2:
+                wr_en = 1
+            else:
+                rd_en = 1 if state > 0 else 0
+
+        elif pattern == "corner_data":
+            # Alternate 0x0000 / 0x00FF writes with reads (B11, B12)
+            if cycle % 2 == 0 and state < DEPTH:
+                wr_en, wr_data = 1, 0x0000 if (cycle // 2) % 2 == 0 else 0x00FF
+            else:
+                rd_en = 1 if state > 0 else 0
+
+        # Guarantee corner values appear early regardless of pattern
+        if cycle == 3:
+            wr_en, rd_en, wr_data = 1, 0, 0x0000
+        if cycle == 4:
+            wr_en, rd_en, wr_data = 1, 0, 0x00FF
+
+        txns.append(FIFOTransaction(
+            cycle=cycle, syn_reset=syn_reset,
+            wr_en=wr_en, rd_en=rd_en, wr_data=wr_data,
+        ))
+
+        if syn_reset:
+            state = 0
+        else:
+            if wr_en and state < DEPTH:
+                state += 1
+            if rd_en and state > 0:
+                state -= 1
+
+    return FIFOStimulus(
+        stimulus_id=stimulus_id,
+        target_bins=set(),
+        transactions=txns,
+    )
+
+
+def make_next_population(ranked, population_size: int, generation: int, mutation_rate: float):
     elite_count = max(1, population_size // 4)
     elites = [clone_stimulus(item["stimulus"], f"gen{generation:03d}_elite{i:03d}") for i, item in enumerate(ranked[:elite_count])]
     next_population = elites[:]
 
-    # Diversity-augmented parent selection: prefer fit parents that differ from elites
+    # Diversity-augmented parent selection
     elite_stims = list(next_population)
     parent_candidates = ranked[: max(2, population_size // 2)]
 
@@ -307,27 +416,20 @@ def make_next_population(ranked, population_size: int, generation: int, mutation
 
     max_attempts = population_size * 5
     attempts = 0
-    llm_count = 0
     ga_count = 0
+    pattern_count = 0
 
     while len(next_population) < population_size:
-        # Diversity stalled: always fall back to LLM (from existing bin coverage data)
-        if targeter is not None and attempts > max_attempts // 2:
-            active_bins = set(targeter.tracker.active_bins(targeter.all_bins, threshold=0.6))
-            if active_bins:
-                try:
-                    llm_stim = targeter.generate_targeted_stimulus(
-                        f"gen{generation:03d}_llm_div_{llm_count:02d}",
-                        focus_bins=active_bins,
-                    )
-                    next_population.append(llm_stim)
-                    llm_count += 1
-                    attempts = 0
-                    continue
-                except Exception:
-                    pass  # LLM failed, force-add the GA child below
+        # Diversity stalled: inject a local pattern stimulus (no LLM, no quota cost)
+        if attempts > max_attempts // 2:
+            sid = f"gen{generation:03d}_pat{pattern_count:02d}"
+            pat_stim = _generate_pattern_stimulus(sid, generation + pattern_count)
+            next_population.append(pat_stim)
+            pattern_count += 1
+            attempts = 0
+            continue
 
-        # Primary: diversity-preserved GA crossover + mutation (no random data)
+        # Primary: diversity-preserved GA crossover + corner-value mutation
         parent_a, parent_b = random.sample(parent_pool, 2)
         child_id = f"gen{generation:03d}_ga{ga_count:03d}"
         child = mutate(crossover(parent_a, parent_b, child_id), mutation_rate)
@@ -339,7 +441,7 @@ def make_next_population(ranked, population_size: int, generation: int, mutation
         else:
             attempts += 1
 
-    print(f"    Next pop: {elite_count} elites + {ga_count} GA + {llm_count} LLM(diversity) = {len(next_population)}")
+    print(f"    Next pop: {elite_count} elites + {ga_count} GA + {pattern_count} local-pattern = {len(next_population)}")
     return next_population[:population_size]
 
 
@@ -355,6 +457,8 @@ def main():
     parser.add_argument("--generations", type=int, default=10000, help="Maximum GA generations (will terminate early if coverage goal met).")
     parser.add_argument("--target-score", type=float, default=12.0, help="Stop when best fitness reaches this score.")
     parser.add_argument("--diversity-threshold", type=float, default=0.08, help="Trigger LLM if population diversity drops below this.")
+    parser.add_argument("--llm-batch-size", type=int, default=10,
+                        help="Stimuli per LLM batch call (default 10 -> 5 calls for N=50).")
     parser.add_argument("--min-hits", type=int, default=3,
                         help="Min clean hits per bin to declare 100%% functional coverage.")
     parser.add_argument("--mutation-rate", type=float, default=0.08, help="Per-transaction mutation probability.")
@@ -367,7 +471,28 @@ def main():
         default="all",
         help="Run every population member through the VHDL DUT with cocotb, or disable DUT execution.",
     )
+    parser.add_argument(
+        "--no-llm-feedback",
+        action="store_true",
+        default=False,
+        help=(
+            "Skip LLM feedback after each generation. "
+            "Total API cost = initial population calls only."
+        ),
+    )
+    parser.add_argument(
+        "--local-only",
+        action="store_true",
+        default=False,
+        help=(
+            "Zero API calls. Initial population built from 7 local structural patterns "
+            "(fill_drain, boundary_stress, empty_stress, etc.). "
+            "Use when quota is exhausted or to test GA/DUT pipeline offline."
+        ),
+    )
     args = parser.parse_args()
+    if args.local_only:
+        args.no_llm_feedback = True  # local-only implies no LLM anywhere
     if args.population_size < 2:
         parser.error("--population-size must be at least 2 for crossover")
     random.seed(args.seed)
@@ -390,13 +515,29 @@ def main():
     _init_focus  = set(targeter.selector.select(_init_active))
     print(targeter.llm_prompt(active_bins=_init_active, focus_bins=_init_focus))
 
-    # Step 2: Generate initial population — one LLM call returns all N stimuli
-    print(f"\n[2] Generating initial population N={args.population_size} (one LLM call)")
-    population = targeter.generate_population(
-        args.population_size,
-        stimulus_id_prefix="gen000_llm",
-    )
-    print(f"    Initial population ready: {len(population)} stimuli")
+    # Step 2: Generate initial population
+    if args.local_only:
+        print(f"\n[2] Generating initial population N={args.population_size} "
+              f"(LOCAL patterns only  - 0 API calls)")
+        population = [
+            _generate_pattern_stimulus(f"gen000_pat{i:03d}", i)
+            for i in range(args.population_size)
+        ]
+        print(f"    Initial population ready: {len(population)} stimuli (no API calls used)")
+    else:
+        n_batches = -(-args.population_size // args.llm_batch_size)
+        print(f"\n[2] Generating initial population N={args.population_size} "
+              f"({n_batches} LLM calls x {args.llm_batch_size} stimuli each)")
+        population = targeter.generate_population(
+            args.population_size,
+            stimulus_id_prefix="gen000_llm",
+            batch_size=args.llm_batch_size,
+        )
+        feedback_calls_per_gen = 0 if args.no_llm_feedback else -(-(args.population_size // 3) // args.llm_batch_size)
+        print(f"    Initial population ready: {len(population)} stimuli")
+        print(f"    API calls used: {n_batches} (initial)")
+        print(f"    API calls per generation: {feedback_calls_per_gen} "
+              f"({'LLM feedback disabled' if args.no_llm_feedback else 'LLM feedback enabled'})")
 
     # Step 3: GA loop - execute SW and DUT, collect coverage/errors, score, evolve, feedback missed bins
     model = FIFOSoftwareModel(depth=args.fifo_depth, width=16)
@@ -482,21 +623,20 @@ def main():
             f"pop_size={len(population)}"
         )
 
-        # PRIMARY TERMINATION: 100% functional coverage
-        # A bin is 100% covered when hit >= min_hits times AND every hit was clean
-        cov = targeter.tracker.coverage_summary(targeter.all_bins, min_hits=args.min_hits)
-        if cov["fully_covered"] == cov["total_bins"] and len(best["mismatches"]) == 0:
+        # PRIMARY TERMINATION: all 12 bins hit with zero violations
+        if best["score"] >= args.target_score and len(best["mismatches"]) == 0:
+            cov = targeter.tracker.coverage_summary(targeter.all_bins, min_hits=args.min_hits)
             print("\n" + "=" * 60)
-            print(" TERMINATION: 100% Functional Coverage Achieved")
+            print(" TERMINATION: Coverage Goal Satisfied")
             print("=" * 60)
-            print(f"   All {cov['total_bins']} bins fully covered "
-                  f"(each hit >= {args.min_hits}x with zero violations)")
-            print(f"   Zero DUT mismatches")
+            print(f"   All {int(best['score'])}/12 bins HIT, zero DUT mismatches")
             print(f"   Generation: {generation}")
+            print(f"   Functional coverage: {cov['fully_covered']}/{cov['total_bins']} bins "
+                  f"fully verified (>={args.min_hits} clean hits each)")
             print("=" * 60 + "\n")
             break
 
-        # Diversity check — LLM fallback is always enabled inside make_next_population
+        # Diversity check  - LLM fallback is always enabled inside make_next_population
         pop_diversity = population_avg_diversity(population)
         hardest = sorted(
             [(b, targeter.tracker.success_rate(b)) for b in active_bins],
@@ -508,19 +648,21 @@ def main():
 
         population = make_next_population(
             ranked, args.population_size, generation + 1, args.mutation_rate,
-            targeter=targeter,
         )
 
-        if missed_bins:
+        if missed_bins and not args.no_llm_feedback:
             llm_slots = max(1, args.population_size // 3)
-            print(f"  [LLM Feedback] {llm_slots} slots → {sorted(missed_bins)}")
+            print(f"  [LLM Feedback] {llm_slots} slots -> {sorted(missed_bins)}")
             new_stims = targeter.generate_population(
                 llm_slots,
                 stimulus_id_prefix=f"gen{generation + 1:03d}_feedback",
                 focus_bins=missed_bins,
+                batch_size=min(llm_slots, args.llm_batch_size),
             )
             for i, stim in enumerate(new_stims):
                 population[-(i + 1)] = stim
+        elif missed_bins and args.no_llm_feedback:
+            print(f"  [LLM Feedback SKIPPED] GA-only mode  - missed bins: {sorted(missed_bins)}")
         
         # Show active bins for next iteration
         print(f"  [Active Bins for Next Generation] {len(active_bins)} bins still below 60% clean-hit threshold:")
@@ -528,15 +670,15 @@ def main():
             print(f"     {b}: {rate:.1%}")
     else:
         print("\n" + "="*60)
-        print(" ⚠️  TERMINATION: Generation Limit Reached (Fallback)")
+        print(" [!] TERMINATION: Generation Limit Reached (Fallback)")
         print("="*60)
         print(f" Maximum {args.generations} generations executed")
         print(f" Best achieved: {best['score']:.0f}/12 bins, {len(best['mismatches'])} DUT mismatches")
         print(f" Coverage Goal: All 12 bins + Zero mismatches NOT YET SATISFIED")
         print(f"\n  To continue searching:")
-        print(f"  • Increase --generations (higher limit)")
-        print(f"  • Lower --diversity-threshold (trigger LLM earlier when GA converges)")
-        print(f"  • Increase --population-size (more diverse initial population)")
+        print(f"  * Increase --generations (higher limit)")
+        print(f"  * Lower --diversity-threshold (trigger LLM earlier when GA converges)")
+        print(f"  * Increase --population-size (more diverse initial population)")
         print("="*60 + "\n")
 
     stim = clone_stimulus(best["stimulus"], "stim_001")

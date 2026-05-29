@@ -1,0 +1,1981 @@
+[
+  {
+    "generation": 0,
+    "current_best_stimulus": "gen000_pat003",
+    "current_best_score": 10.0,
+    "current_best_fitness": 10.0,
+    "current_best_mismatches": 0,
+    "overall_best_stimulus": "gen000_pat003",
+    "overall_best_score": 10.0,
+    "overall_best_fitness": 10.0,
+    "overall_best_mismatches": 0,
+    "missed_bins": [
+      "B4",
+      "B5"
+    ],
+    "active_bins": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12"
+    ],
+    "bin_success_rates": {
+      "B1": 0.602,
+      "B2": 0.414,
+      "B3": 0.407,
+      "B4": 0.178,
+      "B5": 0.291,
+      "B6": 0.327,
+      "B7": 0.28,
+      "B8": 0.414,
+      "B9": 0.393,
+      "B10": 0.602,
+      "B11": 0.602,
+      "B12": 0.609
+    },
+    "population": [
+      {
+        "stimulus_id": "gen000_pat003",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat010",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat017",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat024",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat031",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat038",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat045",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat002",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat009",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat016",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat023",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat030",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat037",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat044",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat000",
+        "score": 8.0,
+        "fitness": 8.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat007",
+        "score": 8.0,
+        "fitness": 8.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat014",
+        "score": 8.0,
+        "fitness": 8.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat021",
+        "score": 8.0,
+        "fitness": 8.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat028",
+        "score": 8.0,
+        "fitness": 8.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat035",
+        "score": 8.0,
+        "fitness": 8.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat042",
+        "score": 8.0,
+        "fitness": 8.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat049",
+        "score": 8.0,
+        "fitness": 8.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat004",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat011",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat018",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat025",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat032",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat039",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat046",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat001",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat005",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat006",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat008",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat012",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat013",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat015",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat019",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat020",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat022",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat026",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat027",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat029",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat033",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat034",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat036",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat040",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat041",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat043",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat047",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen000_pat048",
+        "score": 4.0,
+        "fitness": 4.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      }
+    ]
+  },
+  {
+    "generation": 1,
+    "current_best_stimulus": "gen001_ga003",
+    "current_best_score": 11.0,
+    "current_best_fitness": 11.0,
+    "current_best_mismatches": 0,
+    "overall_best_stimulus": "gen001_ga003",
+    "overall_best_score": 11.0,
+    "overall_best_fitness": 11.0,
+    "overall_best_mismatches": 0,
+    "missed_bins": [
+      "B4"
+    ],
+    "active_bins": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12"
+    ],
+    "bin_success_rates": {
+      "B1": 0.709,
+      "B2": 0.568,
+      "B3": 0.561,
+      "B4": 0.231,
+      "B5": 0.511,
+      "B6": 0.521,
+      "B7": 0.48,
+      "B8": 0.568,
+      "B9": 0.552,
+      "B10": 0.709,
+      "B11": 0.709,
+      "B12": 0.718
+    },
+    "population": [
+      {
+        "stimulus_id": "gen001_ga003",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga005",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite000",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite001",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite002",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite003",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite004",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite005",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite006",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga008",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga013",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga015",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga017",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga023",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga026",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga029",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite007",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite008",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite009",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite010",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_elite011",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga016",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga034",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga012",
+        "score": 8.0,
+        "fitness": 7.5,
+        "mismatches": 2,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga002",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga006",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga011",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga014",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga027",
+        "score": 7.0,
+        "fitness": 6.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga000",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga010",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga018",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga025",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga028",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga033",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga035",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga037",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga009",
+        "score": 6.0,
+        "fitness": 5.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga001",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga004",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga007",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga019",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga020",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga021",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga022",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga024",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga030",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga031",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga032",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen001_ga036",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      }
+    ]
+  },
+  {
+    "generation": 2,
+    "current_best_stimulus": "gen002_elite000",
+    "current_best_score": 11.0,
+    "current_best_fitness": 11.0,
+    "current_best_mismatches": 0,
+    "overall_best_stimulus": "gen001_ga003",
+    "overall_best_score": 11.0,
+    "overall_best_fitness": 11.0,
+    "overall_best_mismatches": 0,
+    "missed_bins": [
+      "B4"
+    ],
+    "active_bins": [
+      "B4",
+      "B5",
+      "B6",
+      "B7"
+    ],
+    "skipped_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B8",
+      "B9"
+    ],
+    "bin_success_rates": {
+      "B1": 0.737,
+      "B2": 0.634,
+      "B3": 0.623,
+      "B4": 0.323,
+      "B5": 0.584,
+      "B6": 0.596,
+      "B7": 0.581,
+      "B8": 0.634,
+      "B9": 0.621,
+      "B10": 0.737,
+      "B11": 0.737,
+      "B12": 0.745
+    },
+    "population": [
+      {
+        "stimulus_id": "gen002_elite000",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga037",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite001",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga004",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga014",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga024",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga029",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite002",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite003",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite004",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite005",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite006",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite007",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite008",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite009",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite010",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_elite011",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga001",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga002",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga007",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga011",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga013",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga018",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga021",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga032",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga033",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga035",
+        "score": 10.0,
+        "fitness": 9.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga005",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga006",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga010",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga026",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga000",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga003",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga012",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga015",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga031",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga034",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga036",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga020",
+        "score": 7.0,
+        "fitness": 6.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga022",
+        "score": 7.0,
+        "fitness": 6.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga009",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga016",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga017",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga019",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga023",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga025",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga027",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga028",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga030",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen002_ga008",
+        "score": 6.0,
+        "fitness": 5.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      }
+    ]
+  },
+  {
+    "generation": 3,
+    "current_best_stimulus": "gen003_elite000",
+    "current_best_score": 11.0,
+    "current_best_fitness": 11.0,
+    "current_best_mismatches": 0,
+    "overall_best_stimulus": "gen001_ga003",
+    "overall_best_score": 11.0,
+    "overall_best_fitness": 11.0,
+    "overall_best_mismatches": 0,
+    "missed_bins": [
+      "B4"
+    ],
+    "active_bins": [
+      "B4",
+      "B5"
+    ],
+    "skipped_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "bin_success_rates": {
+      "B1": 0.734,
+      "B2": 0.641,
+      "B3": 0.633,
+      "B4": 0.304,
+      "B5": 0.595,
+      "B6": 0.617,
+      "B7": 0.615,
+      "B8": 0.641,
+      "B9": 0.64,
+      "B10": 0.734,
+      "B11": 0.734,
+      "B12": 0.74
+    },
+    "population": [
+      {
+        "stimulus_id": "gen003_elite000",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite001",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga001",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga007",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga016",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga017",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga031",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite002",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite003",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite004",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite005",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite006",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga002",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga030",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga035",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite007",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite008",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite009",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite010",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_elite011",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga011",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga018",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga023",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga036",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga020",
+        "score": 10.0,
+        "fitness": 9.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga022",
+        "score": 10.0,
+        "fitness": 9.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga008",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga009",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga012",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga019",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga021",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga034",
+        "score": 9.0,
+        "fitness": 9.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga026",
+        "score": 9.0,
+        "fitness": 8.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga027",
+        "score": 8.0,
+        "fitness": 7.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga003",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga024",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga033",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga010",
+        "score": 7.0,
+        "fitness": 6.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga000",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga004",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga005",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga013",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga014",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga015",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga029",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga032",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga037",
+        "score": 6.0,
+        "fitness": 5.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga006",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga025",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen003_ga028",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      }
+    ]
+  },
+  {
+    "generation": 4,
+    "current_best_stimulus": "gen004_ga021",
+    "current_best_score": 12.0,
+    "current_best_fitness": 12.0,
+    "current_best_mismatches": 0,
+    "overall_best_stimulus": "gen004_ga021",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 12.0,
+    "overall_best_mismatches": 0,
+    "missed_bins": [],
+    "active_bins": [
+      "B4",
+      "B5"
+    ],
+    "skipped_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "bin_success_rates": {
+      "B1": 0.715,
+      "B2": 0.629,
+      "B3": 0.622,
+      "B4": 0.284,
+      "B5": 0.595,
+      "B6": 0.615,
+      "B7": 0.627,
+      "B8": 0.629,
+      "B9": 0.634,
+      "B10": 0.715,
+      "B11": 0.715,
+      "B12": 0.719
+    },
+    "population": [
+      {
+        "stimulus_id": "gen004_ga021",
+        "score": 12.0,
+        "fitness": 12.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite000",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite001",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite002",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite003",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite004",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite005",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite006",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga007",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga008",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga020",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga026",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga030",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga034",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga037",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite007",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite008",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite009",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite010",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_elite011",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga000",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga004",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga011",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga013",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga015",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga025",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga031",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga018",
+        "score": 11.0,
+        "fitness": 10.5,
+        "mismatches": 2,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga002",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga003",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga010",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga019",
+        "score": 10.0,
+        "fitness": 10.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga014",
+        "score": 10.0,
+        "fitness": 9.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga016",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga035",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga012",
+        "score": 7.0,
+        "fitness": 6.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga029",
+        "score": 7.0,
+        "fitness": 6.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga033",
+        "score": 7.0,
+        "fitness": 6.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga001",
+        "score": 7.0,
+        "fitness": 6.5,
+        "mismatches": 2,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga006",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga009",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga017",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga022",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga023",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga024",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga027",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga028",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga036",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga032",
+        "score": 6.0,
+        "fitness": 5.75,
+        "mismatches": 1,
+        "dut_result_dir": null
+      },
+      {
+        "stimulus_id": "gen004_ga005",
+        "score": 5.0,
+        "fitness": 5.0,
+        "mismatches": 0,
+        "dut_result_dir": null
+      }
+    ]
+  }
+]

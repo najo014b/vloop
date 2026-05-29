@@ -1,0 +1,17 @@
+[
+  {
+    "bin": "B3",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full not set after write-to-full",
+    "cycle": 40,
+    "dut_full": 0,
+    "inferred_count": 31
+  },
+  {
+    "bin": "B6",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full cleared unexpectedly after overflow attempt",
+    "cycle": 49,
+    "dut_full": 0
+  }
+]

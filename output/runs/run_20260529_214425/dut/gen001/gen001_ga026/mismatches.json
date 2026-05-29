@@ -1,0 +1,69 @@
+[
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 31,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 31,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 38,
+    "inferred_count": 32,
+    "dut_full": 0,
+    "expected_full": 1
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 38,
+    "dut": 0,
+    "sw": 1
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 44,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 44,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 46,
+    "inferred_count": 32,
+    "dut_full": 0,
+    "expected_full": 1
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 46,
+    "dut": 0,
+    "sw": 1
+  },
+  {
+    "bin": "B3",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full not set after write-to-full",
+    "cycle": 35,
+    "dut_full": 0,
+    "inferred_count": 31
+  },
+  {
+    "bin": "B6",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full cleared unexpectedly after overflow attempt",
+    "cycle": 42,
+    "dut_full": 0
+  }
+]

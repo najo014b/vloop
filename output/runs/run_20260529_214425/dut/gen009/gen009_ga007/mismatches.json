@@ -1,0 +1,38 @@
+[
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 44,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 44,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "bin": "B4",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty not set after read-to-empty",
+    "cycle": 4,
+    "dut_empty": 0,
+    "inferred_count": 1
+  },
+  {
+    "bin": "B7",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty cleared unexpectedly after underflow attempt",
+    "cycle": 6,
+    "dut_empty": 0
+  },
+  {
+    "bin": "B4",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty not set after read-to-empty",
+    "cycle": 7,
+    "dut_empty": 0,
+    "inferred_count": 1
+  }
+]

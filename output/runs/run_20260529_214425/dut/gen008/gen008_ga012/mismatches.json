@@ -1,0 +1,17 @@
+[
+  {
+    "bin": "B7",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty cleared unexpectedly after underflow attempt",
+    "cycle": 1,
+    "dut_empty": 0
+  },
+  {
+    "bin": "B4",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty not set after read-to-empty",
+    "cycle": 4,
+    "dut_empty": 0,
+    "inferred_count": 1
+  }
+]

@@ -7,3 +7,26 @@ python verif\main.py --model google:gemini-2.5-flash-mini --population-size 6 --
 
 
 python verif\main.py --population-size 6 --generations 100
+
+
+Zero API calls (works right now, quota exhausted):
+python verif/main.py --dut-mode off --population-size 50 --local-only --generations 20
+
+
+
+With GHDL DUT simulation (zero API calls):
+python verif/main.py --dut-mode all --population-size 50 --local-only --generations 20
+
+
+
+When quota resets tomorrow — 5 API calls, unlimited GA generations:
+python verif/main.py --dut-mode all --population-size 50 --no-llm-feedback --generations 50
+
+
+Full mode with LLM feedback every generation:
+python verif/main.py --dut-mode all --population-size 50 --generations 100
+
+
+
+
+

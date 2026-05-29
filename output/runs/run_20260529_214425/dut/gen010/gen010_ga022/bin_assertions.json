@@ -1,0 +1,33 @@
+[
+  {
+    "bin": "B4",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty not set after read-to-empty",
+    "cycle": 4,
+    "dut_empty": 0,
+    "inferred_count": 1
+  },
+  {
+    "bin": "B3",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full not set after write-to-full",
+    "cycle": 39,
+    "dut_full": 0,
+    "inferred_count": 31
+  },
+  {
+    "bin": "B6",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full cleared unexpectedly after overflow attempt",
+    "cycle": 46,
+    "dut_full": 0
+  },
+  {
+    "bin": "B4",
+    "type": "post_assert_fail",
+    "msg": "read-to-empty did not set empty flag",
+    "pre_count": 1,
+    "post_empty": 0,
+    "cycle": 4
+  }
+]

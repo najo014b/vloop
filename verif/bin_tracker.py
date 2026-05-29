@@ -34,7 +34,7 @@ class BinSuccessTracker:
         hits: Dict[str, bool],
         mismatches: List[Any],
     ) -> None:
-        """Record one stimulus evaluation — call once per evaluated stimulus."""
+        """Record one stimulus evaluation  - call once per evaluated stimulus."""
         clean = len(mismatches) == 0
         for bin_id, hit in hits.items():
             if bin_id not in self._data:

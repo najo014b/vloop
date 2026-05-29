@@ -1,0 +1,9 @@
+[
+  {
+    "bin": "B7",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT empty cleared unexpectedly after underflow attempt",
+    "cycle": 1,
+    "dut_empty": 0
+  }
+]

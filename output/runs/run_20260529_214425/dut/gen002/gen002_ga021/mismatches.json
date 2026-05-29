@@ -1,0 +1,75 @@
+[
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 32,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 32,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 37,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 37,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 41,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 41,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 45,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 45,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 49,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 49,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "bin": "B3",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full not set after write-to-full",
+    "cycle": 33,
+    "dut_full": 0,
+    "inferred_count": 31
+  }
+]

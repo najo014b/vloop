@@ -1,0 +1,42 @@
+[
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 33,
+    "inferred_count": 31,
+    "dut_full": 1,
+    "expected_full": 0
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 33,
+    "dut": 1,
+    "sw": 0
+  },
+  {
+    "type": "dut_full_inferred_violation",
+    "cycle": 35,
+    "inferred_count": 32,
+    "dut_full": 0,
+    "expected_full": 1
+  },
+  {
+    "type": "full_mismatch",
+    "cycle": 35,
+    "dut": 0,
+    "sw": 1
+  },
+  {
+    "bin": "B6",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full cleared unexpectedly after overflow attempt",
+    "cycle": 37,
+    "dut_full": 0
+  },
+  {
+    "bin": "B6",
+    "type": "dut_post_assert_fail",
+    "msg": "DUT full cleared unexpectedly after overflow attempt",
+    "cycle": 41,
+    "dut_full": 0
+  }
+]

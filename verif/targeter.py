@@ -121,7 +121,7 @@ def _retry_with_exponential_backoff(
             last_error = e
             error_msg = str(e).lower()
             
-            # Quota exhausted (daily/monthly hard limit) — retrying will never help
+            # Quota exhausted (daily/monthly hard limit)  - retrying will never help
             if any(s in error_msg for s in ["perday", "per_day", "free_tier", "quota_exceeded",
                                              "daily", "monthly", "billing"]):
                 raise RuntimeError(
@@ -130,7 +130,7 @@ def _retry_with_exponential_backoff(
                     f"Original error: {e}"
                 ) from e
 
-            # Temporary errors — retryable with exponential backoff
+            # Temporary errors  - retryable with exponential backoff
             if any(code in error_msg for code in ["503", "502", "500", "429",
                                                     "unavailable", "overload",
                                                     "high demand", "temporarily",
@@ -147,7 +147,7 @@ def _retry_with_exponential_backoff(
                     print(f"[Retry Failed] Exhausted {max_retries} retries.")
                     break
             else:
-                # Non-retryable error (auth, bad request, etc.) — raise immediately
+                # Non-retryable error (auth, bad request, etc.)  - raise immediately
                 raise
     
     # All retries exhausted
@@ -160,7 +160,7 @@ class GeneratedFIFOStimulus(BaseModel):
 
 
 class GeneratedFIFOPopulation(BaseModel):
-    """Returned by one batch LLM call — N stimuli in a single round-trip."""
+    """Returned by one batch LLM call  - N stimuli in a single round-trip."""
     stimuli: List[GeneratedFIFOStimulus]
 
 
@@ -215,7 +215,7 @@ class PartialBinTargeter:
                 f"Could not initialise pydantic_ai model {self.model_name!r}: {exc}"
             ) from exc
 
-    # ── data loading ──────────────────────────────────────────────────────────
+    # -- data loading ----------------------------------------------------------
 
     def _load_coverplan_json(self) -> Dict[str, Any]:
         if self.coverplan_json_path.exists():
@@ -225,7 +225,7 @@ class PartialBinTargeter:
             "bins": [{"id": f"B{i}", "description": f"Coverage bin {i}"} for i in range(1, 13)],
         }
 
-    # ── prompt builder ────────────────────────────────────────────────────────
+    # -- prompt builder --------------------------------------------------------
 
     def llm_prompt(
         self,
@@ -248,7 +248,7 @@ class PartialBinTargeter:
 
         return "\n".join(lines)
 
-    # ── tracker interface ─────────────────────────────────────────────────────
+    # -- tracker interface -----------------------------------------------------
 
     def record_evaluation(
         self,
@@ -262,7 +262,7 @@ class PartialBinTargeter:
         """Persist success-rate statistics to disk."""
         self.tracker.save()
 
-    # ── validation ────────────────────────────────────────────────────────────
+    # -- validation ------------------------------------------------------------
 
     def _validate_llm_transactions(self, transactions: List[FIFOTransaction]) -> None:
         cycles = [txn.cycle for txn in transactions]
@@ -278,7 +278,7 @@ class PartialBinTargeter:
                 + ", ".join(f"0x{v:04X}" for v in sorted(missing))
             )
 
-    # ── generation ────────────────────────────────────────────────────────────
+    # -- generation ------------------------------------------------------------
 
     def generate_targeted_stimulus(
         self,
@@ -322,47 +322,51 @@ class PartialBinTargeter:
         count: int,
         stimulus_id_prefix: str,
         focus_bins: Set[str] | None = None,
+        batch_size: int = 10,
     ) -> List[FIFOStimulus]:
         """
-        Generate `count` stimuli in ONE LLM call.
+        Generate `count` stimuli using ceil(count / batch_size) LLM calls.
 
-        The batch_agent system prompt says "Return a list of diverse stimuli"
-        and output_type=GeneratedFIFOPopulation enforces the list schema, so
-        one API call is sufficient — no loop needed.
+        e.g. count=50, batch_size=10 -> 5 API calls of 10 stimuli each.
+        Smaller calls are more reliable against token-output and quota limits.
         Invalid stimuli are skipped and backfilled via single-call fallback.
         """
         target_bins = {b["id"] for b in self.coverplan_data.get("bins", [])}
         results: List[FIFOStimulus] = []
 
-        active = self.tracker.active_bins(self.all_bins, threshold=0.6)
-        if focus_bins:
-            forced = [b for b in focus_bins if b not in set(active)]
-            active = forced + active
-        focused = set(self.selector.select(active, focus_override=focus_bins or set()))
+        for batch_start in range(0, count, batch_size):
+            n_this = min(batch_size, count - batch_start)
 
-        prompt = f"Generate {count} stimuli.\n" + self.llm_prompt(active_bins=active, focus_bins=focused)
+            active = self.tracker.active_bins(self.all_bins, threshold=0.6)
+            if focus_bins:
+                forced = [b for b in focus_bins if b not in set(active)]
+                active = forced + active
+            focused = set(self.selector.select(active, focus_override=focus_bins or set()))
 
-        result = _retry_with_exponential_backoff(
-            self.batch_agent.run_sync,
-            prompt,
-            max_retries=5,
-            initial_delay=2.0,
-        )
-        population = result.output
+            prompt = f"Generate {n_this} stimuli.\n" + self.llm_prompt(active_bins=active, focus_bins=focused)
 
-        for i, gen_stim in enumerate(population.stimuli[:count]):
-            sid = f"{stimulus_id_prefix}_{i:03d}"
-            try:
-                self._validate_llm_transactions(gen_stim.transactions)
-                results.append(FIFOStimulus(
-                    stimulus_id=sid,
-                    target_bins=target_bins,
-                    transactions=gen_stim.transactions,
-                ))
-            except ValueError as e:
-                print(f"  [Population] Skipping invalid stimulus {sid}: {e}")
+            result = _retry_with_exponential_backoff(
+                self.batch_agent.run_sync,
+                prompt,
+                max_retries=5,
+                initial_delay=2.0,
+            )
+            population = result.output
 
-        print(f"  [Population] {len(population.stimuli)} returned by LLM, {len(results)} valid")
+            for i, gen_stim in enumerate(population.stimuli[:n_this]):
+                sid = f"{stimulus_id_prefix}_{batch_start + i:03d}"
+                try:
+                    self._validate_llm_transactions(gen_stim.transactions)
+                    results.append(FIFOStimulus(
+                        stimulus_id=sid,
+                        target_bins=target_bins,
+                        transactions=gen_stim.transactions,
+                    ))
+                except ValueError as e:
+                    print(f"  [Batch] Skipping invalid stimulus {sid}: {e}")
+
+            print(f"  [Batch {batch_start // batch_size + 1}/{-(-count // batch_size)}] "
+                  f"{len(population.stimuli[:n_this])} generated, {len(results)} valid total")
 
         # Backfill any invalid slots with targeted single calls
         while len(results) < count:
