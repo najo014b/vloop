@@ -27,59 +27,51 @@ _PLAN = _load_plan()
 _DEPTH: int = _PLAN.get("depth", 32)
 _WIDTH: int = _PLAN.get("width", 16)
 
-# Per-bin formal specs: id -> {description, pre_cond, operation, bug_class}
-_BIN_SPECS: Dict[str, Dict[str, str]] = {
-    b["id"]: {
-        "description": b.get("description", ""),
-        "pre_cond":    b.get("pre_cond", ""),
-        "operation":   b.get("operation", ""),
-        "bug_class":   b.get("bug_class", ""),
-    }
-    for b in _PLAN.get("bins", [])
-}
 
-# ─── Static system prompt (DUT interface + output format rules) ─────────────
+def _build_system_prompt() -> str:
+    depth = _DEPTH
+    width = _WIDTH
+    # Build one compact "B1: operation" line per bin
+    bin_lines: List[str] = []
+    for b in _PLAN.get("bins", []):
+        bid = b["id"]
+        pre = b.get("pre_cond", "").replace("DEPTH-1", str(depth - 1)).replace("DEPTH", str(depth))
+        op  = b.get("operation", "")
+        if pre and op:
+            entry = f"{op} when {pre}"
+        elif op:
+            entry = op
+        elif pre:
+            entry = f"state {pre}"
+        else:
+            entry = b.get("description", "")
+        bin_lines.append(f"  {bid}: {entry}")
 
-_SYSTEM_PROMPT = f"""
-You are a hardware verification engineer.  Your job is to generate FIFO stimulus
-designed for aggressive DUT bug detection.
+    return "\n".join([
+        f"DUT Entity: fifo  (depth={depth}, width={width})",
+        "",
+        "Coverage Bins:",
+        *bin_lines,
+        "",
+        "Inputs:",
+        "- syn_reset : 1 bit",
+        "- wr_en     : 1 bit",
+        "- rd_en     : 1 bit",
+        f"- wr_data   : {width} bits",
+        "",
+        "Return exactly 50 transactions in the structured output schema.",
+        "",
+        "Rules:",
+        "- cycle from 0 to 49",
+        "- syn_reset=1 at cycle 0",
+        "- include writes, reads, simultaneous read/write, and idle cycles",
+        "- include wr_data corner values 0x0000 and 0x00FF",
+        "- try to hit requested coverage bins",
+        "- do not invent fields outside the schema",
+    ])
 
-=== DUT INTERFACE ===
-Entity : fifo   (synchronous — all inputs sampled on rising clock edge)
 
-  Inputs:
-    syn_reset  [1-bit]   Synchronous clear (active-high).  Resets FIFO to empty.
-    write      [1-bit]   Write enable.  Stimulus field: wr_en
-    read       [1-bit]   Read  enable.  Stimulus field: rd_en
-    data_write [{_WIDTH}-bit] Write data.  Stimulus field: wr_data  (integer 0–{(1 << _WIDTH) - 1})
-
-  Outputs monitored:
-    data_read  [{_WIDTH}-bit]  Data output of most recent read
-    empty      [1-bit]   1 when FIFO contains 0 entries
-    full       [1-bit]   1 when FIFO contains {_DEPTH} entries
-
-  Parameters: depth = {_DEPTH} words, data width = {_WIDTH} bits
-
-=== REQUIRED OUTPUT FORMAT ===
-Return ONLY this JSON object — no markdown fences, no commentary, nothing else:
-
-{{
-  "transactions": [
-    {{"cycle": 0, "syn_reset": 1, "wr_en": 0, "rd_en": 0, "wr_data": 0}},
-    {{"cycle": 1, "syn_reset": 0, "wr_en": 1, "rd_en": 0, "wr_data": 0}},
-    {{"cycle": 2, "syn_reset": 0, "wr_en": 0, "rd_en": 1, "wr_data": 0}},
-    ...
-    {{"cycle": 49, "syn_reset": 0, "wr_en": 0, "rd_en": 0, "wr_data": 0}}
-  ]
-}}
-
-Hard constraints (violation = rejected output):
-  1. Exactly 50 transactions, cycles 0 through 49, no gaps, in ascending order.
-  2. cycle 0 must have syn_reset=1, wr_en=0, rd_en=0.
-  3. wr_data corner value   0  (=0x0000) must appear in at least one write cycle.
-  4. wr_data corner value 255  (=0x00FF) must appear in at least one write cycle.
-  5. All values are plain integers; wr_data range 0–{(1 << _WIDTH) - 1}.
-""".strip()
+_SYSTEM_PROMPT = _build_system_prompt()
 
 
 class GeneratedFIFOStimulus(BaseModel):
@@ -149,48 +141,20 @@ class PartialBinTargeter:
         active_bins: List[str],
         focus_bins: Set[str],
     ) -> str:
-        """
-        Build the per-call user prompt.
-
-        active_bins  — bins still below 60 % clean-hit rate (shown in prompt).
-        focus_bins   — subset to mark [FOCUS] (selected by round-robin + override).
-        """
-        lines: List[str] = []
-
-        lines.append("=== ACTIVE COVERAGE BINS FOR THIS STIMULUS ===")
         if not active_bins:
-            lines.append(
-                "All bins have reached the 60 % clean-hit threshold. "
-                "Generate a broad stress stimulus covering all FIFO corner cases."
-            )
-        else:
-            lines.append(
-                f"({len(active_bins)} of {len(self.all_bins)} bins still below "
-                "60 % clean-hit rate — excluded bins are already well-exercised.)"
-            )
-            lines.append("")
-            lines.append(f"  {'ID':<5} {'Description':<55} {'Pre-condition':<20} {'Operation':<25} Notes")
-            lines.append("  " + "-" * 125)
-            for b in active_bins:
-                spec = _BIN_SPECS.get(b, {})
-                focus  = " [FOCUS]" if b in focus_bins else ""
-                pre    = spec.get("pre_cond",  "—")
-                op     = spec.get("operation", "—")
-                desc   = spec.get("description", "")[:54]
-                bug    = spec.get("bug_class", "")
-                bug_s  = f"detects:{bug}" if bug else ""
-                lines.append(f"  {b:<5}{focus:<9} {desc:<55} {pre:<20} {op:<25} {bug_s}")
+            return "Generate a broad stress stimulus covering all coverage bins."
 
-        lines.append("")
+        lines = [
+            f"Target bins ({len(active_bins)} of {len(self.all_bins)} still below 60% hit rate):"
+        ]
+        for b in active_bins:
+            marker = " [FOCUS]" if b in focus_bins else ""
+            lines.append(f"  {b}{marker}")
+
         focused_active = focus_bins & set(active_bins)
         if focused_active:
-            lines.append(
-                "PRIORITY — design burst/boundary sequences specifically to trigger: "
-                + ", ".join(sorted(focused_active))
-            )
-        lines.append(
-            "Generate exactly 50 transactions as defined in the system prompt."
-        )
+            lines.append(f"\nPriority: {', '.join(sorted(focused_active))}")
+
         return "\n".join(lines)
 
     # ── tracker interface ─────────────────────────────────────────────────────
