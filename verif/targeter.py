@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
@@ -63,15 +64,76 @@ def _build_system_prompt() -> str:
         "",
         "Rules:",
         "- cycle from 0 to 49",
-        "- syn_reset=1 at cycle 0",
+        "- syn_reset=1 at cycle 0 (mandatory)",
         "- include writes, reads, simultaneous read/write, and idle cycles",
-        "- include wr_data corner values 0x0000 and 0x00FF",
+        "- MANDATORY: At least one transaction must have wr_data=0x0000 (with wr_en=1)",
+        "- MANDATORY: At least one transaction must have wr_data=0x00FF (with wr_en=1)",
         "- try to hit requested coverage bins",
         "- do not invent fields outside the schema",
+        "- Return ONLY JSON, no explanatory text",
     ])
 
 
 _SYSTEM_PROMPT = _build_system_prompt()
+
+
+def _retry_with_exponential_backoff(
+    func,
+    *args,
+    max_retries: int = 5,
+    initial_delay: float = 2.0,
+    max_delay: float = 60.0,
+    **kwargs,
+):
+    """
+    Retry a function with exponential backoff.
+    Handles temporary API unavailability (503 errors).
+    
+    Args:
+        func: Function to call
+        *args: Positional arguments to pass to func
+        max_retries: Maximum number of retry attempts
+        initial_delay: Initial delay in seconds (will double each retry)
+        max_delay: Maximum delay between retries
+        **kwargs: Keyword arguments to pass to func
+        
+    Returns:
+        Result of func call
+        
+    Raises:
+        Last exception if all retries exhausted
+    """
+    delay = initial_delay
+    last_error = None
+    
+    for attempt in range(max_retries + 1):
+        try:
+            return func(*args, **kwargs)
+        except Exception as e:
+            last_error = e
+            error_msg = str(e).lower()
+            
+            # Check if error is retryable (503 UNAVAILABLE or similar temporary errors)
+            if any(code in error_msg for code in ["503", "unavailable", "high demand", "temporarily", "rate limit", "500", "502"]):
+                if attempt < max_retries:
+                    print(
+                        f"[Retry {attempt + 1}/{max_retries}] "
+                        f"API temporary error (503/overload). "
+                        f"Waiting {delay:.1f}s before retry..."
+                    )
+                    time.sleep(delay)
+                    # Exponential backoff with cap
+                    delay = min(delay * 1.5, max_delay)
+                else:
+                    print(f"[Retry Failed] Exhausted {max_retries} retries. Giving up.")
+                    break
+            else:
+                # Non-retryable error, raise immediately
+                raise
+    
+    # All retries exhausted
+    raise last_error
+
 
 
 class GeneratedFIFOStimulus(BaseModel):
@@ -101,7 +163,7 @@ class PartialBinTargeter:
 
         self.coverplan_json_path = Path(coverplan_json_path)
         self.coverplan_data = self._load_coverplan_json()
-        self.model_name = model_name or os.getenv("PYDANTIC_AI_MODEL", "openai:gpt-4.1")
+        self.model_name = model_name or os.getenv("PYDANTIC_AI_MODEL", "google:gemini-2.5-flash")
         self.all_bins: List[str] = [b["id"] for b in self.coverplan_data.get("bins", [])]
 
         _tracker_file = tracker_path or (ROOT_DIR / "output" / "bin_success_rates.json")
@@ -210,7 +272,13 @@ class PartialBinTargeter:
         focused = set(self.selector.select(active, focus_override=focus_bins or set()))
 
         prompt = self.llm_prompt(active_bins=active, focus_bins=focused)
-        result = self.agent.run_sync(prompt)
+        # Use retry logic for API calls (handles 503 UNAVAILABLE errors)
+        result = _retry_with_exponential_backoff(
+            self.agent.run_sync,
+            prompt,
+            max_retries=5,
+            initial_delay=2.0,
+        )
         generated = result.output
         self._validate_llm_transactions(generated.transactions)
 

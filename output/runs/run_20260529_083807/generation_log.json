@@ -1,0 +1,572 @@
+[
+  {
+    "generation": 0,
+    "current_best_stimulus": "gen000_llm000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "B3": 0.0,
+      "B4": 0.0,
+      "B5": 0.0,
+      "B6": 0.0,
+      "B7": 0.0,
+      "B8": 0.0,
+      "B9": 0.0,
+      "B10": 0.0,
+      "B11": 0.0,
+      "B12": 0.0
+    },
+    "population": [
+      {
+        "stimulus_id": "gen000_llm000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen000\\gen000_llm000"
+      },
+      {
+        "stimulus_id": "gen000_llm001",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen000\\gen000_llm001"
+      }
+    ]
+  },
+  {
+    "generation": 1,
+    "current_best_stimulus": "gen001_elite000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.25,
+      "B2": 0.25,
+      "B3": 0.25,
+      "B4": 0.25,
+      "B5": 0.25,
+      "B6": 0.25,
+      "B7": 0.25,
+      "B8": 0.25,
+      "B9": 0.25,
+      "B10": 0.25,
+      "B11": 0.25,
+      "B12": 0.0
+    },
+    "population": [
+      {
+        "stimulus_id": "gen001_elite000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen001\\gen001_elite000"
+      },
+      {
+        "stimulus_id": "gen001_ga001",
+        "score": 11.0,
+        "fitness": 11.0,
+        "mismatches": 0,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen001\\gen001_ga001"
+      }
+    ]
+  },
+  {
+    "generation": 2,
+    "current_best_stimulus": "gen002_elite000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.333,
+      "B2": 0.2,
+      "B3": 0.2,
+      "B4": 0.333,
+      "B5": 0.333,
+      "B6": 0.2,
+      "B7": 0.333,
+      "B8": 0.2,
+      "B9": 0.2,
+      "B10": 0.333,
+      "B11": 0.333,
+      "B12": 0.0
+    },
+    "population": [
+      {
+        "stimulus_id": "gen002_elite000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen002\\gen002_elite000"
+      },
+      {
+        "stimulus_id": "gen002_ga001",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen002\\gen002_ga001"
+      }
+    ]
+  },
+  {
+    "generation": 3,
+    "current_best_stimulus": "gen003_elite000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.25,
+      "B2": 0.167,
+      "B3": 0.143,
+      "B4": 0.25,
+      "B5": 0.25,
+      "B6": 0.167,
+      "B7": 0.286,
+      "B8": 0.167,
+      "B9": 0.143,
+      "B10": 0.25,
+      "B11": 0.25,
+      "B12": 0.0
+    },
+    "population": [
+      {
+        "stimulus_id": "gen003_elite000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen003\\gen003_elite000"
+      },
+      {
+        "stimulus_id": "gen003_ga001",
+        "score": 8.0,
+        "fitness": 7.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen003\\gen003_ga001"
+      }
+    ]
+  },
+  {
+    "generation": 4,
+    "current_best_stimulus": "gen004_elite000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.3,
+      "B2": 0.143,
+      "B3": 0.125,
+      "B4": 0.3,
+      "B5": 0.3,
+      "B6": 0.143,
+      "B7": 0.333,
+      "B8": 0.143,
+      "B9": 0.125,
+      "B10": 0.3,
+      "B11": 0.3,
+      "B12": 0.125
+    },
+    "population": [
+      {
+        "stimulus_id": "gen004_elite000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen004\\gen004_elite000"
+      },
+      {
+        "stimulus_id": "gen004_ga001",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen004\\gen004_ga001"
+      }
+    ]
+  },
+  {
+    "generation": 5,
+    "current_best_stimulus": "gen005_elite000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.333,
+      "B2": 0.125,
+      "B3": 0.111,
+      "B4": 0.333,
+      "B5": 0.333,
+      "B6": 0.125,
+      "B7": 0.3,
+      "B8": 0.125,
+      "B9": 0.111,
+      "B10": 0.333,
+      "B11": 0.333,
+      "B12": 0.2
+    },
+    "population": [
+      {
+        "stimulus_id": "gen005_elite000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen005\\gen005_elite000"
+      },
+      {
+        "stimulus_id": "gen005_ga001",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen005\\gen005_ga001"
+      }
+    ]
+  },
+  {
+    "generation": 6,
+    "current_best_stimulus": "gen006_elite000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.357,
+      "B2": 0.111,
+      "B3": 0.1,
+      "B4": 0.357,
+      "B5": 0.357,
+      "B6": 0.111,
+      "B7": 0.333,
+      "B8": 0.111,
+      "B9": 0.1,
+      "B10": 0.357,
+      "B11": 0.357,
+      "B12": 0.182
+    },
+    "population": [
+      {
+        "stimulus_id": "gen006_elite000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen006\\gen006_elite000"
+      },
+      {
+        "stimulus_id": "gen006_ga001",
+        "score": 6.0,
+        "fitness": 6.0,
+        "mismatches": 0,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen006\\gen006_ga001"
+      }
+    ]
+  },
+  {
+    "generation": 7,
+    "current_best_stimulus": "gen007_elite000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.375,
+      "B2": 0.1,
+      "B3": 0.091,
+      "B4": 0.375,
+      "B5": 0.375,
+      "B6": 0.1,
+      "B7": 0.357,
+      "B8": 0.1,
+      "B9": 0.091,
+      "B10": 0.375,
+      "B11": 0.375,
+      "B12": 0.231
+    },
+    "population": [
+      {
+        "stimulus_id": "gen007_elite000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen007\\gen007_elite000"
+      },
+      {
+        "stimulus_id": "gen007_ga001",
+        "score": 7.0,
+        "fitness": 7.0,
+        "mismatches": 0,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen007\\gen007_ga001"
+      }
+    ]
+  },
+  {
+    "generation": 8,
+    "current_best_stimulus": "gen008_elite000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.333,
+      "B2": 0.083,
+      "B3": 0.077,
+      "B4": 0.333,
+      "B5": 0.333,
+      "B6": 0.091,
+      "B7": 0.312,
+      "B8": 0.083,
+      "B9": 0.077,
+      "B10": 0.333,
+      "B11": 0.333,
+      "B12": 0.2
+    },
+    "population": [
+      {
+        "stimulus_id": "gen008_elite000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen008\\gen008_elite000"
+      },
+      {
+        "stimulus_id": "gen008_ga001",
+        "score": 11.0,
+        "fitness": 10.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen008\\gen008_ga001"
+      }
+    ]
+  },
+  {
+    "generation": 9,
+    "current_best_stimulus": "gen009_elite000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.75,
+    "current_best_mismatches": 1,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.75,
+    "overall_best_mismatches": 1,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.3,
+      "B2": 0.077,
+      "B3": 0.071,
+      "B4": 0.3,
+      "B5": 0.3,
+      "B6": 0.083,
+      "B7": 0.278,
+      "B8": 0.077,
+      "B9": 0.071,
+      "B10": 0.3,
+      "B11": 0.3,
+      "B12": 0.188
+    },
+    "population": [
+      {
+        "stimulus_id": "gen009_elite000",
+        "score": 12.0,
+        "fitness": 11.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen009\\gen009_elite000"
+      },
+      {
+        "stimulus_id": "gen009_ga001",
+        "score": 6.0,
+        "fitness": 5.75,
+        "mismatches": 1,
+        "dut_result_dir": "output\\runs\\run_20260529_083807\\dut\\gen009\\gen009_ga001"
+      }
+    ]
+  }
+]

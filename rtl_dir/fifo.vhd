@@ -110,8 +110,9 @@ end process;
     --data_read <= r_fifo_data(sp-1) when sp > 0 else (others => '0');
  data_read <= data_out_reg;
 
-    empty_f <= '1' when count = 0     else '0';
-    full_f  <= '1' when count = f_DEPTH else '0';
+    empty_f <= '1' when count = 0 else '0';
+    -- Full flag accounts for writes in the current cycle to avoid 1-cycle delay
+    full_f  <= '1' when (count = f_DEPTH) or (write = '1' and read = '0' and count = f_DEPTH - 1) else '0';
     
     empty <= empty_f;
     full  <= full_f;

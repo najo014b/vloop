@@ -1,0 +1,1411 @@
+[
+  {
+    "cycle": 0,
+    "stimulus": {
+      "syn_reset": 1,
+      "wr_en": 0,
+      "rd_en": 0,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 0,
+      "empty": 1,
+      "full": 0,
+      "data_read": 0,
+      "inferred_count": 0,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 0,
+      "count": 0,
+      "empty": 1,
+      "full": 0,
+      "data_read": 0,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 1,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 1,
+      "empty": 0,
+      "full": 0,
+      "data_read": 0,
+      "inferred_count": 1,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 1,
+      "count": 1,
+      "empty": 0,
+      "full": 0,
+      "data_read": 0,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 2,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 255,
+      "wr_data_hex": "0x00FF"
+    },
+    "dut_outputs": {
+      "cycle": 2,
+      "empty": 0,
+      "full": 0,
+      "data_read": 0,
+      "inferred_count": 2,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 2,
+      "count": 2,
+      "empty": 0,
+      "full": 0,
+      "data_read": 0,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 3,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 1,
+      "wr_data_hex": "0x0001"
+    },
+    "dut_outputs": {
+      "cycle": 3,
+      "empty": 0,
+      "full": 0,
+      "data_read": 0,
+      "inferred_count": 3,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 3,
+      "count": 3,
+      "empty": 0,
+      "full": 0,
+      "data_read": 0,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 4,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 0,
+      "rd_en": 1,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 4,
+      "empty": 0,
+      "full": 0,
+      "data_read": 0,
+      "inferred_count": 2,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 4,
+      "count": 2,
+      "empty": 0,
+      "full": 0,
+      "data_read": 0,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 5,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 0,
+      "rd_en": 1,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 5,
+      "empty": 0,
+      "full": 0,
+      "data_read": 255,
+      "inferred_count": 1,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 5,
+      "count": 1,
+      "empty": 0,
+      "full": 0,
+      "data_read": 255,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 6,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 0,
+      "rd_en": 1,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 6,
+      "empty": 1,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 0,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 6,
+      "count": 0,
+      "empty": 1,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 7,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 0,
+      "rd_en": 1,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 7,
+      "empty": 1,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 0,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 7,
+      "count": 0,
+      "empty": 1,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 8,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 8,
+      "wr_data_hex": "0x0008"
+    },
+    "dut_outputs": {
+      "cycle": 8,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 1,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 8,
+      "count": 1,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 9,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 9,
+      "wr_data_hex": "0x0009"
+    },
+    "dut_outputs": {
+      "cycle": 9,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 2,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 9,
+      "count": 2,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 10,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 10,
+      "wr_data_hex": "0x000A"
+    },
+    "dut_outputs": {
+      "cycle": 10,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 3,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 10,
+      "count": 3,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 11,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 11,
+      "wr_data_hex": "0x000B"
+    },
+    "dut_outputs": {
+      "cycle": 11,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 4,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 11,
+      "count": 4,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 12,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 12,
+      "wr_data_hex": "0x000C"
+    },
+    "dut_outputs": {
+      "cycle": 12,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 5,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 12,
+      "count": 5,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 13,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 13,
+      "wr_data_hex": "0x000D"
+    },
+    "dut_outputs": {
+      "cycle": 13,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 6,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 13,
+      "count": 6,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 14,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 14,
+      "wr_data_hex": "0x000E"
+    },
+    "dut_outputs": {
+      "cycle": 14,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 7,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 14,
+      "count": 7,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 15,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 15,
+      "wr_data_hex": "0x000F"
+    },
+    "dut_outputs": {
+      "cycle": 15,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 8,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 15,
+      "count": 8,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 16,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 16,
+      "wr_data_hex": "0x0010"
+    },
+    "dut_outputs": {
+      "cycle": 16,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 9,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 16,
+      "count": 9,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 17,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 17,
+      "wr_data_hex": "0x0011"
+    },
+    "dut_outputs": {
+      "cycle": 17,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 10,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 17,
+      "count": 10,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 18,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 18,
+      "wr_data_hex": "0x0012"
+    },
+    "dut_outputs": {
+      "cycle": 18,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 11,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 18,
+      "count": 11,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 19,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 19,
+      "wr_data_hex": "0x0013"
+    },
+    "dut_outputs": {
+      "cycle": 19,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 12,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 19,
+      "count": 12,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 20,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 20,
+      "wr_data_hex": "0x0014"
+    },
+    "dut_outputs": {
+      "cycle": 20,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 13,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 20,
+      "count": 13,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 21,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 21,
+      "wr_data_hex": "0x0015"
+    },
+    "dut_outputs": {
+      "cycle": 21,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 14,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 21,
+      "count": 14,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 22,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 22,
+      "wr_data_hex": "0x0016"
+    },
+    "dut_outputs": {
+      "cycle": 22,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 15,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 22,
+      "count": 15,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 23,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 23,
+      "wr_data_hex": "0x0017"
+    },
+    "dut_outputs": {
+      "cycle": 23,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 16,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 23,
+      "count": 16,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 24,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 24,
+      "wr_data_hex": "0x0018"
+    },
+    "dut_outputs": {
+      "cycle": 24,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 17,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 24,
+      "count": 17,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 25,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 25,
+      "wr_data_hex": "0x0019"
+    },
+    "dut_outputs": {
+      "cycle": 25,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 18,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 25,
+      "count": 18,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 26,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 26,
+      "wr_data_hex": "0x001A"
+    },
+    "dut_outputs": {
+      "cycle": 26,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 19,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 26,
+      "count": 19,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 27,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 27,
+      "wr_data_hex": "0x001B"
+    },
+    "dut_outputs": {
+      "cycle": 27,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 20,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 27,
+      "count": 20,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 28,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 28,
+      "wr_data_hex": "0x001C"
+    },
+    "dut_outputs": {
+      "cycle": 28,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 21,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 28,
+      "count": 21,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 29,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 29,
+      "wr_data_hex": "0x001D"
+    },
+    "dut_outputs": {
+      "cycle": 29,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 22,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 29,
+      "count": 22,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 30,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 30,
+      "wr_data_hex": "0x001E"
+    },
+    "dut_outputs": {
+      "cycle": 30,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 23,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 30,
+      "count": 23,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 31,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 31,
+      "wr_data_hex": "0x001F"
+    },
+    "dut_outputs": {
+      "cycle": 31,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 24,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 31,
+      "count": 24,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 32,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 32,
+      "wr_data_hex": "0x0020"
+    },
+    "dut_outputs": {
+      "cycle": 32,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 25,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 32,
+      "count": 25,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 33,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 33,
+      "wr_data_hex": "0x0021"
+    },
+    "dut_outputs": {
+      "cycle": 33,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 26,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 33,
+      "count": 26,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 34,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 34,
+      "wr_data_hex": "0x0022"
+    },
+    "dut_outputs": {
+      "cycle": 34,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 27,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 34,
+      "count": 27,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 35,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 35,
+      "wr_data_hex": "0x0023"
+    },
+    "dut_outputs": {
+      "cycle": 35,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 28,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 35,
+      "count": 28,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 36,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 36,
+      "wr_data_hex": "0x0024"
+    },
+    "dut_outputs": {
+      "cycle": 36,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 29,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 36,
+      "count": 29,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 37,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 37,
+      "wr_data_hex": "0x0025"
+    },
+    "dut_outputs": {
+      "cycle": 37,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 30,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 37,
+      "count": 30,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 38,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 38,
+      "wr_data_hex": "0x0026"
+    },
+    "dut_outputs": {
+      "cycle": 38,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "inferred_count": 31,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 38,
+      "count": 31,
+      "empty": 0,
+      "full": 0,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 39,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 39,
+      "wr_data_hex": "0x0027"
+    },
+    "dut_outputs": {
+      "cycle": 39,
+      "empty": 0,
+      "full": 1,
+      "data_read": 1,
+      "inferred_count": 32,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 39,
+      "count": 32,
+      "empty": 0,
+      "full": 1,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 40,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 40,
+      "wr_data_hex": "0x0028"
+    },
+    "dut_outputs": {
+      "cycle": 40,
+      "empty": 0,
+      "full": 1,
+      "data_read": 1,
+      "inferred_count": 32,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 40,
+      "count": 32,
+      "empty": 0,
+      "full": 1,
+      "data_read": 1,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 41,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 0,
+      "rd_en": 1,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 41,
+      "empty": 0,
+      "full": 0,
+      "data_read": 8,
+      "inferred_count": 31,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 41,
+      "count": 31,
+      "empty": 0,
+      "full": 0,
+      "data_read": 8,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 42,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 1,
+      "wr_data": 42,
+      "wr_data_hex": "0x002A"
+    },
+    "dut_outputs": {
+      "cycle": 42,
+      "empty": 0,
+      "full": 0,
+      "data_read": 9,
+      "inferred_count": 31,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 42,
+      "count": 31,
+      "empty": 0,
+      "full": 0,
+      "data_read": 9,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": [
+      {
+        "bin": "B3",
+        "type": "dut_post_assert_fail",
+        "msg": "DUT full not set after write-to-full",
+        "cycle": 42,
+        "dut_full": 0,
+        "inferred_count": 31
+      }
+    ]
+  },
+  {
+    "cycle": 43,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 0,
+      "rd_en": 1,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 43,
+      "empty": 0,
+      "full": 0,
+      "data_read": 10,
+      "inferred_count": 30,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 43,
+      "count": 30,
+      "empty": 0,
+      "full": 0,
+      "data_read": 10,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 44,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 44,
+      "wr_data_hex": "0x002C"
+    },
+    "dut_outputs": {
+      "cycle": 44,
+      "empty": 0,
+      "full": 0,
+      "data_read": 10,
+      "inferred_count": 31,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 44,
+      "count": 31,
+      "empty": 0,
+      "full": 0,
+      "data_read": 10,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 45,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 0,
+      "rd_en": 1,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 45,
+      "empty": 0,
+      "full": 0,
+      "data_read": 11,
+      "inferred_count": 30,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 45,
+      "count": 30,
+      "empty": 0,
+      "full": 0,
+      "data_read": 11,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 46,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 46,
+      "wr_data_hex": "0x002E"
+    },
+    "dut_outputs": {
+      "cycle": 46,
+      "empty": 0,
+      "full": 0,
+      "data_read": 11,
+      "inferred_count": 31,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 46,
+      "count": 31,
+      "empty": 0,
+      "full": 0,
+      "data_read": 11,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 47,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 0,
+      "rd_en": 1,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 47,
+      "empty": 0,
+      "full": 0,
+      "data_read": 12,
+      "inferred_count": 30,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 47,
+      "count": 30,
+      "empty": 0,
+      "full": 0,
+      "data_read": 12,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 48,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 1,
+      "rd_en": 0,
+      "wr_data": 48,
+      "wr_data_hex": "0x0030"
+    },
+    "dut_outputs": {
+      "cycle": 48,
+      "empty": 0,
+      "full": 0,
+      "data_read": 12,
+      "inferred_count": 31,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 48,
+      "count": 31,
+      "empty": 0,
+      "full": 0,
+      "data_read": 12,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  },
+  {
+    "cycle": 49,
+    "stimulus": {
+      "syn_reset": 0,
+      "wr_en": 0,
+      "rd_en": 1,
+      "wr_data": 0,
+      "wr_data_hex": "0x0000"
+    },
+    "dut_outputs": {
+      "cycle": 49,
+      "empty": 0,
+      "full": 0,
+      "data_read": 13,
+      "inferred_count": 30,
+      "source": "dut"
+    },
+    "sw_expected": {
+      "cycle": 49,
+      "count": 30,
+      "empty": 0,
+      "full": 0,
+      "data_read": 13,
+      "source": "model"
+    },
+    "mismatches": [],
+    "bin_assertion_failures": []
+  }
+]

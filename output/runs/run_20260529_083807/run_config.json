@@ -1,0 +1,14 @@
+{
+  "model": "google:gemini-2.5-flash",
+  "population_size": 2,
+  "generations": 10,
+  "target_score": 12.0,
+  "mutation_rate": 0.08,
+  "seed": 1,
+  "fifo_depth": 32,
+  "dut_mode": "all",
+  "best_generation": 0,
+  "best_score": 12.0,
+  "best_fitness": 11.75,
+  "best_mismatches": 1
+}

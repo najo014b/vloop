@@ -1,0 +1,8 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1780036550" />
+    <testcase name="fifo_llm_vs_software_test" classname="test_fifo_cocotb" file="C:\Users\narsi\Desktop\proje\v\testbench\test_fifo_cocotb.py" lineno="180" time="0.012552022933959961" sim_time_ns="0.0" ratio_time="0.0">
+      <failure error_type="FileNotFoundError" error_msg="Stimulus file not found: output\runs\run_20260529_083404\dut\gen000\gen000_llm000\candidate_stimulus.json. Run verif/main.py first or set STIMULUS_JSON." />
+    </testcase>
+  </testsuite>
+</testsuites>

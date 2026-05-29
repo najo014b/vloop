@@ -1,0 +1,116 @@
+[
+  {
+    "generation": 0,
+    "current_best_stimulus": "gen000_llm000",
+    "current_best_score": 12.0,
+    "current_best_fitness": 10.75,
+    "current_best_mismatches": 5,
+    "overall_best_stimulus": "gen000_llm000",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 10.75,
+    "overall_best_mismatches": 5,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.269,
+      "B2": 0.105,
+      "B3": 0.1,
+      "B4": 0.25,
+      "B5": 0.269,
+      "B6": 0.111,
+      "B7": 0.227,
+      "B8": 0.105,
+      "B9": 0.1,
+      "B10": 0.269,
+      "B11": 0.269,
+      "B12": 0.182
+    },
+    "population": [
+      {
+        "stimulus_id": "gen000_llm000",
+        "score": 12.0,
+        "fitness": 10.75,
+        "mismatches": 5,
+        "dut_result_dir": "output\\runs\\run_20260529_090814\\dut\\gen000\\gen000_llm000"
+      },
+      {
+        "stimulus_id": "gen000_llm001",
+        "score": 10.0,
+        "fitness": 9.25,
+        "mismatches": 3,
+        "dut_result_dir": "output\\runs\\run_20260529_090814\\dut\\gen000\\gen000_llm001"
+      }
+    ]
+  },
+  {
+    "generation": 1,
+    "current_best_stimulus": "gen001_ga001",
+    "current_best_score": 12.0,
+    "current_best_fitness": 11.5,
+    "current_best_mismatches": 2,
+    "overall_best_stimulus": "gen001_ga001",
+    "overall_best_score": 12.0,
+    "overall_best_fitness": 11.5,
+    "overall_best_mismatches": 2,
+    "missed_bins": [],
+    "active_bins": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "skipped_bins": [],
+    "bin_success_rates": {
+      "B1": 0.25,
+      "B2": 0.095,
+      "B3": 0.091,
+      "B4": 0.231,
+      "B5": 0.25,
+      "B6": 0.1,
+      "B7": 0.208,
+      "B8": 0.095,
+      "B9": 0.091,
+      "B10": 0.25,
+      "B11": 0.25,
+      "B12": 0.167
+    },
+    "population": [
+      {
+        "stimulus_id": "gen001_ga001",
+        "score": 12.0,
+        "fitness": 11.5,
+        "mismatches": 2,
+        "dut_result_dir": "output\\runs\\run_20260529_090814\\dut\\gen001\\gen001_ga001"
+      },
+      {
+        "stimulus_id": "gen001_elite000",
+        "score": 12.0,
+        "fitness": 10.75,
+        "mismatches": 5,
+        "dut_result_dir": "output\\runs\\run_20260529_090814\\dut\\gen001\\gen001_elite000"
+      }
+    ]
+  }
+]

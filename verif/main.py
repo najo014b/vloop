@@ -84,13 +84,13 @@ def _subprocess_path_env() -> str:
 
 def run_dut_for_stimulus(stimulus: FIFOStimulus, dut_output_dir: Path) -> tuple[list, list, Path]:
     dut_output_dir.mkdir(parents=True, exist_ok=True)
-    stimulus_path = dut_output_dir / "candidate_stimulus.json"
+    stimulus_path = (dut_output_dir / "candidate_stimulus.json").resolve()
     stimulus_path.write_text(stimulus.model_dump_json(indent=2), encoding="utf-8")
 
     env = os.environ.copy()
     env["PATH"] = _subprocess_path_env()
     env["STIMULUS_JSON"] = str(stimulus_path)
-    env["COCOTB_OUTPUT_DIR"] = str(dut_output_dir)
+    env["COCOTB_OUTPUT_DIR"] = str(dut_output_dir.resolve())
 
     completed = subprocess.run(
         [sys.executable, "-m", "pytest", "testbench/test_fifo_runner.py", "-q"],
@@ -300,7 +300,7 @@ def main():
     parser.add_argument(
         "--model",
         default=None,
-        help="pydantic_ai model name, for example openai:gpt-4.1. Overrides PYDANTIC_AI_MODEL.",
+        help="pydantic_ai model name, for example google:gemini-2.5-flash. Overrides PYDANTIC_AI_MODEL.",
     )
     parser.add_argument("--population-size", type=int, default=6, help="Number of stimuli per generation.")
     parser.add_argument("--generations", type=int, default=100, help="Maximum GA generations.")

@@ -110,7 +110,7 @@ Example:
 
 ```text
 OPENAI_API_KEY=your_actual_key_here
-PYDANTIC_AI_MODEL=openai:gpt-4.1
+PYDANTIC_AI_MODEL=google:gemini-2.5-flash
 ```
 
 You can store keys for multiple providers:
@@ -118,13 +118,13 @@ You can store keys for multiple providers:
 ```text
 OPENAI_API_KEY=...
 ANTHROPIC_API_KEY=...
-PYDANTIC_AI_MODEL=openai:gpt-4.1
+PYDANTIC_AI_MODEL=google:gemini-2.5-flash
 ```
 
 Use a different model for one run with `--model`:
 
 ```powershell
-python verif\main.py --model openai:gpt-4.1-mini
+python verif\main.py --model google:gemini-2.5-flash-mini
 python verif\main.py --model anthropic:claude-3-5-sonnet-latest
 ```
 

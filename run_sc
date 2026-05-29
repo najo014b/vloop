@@ -2,7 +2,7 @@ python verif\main.py --model anthropic:claude-3-5-sonnet-latest
 
 
 
-python verif\main.py --model openai:gpt-4.1-mini --population-size 6 --generations 100
+python verif\main.py --model google:gemini-2.5-flash-mini --population-size 6 --generations 100
 
 
 
