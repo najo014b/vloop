@@ -29,10 +29,9 @@ _DEPTH: int = _PLAN.get("depth", 32)
 _WIDTH: int = _PLAN.get("width", 16)
 
 
-def _build_system_prompt() -> str:
+def _build_system_prompt(batch: bool = False) -> str:
     depth = _DEPTH
     width = _WIDTH
-    # Build one compact "B1: operation" line per bin
     bin_lines: List[str] = []
     for b in _PLAN.get("bins", []):
         bid = b["id"]
@@ -48,6 +47,14 @@ def _build_system_prompt() -> str:
             entry = b.get("description", "")
         bin_lines.append(f"  {bid}: {entry}")
 
+    return_line = (
+        "Return a list of diverse stimuli in the structured output schema.\n"
+        "Each stimulus must contain exactly 50 transactions.\n"
+        "Make each stimulus structurally different (varied burst patterns and read/write ratios)."
+        if batch else
+        "Return exactly 50 transactions in the structured output schema."
+    )
+
     return "\n".join([
         f"DUT Entity: fifo  (depth={depth}, width={width})",
         "",
@@ -60,7 +67,7 @@ def _build_system_prompt() -> str:
         "- rd_en     : 1 bit",
         f"- wr_data   : {width} bits",
         "",
-        "Return exactly 50 transactions in the structured output schema.",
+        return_line,
         "",
         "Rules:",
         "- cycle from 0 to 49",
@@ -74,7 +81,8 @@ def _build_system_prompt() -> str:
     ])
 
 
-_SYSTEM_PROMPT = _build_system_prompt()
+_SYSTEM_PROMPT       = _build_system_prompt(batch=False)
+_BATCH_SYSTEM_PROMPT = _build_system_prompt(batch=True)
 
 
 def _retry_with_exponential_backoff(
@@ -140,6 +148,11 @@ class GeneratedFIFOStimulus(BaseModel):
     transactions: List[FIFOTransaction] = Field(min_length=50, max_length=50)
 
 
+class GeneratedFIFOPopulation(BaseModel):
+    """Returned by one batch LLM call — N stimuli in a single round-trip."""
+    stimuli: List[GeneratedFIFOStimulus]
+
+
 class PartialBinTargeter:
     """
     LLM-driven stimulus generator.
@@ -180,6 +193,11 @@ class PartialBinTargeter:
                 self.model_name,
                 output_type=GeneratedFIFOStimulus,
                 system_prompt=_SYSTEM_PROMPT,
+            )
+            self.batch_agent = Agent(
+                self.model_name,
+                output_type=GeneratedFIFOPopulation,
+                system_prompt=_BATCH_SYSTEM_PROMPT,
             )
         except Exception as exc:
             raise RuntimeError(
@@ -287,3 +305,66 @@ class PartialBinTargeter:
             target_bins={b["id"] for b in self.coverplan_data.get("bins", [])},
             transactions=generated.transactions,
         )
+
+    def generate_population(
+        self,
+        count: int,
+        stimulus_id_prefix: str,
+        focus_bins: Set[str] | None = None,
+        batch_size: int = 10,
+    ) -> List[FIFOStimulus]:
+        """
+        Generate `count` stimuli using ONE LLM call per batch of `batch_size`.
+
+        e.g. count=50, batch_size=10 → 5 API calls instead of 50.
+        Each call returns a GeneratedFIFOPopulation (list of stimuli).
+        Invalid stimuli are skipped and re-generated via fallback single calls.
+        """
+        target_bins = {b["id"] for b in self.coverplan_data.get("bins", [])}
+        results: List[FIFOStimulus] = []
+
+        for batch_start in range(0, count, batch_size):
+            n_this = min(batch_size, count - batch_start)
+
+            active = self.tracker.active_bins(self.all_bins, threshold=0.6)
+            if focus_bins:
+                forced = [b for b in focus_bins if b not in set(active)]
+                active = forced + active
+            focused = set(self.selector.select(active, focus_override=focus_bins or set()))
+
+            prompt = f"Generate {n_this} stimuli.\n" + self.llm_prompt(active_bins=active, focus_bins=focused)
+
+            result = _retry_with_exponential_backoff(
+                self.batch_agent.run_sync,
+                prompt,
+                max_retries=5,
+                initial_delay=2.0,
+            )
+            population = result.output
+
+            for i, gen_stim in enumerate(population.stimuli[:n_this]):
+                sid = f"{stimulus_id_prefix}_{batch_start + i:03d}"
+                try:
+                    self._validate_llm_transactions(gen_stim.transactions)
+                    results.append(FIFOStimulus(
+                        stimulus_id=sid,
+                        target_bins=target_bins,
+                        transactions=gen_stim.transactions,
+                    ))
+                except ValueError as e:
+                    print(f"  [Batch] Skipping invalid stimulus {sid}: {e}")
+
+            print(f"  [Batch {batch_start // batch_size + 1}] {len(population.stimuli[:n_this])} stimuli generated, {len(results)} valid so far")
+
+        # Fallback: re-generate any invalid slots with single calls
+        while len(results) < count:
+            idx = len(results)
+            sid = f"{stimulus_id_prefix}_{idx:03d}_retry"
+            print(f"  [Fallback] Single call for missing slot {idx}")
+            try:
+                results.append(self.generate_targeted_stimulus(sid, focus_bins=focus_bins))
+            except Exception as e:
+                print(f"  [Fallback] Failed: {e}")
+                break
+
+        return results[:count]

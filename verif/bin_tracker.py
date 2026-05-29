@@ -53,6 +53,38 @@ class BinSuccessTracker:
         """Return bins that have NOT yet reached the success-rate threshold."""
         return [b for b in all_bins if self.success_rate(b) < threshold]
 
+    def is_fully_covered(self, bin_id: str, min_hits: int = 3) -> bool:
+        """
+        A bin is 100% covered when:
+          - hit at least min_hits times  (proves it is robustly reachable)
+          - every hit was clean          (DUT always correct when condition fires)
+        One hit could be a fluke; min_hits=3 gives confidence.
+        """
+        s = self._data.get(bin_id, {})
+        total = s.get("total_hits", 0)
+        clean = s.get("clean_hits", 0)
+        return total >= min_hits and clean == total
+
+    def fully_covered_bins(self, all_bins: List[str], min_hits: int = 3) -> List[str]:
+        """Return bins that have reached 100% functional coverage."""
+        return [b for b in all_bins if self.is_fully_covered(b, min_hits)]
+
+    def coverage_summary(self, all_bins: List[str], min_hits: int = 3) -> Dict[str, Any]:
+        """High-level coverage report: fully covered / partially hit / never hit."""
+        fully  = [b for b in all_bins if self.is_fully_covered(b, min_hits)]
+        never  = [b for b in all_bins if self._data.get(b, {}).get("total_hits", 0) == 0]
+        partly = [b for b in all_bins if b not in set(fully) and b not in set(never)]
+        return {
+            "total_bins":     len(all_bins),
+            "fully_covered":  len(fully),
+            "partially_hit":  len(partly),
+            "never_hit":      len(never),
+            "coverage_pct":   round(len(fully) / len(all_bins) * 100, 1) if all_bins else 0.0,
+            "fully_covered_bins":  fully,
+            "partially_hit_bins":  partly,
+            "never_hit_bins":      never,
+        }
+
     def get_stats(self) -> Dict[str, Any]:
         return {
             bin_id: {

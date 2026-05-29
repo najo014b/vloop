@@ -164,6 +164,19 @@ def crossover(parent_a: FIFOStimulus, parent_b: FIFOStimulus, stimulus_id: str) 
     )
 
 
+# Coverage-guided data corners — no pure random data anywhere in mutation
+_DATA_CORNERS = (
+    0x0000,  # all-zeros         (covers B11)
+    0x00FF,  # byte-fill low     (covers B12)
+    0xFF00,  # byte-fill high
+    0xFFFF,  # all-ones
+    0x5555,  # alternating bits
+    0xAAAA,  # alternating bits (inv)
+    0x0F0F,  # nibble low
+    0xF0F0,  # nibble high
+)
+
+
 def _apply_burst(txns: list, start: int, length: int, wr_en: int, rd_en: int) -> None:
     """Set wr_en/rd_en on a contiguous window (skip cycle 0 which holds reset)."""
     for i in range(max(1, start), min(len(txns), start + length)):
@@ -241,7 +254,7 @@ def mutate(stimulus: FIFOStimulus, mutation_rate: float) -> FIFOStimulus:
             txn.wr_en = 1
             txn.rd_en = 1
         else:
-            txn.wr_data = random.choice((0x0000, 0x00FF, 0xFFFF, random.randint(0, 0xFFFF)))
+            txn.wr_data = random.choice(_DATA_CORNERS)
 
     txns[0].syn_reset = 1
     return mutated
@@ -264,7 +277,21 @@ def diversity_score(stimulus: FIFOStimulus, others: list) -> float:
     return sum(hamming_distance(stimulus, other) for other in others) / len(others)
 
 
-def make_next_population(ranked, population_size: int, generation: int, mutation_rate: float):
+def population_avg_diversity(population: list) -> float:
+    """Calculate average Hamming distance across entire population."""
+    if len(population) <= 1:
+        return 1.0
+    total_dist = 0.0
+    count = 0
+    for i in range(len(population)):
+        for j in range(i + 1, len(population)):
+            total_dist += hamming_distance(population[i], population[j])
+            count += 1
+    return total_dist / count if count > 0 else 1.0
+
+
+def make_next_population(ranked, population_size: int, generation: int, mutation_rate: float,
+                         targeter=None):
     elite_count = max(1, population_size // 4)
     elites = [clone_stimulus(item["stimulus"], f"gen{generation:03d}_elite{i:03d}") for i, item in enumerate(ranked[:elite_count])]
     next_population = elites[:]
@@ -278,21 +305,43 @@ def make_next_population(ranked, population_size: int, generation: int, mutation
 
     parent_pool = [item["stimulus"] for item in sorted(parent_candidates, key=aug_fitness, reverse=True)]
 
-    # Diversity preservation: reject children too similar to existing population
     max_attempts = population_size * 5
     attempts = 0
+    llm_count = 0
+    ga_count = 0
+
     while len(next_population) < population_size:
+        # Diversity stalled: always fall back to LLM (from existing bin coverage data)
+        if targeter is not None and attempts > max_attempts // 2:
+            active_bins = set(targeter.tracker.active_bins(targeter.all_bins, threshold=0.6))
+            if active_bins:
+                try:
+                    llm_stim = targeter.generate_targeted_stimulus(
+                        f"gen{generation:03d}_llm_div_{llm_count:02d}",
+                        focus_bins=active_bins,
+                    )
+                    next_population.append(llm_stim)
+                    llm_count += 1
+                    attempts = 0
+                    continue
+                except Exception:
+                    pass  # LLM failed, force-add the GA child below
+
+        # Primary: diversity-preserved GA crossover + mutation (no random data)
         parent_a, parent_b = random.sample(parent_pool, 2)
-        child_id = f"gen{generation:03d}_ga{len(next_population):03d}"
+        child_id = f"gen{generation:03d}_ga{ga_count:03d}"
         child = mutate(crossover(parent_a, parent_b, child_id), mutation_rate)
         min_dist = min(hamming_distance(child, existing) for existing in next_population)
         if min_dist >= 0.05 or attempts >= max_attempts:
             next_population.append(child)
+            ga_count += 1
             attempts = 0
         else:
             attempts += 1
 
+    print(f"    Next pop: {elite_count} elites + {ga_count} GA + {llm_count} LLM(diversity) = {len(next_population)}")
     return next_population[:population_size]
+
 
 
 def main():
@@ -302,9 +351,14 @@ def main():
         default=None,
         help="pydantic_ai model name, for example google:gemini-2.5-flash. Overrides PYDANTIC_AI_MODEL.",
     )
-    parser.add_argument("--population-size", type=int, default=6, help="Number of stimuli per generation.")
-    parser.add_argument("--generations", type=int, default=100, help="Maximum GA generations.")
+    parser.add_argument("--population-size", type=int, default=50, help="Number of stimuli per generation (50 recommended).")
+    parser.add_argument("--generations", type=int, default=10000, help="Maximum GA generations (will terminate early if coverage goal met).")
     parser.add_argument("--target-score", type=float, default=12.0, help="Stop when best fitness reaches this score.")
+    parser.add_argument("--diversity-threshold", type=float, default=0.08, help="Trigger LLM if population diversity drops below this.")
+    parser.add_argument("--llm-batch-size", type=int, default=10,
+                        help="Stimuli per LLM call (default 10 → 5 calls for N=50).")
+    parser.add_argument("--min-hits", type=int, default=3,
+                        help="Min clean hits per bin to declare 100%% functional coverage.")
     parser.add_argument("--mutation-rate", type=float, default=0.08, help="Per-transaction mutation probability.")
     parser.add_argument("--seed", type=int, default=1, help="Random seed for GA crossover and mutation.")
     parser.add_argument("--run-name", default=None, help="Optional output/runs folder name for this run.")
@@ -338,12 +392,15 @@ def main():
     _init_focus  = set(targeter.selector.select(_init_active))
     print(targeter.llm_prompt(active_bins=_init_active, focus_bins=_init_focus))
 
-    # Step 2: Generate initial chromosome population with pydantic_ai
-    print(f"\n[2] Generating initial population N={args.population_size}")
-    population = [
-        targeter.generate_targeted_stimulus(f"gen000_llm{i:03d}")
-        for i in range(args.population_size)
-    ]
+    # Step 2: Generate initial population — batch calls (batch_size per API call)
+    print(f"\n[2] Generating initial population N={args.population_size} "
+          f"({args.llm_batch_size} stimuli per LLM call)")
+    population = targeter.generate_population(
+        args.population_size,
+        stimulus_id_prefix="gen000_llm",
+        batch_size=args.llm_batch_size,
+    )
+    print(f"    Initial population ready: {len(population)} stimuli")
 
     # Step 3: GA loop - execute SW and DUT, collect coverage/errors, score, evolve, feedback missed bins
     model = FIFOSoftwareModel(depth=args.fifo_depth, width=16)
@@ -425,24 +482,67 @@ def main():
             f"best={current_best['score']:.0f}/12 dut_mismatches={len(current_best['mismatches'])} "
             f"overall={best['score']:.0f}/12 overall_dut_mismatches={len(best['mismatches'])} "
             f"missed={sorted(missed_bins)} "
-            f"active={len(active_bins)}/skip={len(skipped_bins)}"
+            f"active={len(active_bins)}/skip={len(skipped_bins)} "
+            f"pop_size={len(population)}"
         )
 
-        if best["score"] >= args.target_score and len(best["mismatches"]) == 0:
-            print(" Termination: target coverage satisfied")
+        # PRIMARY TERMINATION: 100% functional coverage
+        # A bin is 100% covered when hit >= min_hits times AND every hit was clean
+        cov = targeter.tracker.coverage_summary(targeter.all_bins, min_hits=args.min_hits)
+        if cov["fully_covered"] == cov["total_bins"] and len(best["mismatches"]) == 0:
+            print("\n" + "=" * 60)
+            print(" TERMINATION: 100% Functional Coverage Achieved")
+            print("=" * 60)
+            print(f"   All {cov['total_bins']} bins fully covered "
+                  f"(each hit >= {args.min_hits}x with zero violations)")
+            print(f"   Zero DUT mismatches")
+            print(f"   Generation: {generation}")
+            print("=" * 60 + "\n")
             break
 
-        population = make_next_population(ranked, args.population_size, generation + 1, args.mutation_rate)
+        # Diversity check — LLM fallback is always enabled inside make_next_population
+        pop_diversity = population_avg_diversity(population)
+        hardest = sorted(
+            [(b, targeter.tracker.success_rate(b)) for b in active_bins],
+            key=lambda x: x[1],
+        )
+        diversity_flag = "LOW" if pop_diversity < args.diversity_threshold else "OK"
+        print(f"  [Diversity={pop_diversity:.4f} {diversity_flag}] hardest bins: "
+              + " ".join(f"{b}:{r:.0%}" for b, r in hardest[:4]))
+
+        population = make_next_population(
+            ranked, args.population_size, generation + 1, args.mutation_rate,
+            targeter=targeter,
+        )
 
         if missed_bins:
             llm_slots = max(1, args.population_size // 3)
-            for slot in range(llm_slots):
-                population[-(slot + 1)] = targeter.generate_targeted_stimulus(
-                    f"gen{generation + 1:03d}_llm_feedback_{slot:02d}",
-                    focus_bins=missed_bins,
-                )
+            print(f"  [LLM Feedback] {llm_slots} slots → {sorted(missed_bins)}")
+            new_stims = targeter.generate_population(
+                llm_slots,
+                stimulus_id_prefix=f"gen{generation + 1:03d}_feedback",
+                focus_bins=missed_bins,
+                batch_size=min(llm_slots, args.llm_batch_size),
+            )
+            for i, stim in enumerate(new_stims):
+                population[-(i + 1)] = stim
+        
+        # Show active bins for next iteration
+        print(f"  [Active Bins for Next Generation] {len(active_bins)} bins still below 60% clean-hit threshold:")
+        for b, rate in sorted([(b, targeter.tracker.success_rate(b)) for b in active_bins], key=lambda x: x[1]):
+            print(f"     {b}: {rate:.1%}")
     else:
-        print(" Termination: generation limit reached")
+        print("\n" + "="*60)
+        print(" ⚠️  TERMINATION: Generation Limit Reached (Fallback)")
+        print("="*60)
+        print(f" Maximum {args.generations} generations executed")
+        print(f" Best achieved: {best['score']:.0f}/12 bins, {len(best['mismatches'])} DUT mismatches")
+        print(f" Coverage Goal: All 12 bins + Zero mismatches NOT YET SATISFIED")
+        print(f"\n  To continue searching:")
+        print(f"  • Increase --generations (higher limit)")
+        print(f"  • Lower --diversity-threshold (trigger LLM earlier when GA converges)")
+        print(f"  • Increase --population-size (more diverse initial population)")
+        print("="*60 + "\n")
 
     stim = clone_stimulus(best["stimulus"], "stim_001")
     hits = best["hits"]
