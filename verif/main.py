@@ -21,7 +21,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 from targeter import PartialBinTargeter
 from software_model.software_model import FIFOSoftwareModel
-from rtl_dir.coverplan import evaluate_coverage, fitness_score
+from rtl_dir.coverplan import evaluate_coverage_with_assertions, fitness_score
 from scoreboard import run_scoreboard, print_report
 from models import FIFOStimulus, FIFOTransaction
 
@@ -125,9 +125,10 @@ def evaluate_stimulus(
     dut_output_dir: Path | None = None,
 ):
     sw_responses = model.run(stimulus)
-    hits = evaluate_coverage(stimulus, sw_responses)
+    hits, bin_violations = evaluate_coverage_with_assertions(stimulus, sw_responses)
     score = fitness_score(hits)
-    mismatches = run_scoreboard(stimulus, sw_responses)
+    mismatches = run_scoreboard(stimulus, sw_responses, depth=model.depth)
+    mismatches.extend(bin_violations)
     dut_responses = []
 
     if dut_output_dir is not None:
@@ -163,14 +164,72 @@ def crossover(parent_a: FIFOStimulus, parent_b: FIFOStimulus, stimulus_id: str) 
     )
 
 
-def mutate(stimulus: FIFOStimulus, mutation_rate: float) -> FIFOStimulus:
-    mutated = clone_stimulus(stimulus, stimulus.stimulus_id)
+def _apply_burst(txns: list, start: int, length: int, wr_en: int, rd_en: int) -> None:
+    """Set wr_en/rd_en on a contiguous window (skip cycle 0 which holds reset)."""
+    for i in range(max(1, start), min(len(txns), start + length)):
+        txns[i].wr_en = wr_en
+        txns[i].rd_en = rd_en
 
-    for txn in mutated.transactions[1:]:
+
+def mutate(stimulus: FIFOStimulus, mutation_rate: float) -> FIFOStimulus:
+    from rtl_dir.coverplan import DEPTH
+
+    mutated = clone_stimulus(stimulus, stimulus.stimulus_id)
+    txns = mutated.transactions
+
+    # Aggressive structural operators (applied once per mutate call when triggered)
+    aggressive_roll = random.random()
+    if aggressive_roll < mutation_rate * 3:
+        op = random.choice(("burst_write", "burst_read", "boundary_dance",
+                            "overflow_probe", "underflow_probe", "reset_mid"))
+        n = len(txns)
+        mid = n // 2
+
+        if op == "burst_write":
+            # Fill FIFO: write DEPTH+2 times from a random start
+            start = random.randint(1, max(1, n - DEPTH - 4))
+            _apply_burst(txns, start, DEPTH + 2, wr_en=1, rd_en=0)
+
+        elif op == "burst_read":
+            # Drain FIFO: read DEPTH+2 times from the middle
+            start = random.randint(mid - 5, mid)
+            _apply_burst(txns, max(1, start), DEPTH + 2, wr_en=0, rd_en=1)
+
+        elif op == "boundary_dance":
+            # Fill to DEPTH-1, then one more write (triggers B3/B6), then read back
+            start = random.randint(1, max(1, n - DEPTH - 6))
+            _apply_burst(txns, start, DEPTH - 1, wr_en=1, rd_en=0)
+            edge = min(n - 1, start + DEPTH - 1)
+            txns[edge].wr_en = 1
+            txns[edge].rd_en = 0
+            _apply_burst(txns, edge + 1, 4, wr_en=0, rd_en=1)
+
+        elif op == "overflow_probe":
+            # Write DEPTH cycles then keep writing (stresses overflow blocking)
+            start = random.randint(1, max(1, n - DEPTH - 8))
+            _apply_burst(txns, start, DEPTH + 4, wr_en=1, rd_en=0)
+
+        elif op == "underflow_probe":
+            # Read from empty repeatedly (stresses underflow blocking)
+            start = random.randint(1, 5)
+            _apply_burst(txns, start, 6, wr_en=0, rd_en=1)
+
+        elif op == "reset_mid":
+            # Assert syn_reset in the middle of a busy sequence
+            reset_cycle = random.randint(mid - 5, mid + 5)
+            if 1 <= reset_cycle < n:
+                txns[reset_cycle].syn_reset = 1
+                txns[reset_cycle].wr_en = 0
+                txns[reset_cycle].rd_en = 0
+
+    # Per-transaction bit-flip mutations (original operators)
+    for txn in txns[1:]:
         if random.random() >= mutation_rate:
             continue
+        if txn.syn_reset == 1:
+            continue
 
-        choice = random.choice(("wr_en", "rd_en", "idle", "data"))
+        choice = random.choice(("wr_en", "rd_en", "idle", "data", "simultaneous"))
         if choice == "wr_en":
             txn.wr_en = 1 - int(txn.wr_en)
         elif choice == "rd_en":
@@ -178,11 +237,31 @@ def mutate(stimulus: FIFOStimulus, mutation_rate: float) -> FIFOStimulus:
         elif choice == "idle":
             txn.wr_en = 0
             txn.rd_en = 0
+        elif choice == "simultaneous":
+            txn.wr_en = 1
+            txn.rd_en = 1
         else:
-            txn.wr_data = random.choice((0x0000, 0x00FF, random.randint(0, 0xFFFF)))
+            txn.wr_data = random.choice((0x0000, 0x00FF, 0xFFFF, random.randint(0, 0xFFFF)))
 
-    mutated.transactions[0].syn_reset = 1
+    txns[0].syn_reset = 1
     return mutated
+
+
+def hamming_distance(stim_a: FIFOStimulus, stim_b: FIFOStimulus) -> float:
+    n = min(len(stim_a.transactions), len(stim_b.transactions))
+    if n == 0:
+        return 0.0
+    diffs = sum(
+        1 for a, b in zip(stim_a.transactions[:n], stim_b.transactions[:n])
+        if a.wr_en != b.wr_en or a.rd_en != b.rd_en
+    )
+    return diffs / n
+
+
+def diversity_score(stimulus: FIFOStimulus, others: list) -> float:
+    if not others:
+        return 1.0
+    return sum(hamming_distance(stimulus, other) for other in others) / len(others)
 
 
 def make_next_population(ranked, population_size: int, generation: int, mutation_rate: float):
@@ -190,11 +269,28 @@ def make_next_population(ranked, population_size: int, generation: int, mutation
     elites = [clone_stimulus(item["stimulus"], f"gen{generation:03d}_elite{i:03d}") for i, item in enumerate(ranked[:elite_count])]
     next_population = elites[:]
 
-    parent_pool = [item["stimulus"] for item in ranked[: max(2, population_size // 2)]]
+    # Diversity-augmented parent selection: prefer fit parents that differ from elites
+    elite_stims = list(next_population)
+    parent_candidates = ranked[: max(2, population_size // 2)]
+
+    def aug_fitness(item):
+        return item["fitness"] + 0.5 * diversity_score(item["stimulus"], elite_stims)
+
+    parent_pool = [item["stimulus"] for item in sorted(parent_candidates, key=aug_fitness, reverse=True)]
+
+    # Diversity preservation: reject children too similar to existing population
+    max_attempts = population_size * 5
+    attempts = 0
     while len(next_population) < population_size:
         parent_a, parent_b = random.sample(parent_pool, 2)
-        child = crossover(parent_a, parent_b, f"gen{generation:03d}_ga{len(next_population):03d}")
-        next_population.append(mutate(child, mutation_rate))
+        child_id = f"gen{generation:03d}_ga{len(next_population):03d}"
+        child = mutate(crossover(parent_a, parent_b, child_id), mutation_rate)
+        min_dist = min(hamming_distance(child, existing) for existing in next_population)
+        if min_dist >= 0.05 or attempts >= max_attempts:
+            next_population.append(child)
+            attempts = 0
+        else:
+            attempts += 1
 
     return next_population[:population_size]
 
@@ -327,11 +423,12 @@ def main():
         population = make_next_population(ranked, args.population_size, generation + 1, args.mutation_rate)
 
         if missed_bins:
-            llm_index = len(population) - 1
-            population[llm_index] = targeter.generate_targeted_stimulus(
-                f"gen{generation + 1:03d}_llm_feedback",
-                focus_bins=missed_bins,
-            )
+            llm_slots = max(1, args.population_size // 3)
+            for slot in range(llm_slots):
+                population[-(slot + 1)] = targeter.generate_targeted_stimulus(
+                    f"gen{generation + 1:03d}_llm_feedback_{slot:02d}",
+                    focus_bins=missed_bins,
+                )
     else:
         print(" Termination: generation limit reached")
 

@@ -1,0 +1,92 @@
+{
+  "dut": "fifo",
+  "depth": 32,
+  "width": 16,
+  "bins": [
+    {
+      "id": "B1",
+      "description": "Write-into-empty: wr_en asserted while FIFO is empty (first entry insertion)",
+      "pre_cond": "empty==1",
+      "operation": "wr_en=1",
+      "post_assert": "count_increased",
+      "bug_class": "empty_flag_stuck_high"
+    },
+    {
+      "id": "B2",
+      "description": "Read-from-full: rd_en asserted while FIFO is full (begin draining)",
+      "pre_cond": "full==1",
+      "operation": "rd_en=1",
+      "post_assert": "full_cleared",
+      "bug_class": "full_flag_stuck_high"
+    },
+    {
+      "id": "B3",
+      "description": "Write-to-full: wr_en when count==DEPTH-1 transitions FIFO to full",
+      "pre_cond": "count==DEPTH-1",
+      "operation": "wr_en=1",
+      "post_assert": "full_set",
+      "bug_class": "off_by_one_full"
+    },
+    {
+      "id": "B4",
+      "description": "Read-to-empty: rd_en when count==1 transitions FIFO to empty",
+      "pre_cond": "count==1",
+      "operation": "rd_en=1",
+      "post_assert": "empty_set",
+      "bug_class": "off_by_one_empty"
+    },
+    {
+      "id": "B5",
+      "description": "Simultaneous read+write: count stable, data passes through (back-pressure bypass)",
+      "operation": "wr_en=1, rd_en=1",
+      "post_assert": "count_stable",
+      "bug_class": "simultaneous_rw_count_corruption"
+    },
+    {
+      "id": "B6",
+      "description": "Overflow attempt: wr_en when full must be silently blocked (count stays at DEPTH)",
+      "pre_cond": "full==1",
+      "operation": "wr_en=1",
+      "post_assert": "count_stable",
+      "bug_class": "overflow_not_blocked"
+    },
+    {
+      "id": "B7",
+      "description": "Underflow attempt: rd_en when empty must be silently ignored (count stays at 0)",
+      "pre_cond": "empty==1",
+      "operation": "rd_en=1",
+      "post_assert": "count_stable",
+      "bug_class": "underflow_not_blocked"
+    },
+    {
+      "id": "B8",
+      "description": "Fully-full state: FIFO reaches count==DEPTH with full==1",
+      "pre_cond": "count==DEPTH",
+      "bug_class": "full_flag_wrong_at_depth"
+    },
+    {
+      "id": "B9",
+      "description": "Near-full state: FIFO reaches count==DEPTH-1 (one slot left)",
+      "pre_cond": "count==DEPTH-1",
+      "bug_class": "near_full_pointer_corruption"
+    },
+    {
+      "id": "B10",
+      "description": "Single-entry state: FIFO count==1, both empty==0 and full==0",
+      "pre_cond": "count==1",
+      "bug_class": "single_entry_flag_glitch"
+    },
+    {
+      "id": "B11",
+      "description": "Data corner: write all-zeros 0x0000 — stress zero-detect and data path",
+      "operation": "wr_en=1, wr_data=0x0000",
+      "bug_class": "zero_data_masking"
+    },
+    {
+      "id": "B12",
+      "description": "Data corner: write byte-fill 0x00FF — stress lower-byte data path",
+      "operation": "wr_en=1, wr_data=0x00FF",
+      "bug_class": "partial_byte_corruption"
+    }
+  ]
+}
