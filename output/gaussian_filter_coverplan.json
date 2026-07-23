@@ -1,0 +1,90 @@
+{
+  "dut": "gaussian_filter",
+  "toplevel": "g_filter_cgat",
+  "data_width": 8,
+  "image_width": 640,
+  "kernel": [[1, 2, 1], [2, 4, 2], [1, 2, 1]],
+  "kernel_sum": 16,
+  "bins": [
+    {
+      "id": "B1",
+      "description": "Accept pixel: valid_in high pushes a pixel into the line-buffer / window pipeline",
+      "operation": "valid_in=1",
+      "post_assert": "no_valid_out_before_primed",
+      "bug_class": "input_not_accepted"
+    },
+    {
+      "id": "B2",
+      "description": "Pipeline bubble: valid_in low must hold the window and counters (no phantom advance)",
+      "operation": "valid_in=0",
+      "post_assert": "pipeline_holds",
+      "bug_class": "bubble_advances_pipeline"
+    },
+    {
+      "id": "B3",
+      "description": "Streaming: back-to-back valid pixels (valid_in high on consecutive accepted cycles)",
+      "pre_cond": "accepted==1",
+      "operation": "valid_in=1",
+      "bug_class": "streaming_throughput_loss"
+    },
+    {
+      "id": "B4",
+      "description": "Gapped stream: valid_in drops right after an accepted pixel (single-cycle gap)",
+      "pre_cond": "accepted==1",
+      "operation": "valid_in=0",
+      "bug_class": "gap_handling_error"
+    },
+    {
+      "id": "B5",
+      "description": "Data corner: drive pixel_in 0x00 (black) while valid — stress zero-detect / accumulate",
+      "operation": "valid_in=1, pixel_in=0x00",
+      "bug_class": "zero_pixel_masking"
+    },
+    {
+      "id": "B6",
+      "description": "Data corner: drive pixel_in 0xFF (white) while valid — stress accumulate/normalize saturation",
+      "operation": "valid_in=1, pixel_in=0xFF",
+      "bug_class": "saturation_overflow"
+    },
+    {
+      "id": "B7",
+      "description": "Data corner: drive pixel_in 0x80 (mid-scale) while valid — stress rounding of >>4 divide",
+      "operation": "valid_in=1, pixel_in=0x80",
+      "bug_class": "rounding_error"
+    },
+    {
+      "id": "B8",
+      "description": "Window priming: col_count >= 1 (window has begun shifting in the current row)",
+      "pre_cond": "col_count>=1",
+      "bug_class": "line_buffer_addressing"
+    },
+    {
+      "id": "B9",
+      "description": "Window loaded: col_count >= 3 (several pixels buffered, full 3-wide window populated)",
+      "pre_cond": "col_count>=3",
+      "bug_class": "window_shift_corruption"
+    },
+    {
+      "id": "B10",
+      "description": "Reset mid-stream: rst asserted with col_count > 0 must clear the whole datapath",
+      "pre_cond": "col_count>0",
+      "operation": "rst=1",
+      "post_assert": "pipeline_cleared",
+      "bug_class": "reset_incomplete"
+    },
+    {
+      "id": "B11",
+      "description": "Reset while idle: rst asserted with col_count == 0 (clean power-on state)",
+      "pre_cond": "col_count==0",
+      "operation": "rst=1",
+      "bug_class": "reset_glitch"
+    },
+    {
+      "id": "B12",
+      "description": "Filtered output: valid_out asserted once two rows are buffered (row_count >= 2)",
+      "pre_cond": "row_count>=2",
+      "post_assert": "pixel_out_in_8bit_range",
+      "bug_class": "valid_out_never_asserts"
+    }
+  ]
+}

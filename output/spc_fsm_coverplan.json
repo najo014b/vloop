@@ -1,0 +1,96 @@
+{
+  "dut": "spc_fsm",
+  "toplevel": "SPC_FSM_stuck",
+  "data_width": 8,
+  "states": ["IDLE", "SEND_ACK", "TRANSFER", "COMPLETE"],
+  "bins": [
+    {
+      "id": "B1",
+      "description": "Start request: req asserted while in IDLE launches the handshake (IDLE -> SEND_ACK)",
+      "pre_cond": "state==IDLE",
+      "operation": "req=1",
+      "post_assert": "ack_and_busy_set",
+      "bug_class": "start_request_missed"
+    },
+    {
+      "id": "B2",
+      "description": "Idle hold: req low while in IDLE keeps the FSM parked (no spurious start)",
+      "pre_cond": "state==IDLE",
+      "operation": "req=0",
+      "post_assert": "stays_idle",
+      "bug_class": "false_start"
+    },
+    {
+      "id": "B3",
+      "description": "Ack cycle: FSM in SEND_ACK pulses ack/busy then advances (SEND_ACK -> TRANSFER)",
+      "pre_cond": "state==SEND_ACK",
+      "post_assert": "busy_set_ack_cleared",
+      "bug_class": "ack_state_hang"
+    },
+    {
+      "id": "B4",
+      "description": "Transfer stall: ready low in TRANSFER holds the FSM waiting for the peer",
+      "pre_cond": "state==TRANSFER",
+      "operation": "ready=0",
+      "post_assert": "stays_transfer",
+      "bug_class": "premature_complete"
+    },
+    {
+      "id": "B5",
+      "description": "Transfer complete: ready high in TRANSFER advances to COMPLETE and pulses done",
+      "pre_cond": "state==TRANSFER",
+      "operation": "ready=1",
+      "post_assert": "done_set",
+      "bug_class": "complete_not_reached"
+    },
+    {
+      "id": "B6",
+      "description": "Done pulse: FSM in COMPLETE must pulse done for one cycle and return to IDLE",
+      "pre_cond": "state==COMPLETE",
+      "post_assert": "returns_to_idle",
+      "bug_class": "complete_stuck"
+    },
+    {
+      "id": "B7",
+      "description": "Busy activity: busy asserted during SEND_ACK / TRANSFER",
+      "pre_cond": "busy==1",
+      "bug_class": "busy_flag_stuck"
+    },
+    {
+      "id": "B8",
+      "description": "Done activity: done asserted in COMPLETE",
+      "pre_cond": "done==1",
+      "bug_class": "done_flag_stuck"
+    },
+    {
+      "id": "B9",
+      "description": "Ack activity: ack asserted in SEND_ACK",
+      "pre_cond": "ack==1",
+      "bug_class": "ack_flag_missing"
+    },
+    {
+      "id": "B10",
+      "description": "Reset mid-transaction: rst asserted while state != IDLE aborts back to IDLE",
+      "pre_cond": "state!=IDLE",
+      "operation": "rst=1",
+      "post_assert": "returns_to_idle",
+      "bug_class": "reset_ignored"
+    },
+    {
+      "id": "B11",
+      "description": "Data corner: drive data_in 0x00 during TRANSFER — stress zero-detect on the data path",
+      "pre_cond": "state==TRANSFER",
+      "operation": "data_in=0x00",
+      "post_assert": "data_out_passthrough",
+      "bug_class": "zero_data_masking"
+    },
+    {
+      "id": "B12",
+      "description": "Data corner: drive data_in 0xFF during TRANSFER — stress the full-width data path",
+      "pre_cond": "state==TRANSFER",
+      "operation": "data_in=0xFF",
+      "post_assert": "data_out_passthrough",
+      "bug_class": "data_path_corruption"
+    }
+  ]
+}

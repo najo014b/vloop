@@ -1,0 +1,8 @@
+{
+  "name": "fifo",
+  "rtl_dir": "../../../rtl_dir",
+  "toplevel": "fifo",
+  "cocotb_module": "generic_cocotb",
+  "simulator": "ghdl",
+  "num_transactions": 50
+}

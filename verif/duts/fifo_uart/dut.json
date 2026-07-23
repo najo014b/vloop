@@ -1,0 +1,24 @@
+{
+  "name": "fifo_uart",
+  "rtl_dir": "../../../rtl_dir/FIFO_UART",
+  "toplevel": "f_uart_wfsm",
+  "cocotb_module": "generic_cocotb",
+  "simulator": "ghdl",
+  "num_transactions": 64,
+  "clock_signal": "clk",
+  "rtl_sources": [
+    "rtl_dir/FIFO_UART/FIFO.vhd",
+    "rtl_dir/FIFO_UART/UART_TX.vhd",
+    "rtl_dir/FIFO_UART/TOP_WRAPPER.vhd"
+  ],
+  "input_signal_map": {
+    "rst": "rst",
+    "write": "write",
+    "data_write": "data_write"
+  },
+  "output_signal_map": {
+    "tx_serial": "tx_serial",
+    "fifo_full": "fifo_full",
+    "fifo_empty": "fifo_empty"
+  }
+}

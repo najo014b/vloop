@@ -1,71 +1,119 @@
-# FIFO LLM + GA Verification Project
+# LLM + GA Hardware Verification Framework
 
-This project verifies a VHDL FIFO design using a coverage-driven loop made of:
+A DUT-agnostic, coverage-driven verification framework combining:
 
-- `pydantic_ai` LLM stimulus generation
-- a Python FIFO software/reference model
-- a VHDL DUT simulated with cocotb + GHDL
-- DUT-vs-software-model scoreboard comparison
-- coverage and fitness scoring
-- a genetic algorithm loop with selection, crossover, mutation, and feedback to the LLM
+- `pydantic_ai` LLM stimulus generation, constrained to each DUT's declared field schema
+- a generic genetic algorithm (selection, crossover, mutation, stagnation-triggered escalation)
+- VHDL/Verilog DUT simulation via a single generic cocotb driver + GHDL
+- a Python (or external C/C++/SystemC) golden reference model per DUT
+- DUT-vs-golden scoreboard comparison, coverage bin tracking, and trace-wide assertions
+- optional golden-free "assertion mode" for DUTs with no reference model
 
-The goal is to generate meaningful FIFO stimulus, execute the same stimulus on both the software model and the VHDL DUT, detect mismatches, and improve future stimulus using coverage feedback.
+The engine, GA operators, scoreboard, and cocotb driver name no specific DUT or signal. A new DUT is onboarded by adding a small plugin package under `verif/duts/` — everything else (schema inference, stimulus generation, GA evolution, cocotb driving, scoring) is reused unchanged. Four DUTs currently ship with the framework: `fifo`, `fifo_uart`, `gaussian_filter`, `spc_fsm`.
 
 ## High-Level Flow
 
-The implemented flow follows this structure:
-
 ```text
-Fixed coverage plan
-  -> pydantic_ai LLM stimulus generation
-  -> generate initial population N
+Load DUT package (RTL + golden model + coverage bins)
+  -> infer/read transaction schema
+  -> generate initial population N (LLM or local patterns)
   -> for each stimulus candidate:
-       execute Python software model
-       execute VHDL DUT with cocotb/GHDL
-       collect coverage
-       collect DUT/SW mismatches
-       calculate fitness
-  -> selection / crossover / mutation
-  -> feedback missed bins to LLM
-  -> create new population
+       run golden model (or DUT trace, in assertion mode)
+       run VHDL/Verilog DUT via cocotb/GHDL (optional, --dut-mode all)
+       evaluate coverage bins + trace-wide assertions
+       compare DUT vs golden responses
+       compute fitness = coverage_score - 0.25 * mismatches
+  -> rank, elitism, crossover, mutation -> next population
+  -> stagnation check -> escalate with bin-targeted corner stimuli
   -> termination check
 ```
 
-Termination happens when the target coverage score is reached and DUT/SW mismatches are zero, or when the generation limit is reached.
+Termination: all coverage bins hit **and** zero mismatches, or the generation limit is reached.
 
 ## Repository Layout
 
 ```text
 README.md
 requirements.txt
+run_sc                        run cheatsheet (conda)
 .env.example
 
-rtl_dir/
-  fifo.vhd                 VHDL FIFO DUT
-  coverplan.py             Coverage bin definitions and fitness score
-
-software_model/
-  software_model.py        Python FIFO reference model
+rtl_dir/                      RTL sources for all DUTs
+  fifo.vhd
+  gaussian_filter.vhd
+  SPC_FSM.vhd
+  FIFO_UART/                  FIFO.vhd, UART_TX.vhd, TOP_WRAPPER.vhd
 
 verif/
-  main.py                  Main LLM + GA + DUT/SW loop
-  targeter.py              pydantic_ai LLM stimulus generator
-  models.py                Main Pydantic data models
-  stimulus_schema.py       Additional stimulus schema
-  scoreboard.py            DUT vs software model comparison
-  llm_generator.py         Alternate pydantic_ai stimulus helper
+  run_generic.py              CLI entry point - run any DUT through the engine
+  rtl_parser.py                parses RTL ports (used for schema/signal auto-derivation)
+  bin_tracker.py               cross-run/cross-generation per-bin hit stats (BinSuccessTracker, BinSelector)
+
+  core/                        DUT-agnostic engine - names no specific DUT or signal
+    adapter.py                 DUTAdapter dataclass + load_adapter() plugin loader
+    schema.py                  TransactionSchema / Field / FieldKind
+    ga.py                      crossover, mutation, structural patterns, diversity/Hamming distance
+    generator.py                LLMStimulusGenerator - schema-driven pydantic-ai stimulus generation
+    engine.py                  GenericEngine - main GA loop, stagnation escalation
+    scoreboard.py               DUT-vs-golden comparison, coverage evaluation, assertion evaluation
+    golden_backends.py          SubprocessGoldenModel - external C/C++/SystemC golden models
+
+  duts/                        one plugin package per DUT
+    fifo/                      model.py, coverage.py, dut.json
+    fifo_uart/                 model.py, coverage.py, dut.json
+    gaussian_filter/           model.py, coverage.py, dut.json
+    spc_fsm/                   model.py, coverage.py, dut.json
 
 testbench/
-  test_fifo_cocotb.py      cocotb testbench
-  test_fifo_runner.py      pytest/cocotb-test runner
-  Makefile                 Make-based runner kept for compatibility
+  generic_cocotb.py            single DUT-agnostic cocotb driver, driven by a field->signal map
+  generic_runner.py            pytest/cocotb-test subprocess entry point
+  Makefile
+
+examples/
+  golden_models/               example external golden models (C/C++/SystemC) per DUT
 
 output/
-  runs/                    Main LLM/GA experiment runs
-  cocotb/                  Latest standalone cocotb run
-  cocotb_archive/          Archived standalone cocotb runs
-  cocotb_build/            Temporary simulator build files
+  runs/                        legacy single-DUT run outputs
+  generic_runs/                 run_generic.py outputs, one folder per run: <dut>_<timestamp>/
+  <dut>_coverplan.json          human-readable coverage bin definitions per DUT
+  bin_success_rates.json        cross-run per-bin hit/clean-hit success rates
+  cocotb_build/                 temporary GHDL/cocotb build files (safe to delete, regenerated)
 ```
+
+## The DUT Plugin Contract
+
+A DUT is a directory discovered by convention under `verif/duts/<name>/`:
+
+```text
+<dut_dir>/
+    rtl/                  (1) RTL sources (.vhd/.vhdl/.v/.sv) - or point rtl_dir elsewhere in the manifest
+    model.py               (2) defines GOLDEN: GoldenModel, or build_golden()  - OPTIONAL, see below
+    coverage.py             (3) defines BINS: dict[str, predicate]  - REQUIRED, non-empty
+                                 optional POST_ASSERTIONS, ASSERTIONS, BIN_DESCRIPTIONS, MANDATORY_VALUES
+    dut.json | dut.toml     optional manifest: overrides + signal map
+```
+
+`testbench.py` is not needed per DUT - `testbench/generic_cocotb.py` drives every DUT identically from the manifest's field->signal map.
+
+Anything the manifest omits is auto-derived:
+
+- transaction schema -> parsed from RTL input ports (`rtl_parser.py`)
+- toplevel / DUT name -> from the RTL entity/module
+- clock port -> name heuristic
+- signal map (field -> pin) -> identity (field name == RTL port name)
+
+Omitting `GOLDEN` from `model.py` entirely runs the DUT in **golden-free "assertion mode"**: there is no reference model, the DUT trace is the observed behaviour, and coverage bins + trace-wide `ASSERTIONS` are the sole oracle. `run_generic.py` forces `--dut-mode all` automatically in this case, since the RTL must run.
+
+Escape hatch: a package's `model.py` can define `build_adapter(rtl_dir, manifest)` to construct the `DUTAdapter` fully by hand, bypassing all auto-wiring.
+
+### Shipped DUTs
+
+| DUT | Toplevel | Bins | Notes |
+|---|---|---|---|
+| `fifo` | `fifo` | 12 | golden-referenced |
+| `fifo_uart` | `f_uart_wfsm` | - | golden-referenced, custom signal map |
+| `gaussian_filter` | `g_filter_cgat` | 12 | golden-referenced, streaming pixel pipeline |
+| `spc_fsm` | `SPC_FSM_stuck` | 12 | golden-referenced FSM |
 
 ## Environment
 
@@ -76,22 +124,9 @@ conda activate lenv
 python -m pip install -r requirements.txt
 ```
 
-Required Python packages are listed in `requirements.txt`, including:
+Required Python packages are listed in `requirements.txt`, including `pydantic`, `pydantic-ai`, `openai`, `anthropic`, `python-dotenv`, `cocotb`, `cocotb-test`, `pytest`.
 
-- `pydantic-ai`
-- `openai`
-- `anthropic`
-- `python-dotenv`
-- `cocotb`
-- `cocotb-test`
-- `pytest`
-
-External tools are also required:
-
-- GHDL
-- Make
-
-On this Windows setup, these were installed using `winget`. Verify:
+External tools also required: **GHDL** and **Make**. On this Windows setup these were installed using `winget`. Verify:
 
 ```powershell
 where ghdl
@@ -104,547 +139,108 @@ If they are not found after installation, close and reopen VS Code or the termin
 
 ## LLM Key Setup
 
-Create a `.env` file in the project root. Do not commit this file.
-
-Example:
+Create a `.env` file in the project root (never commit it):
 
 ```text
 OPENAI_API_KEY=your_actual_key_here
-PYDANTIC_AI_MODEL=google:gemini-2.5-flash
-```
-
-You can store keys for multiple providers:
-
-```text
-OPENAI_API_KEY=...
 ANTHROPIC_API_KEY=...
 PYDANTIC_AI_MODEL=google:gemini-2.5-flash
 ```
 
-Use a different model for one run with `--model`:
+`pydantic_ai` chooses the provider from the model prefix (`openai:`, `anthropic:`, `google:`, ...). Override per run with `--model`.
+
+## Running
+
+Entry point is `verif/run_generic.py`. Pick a DUT with `--dut` (a name under `verif/duts/`, or a path).
 
 ```powershell
-python verif\main.py --model google:gemini-2.5-flash-mini
-python verif\main.py --model anthropic:claude-3-5-sonnet-latest
+# Zero API calls, model-only smoke test
+python verif/run_generic.py --dut fifo --run-locally --dut-mode off --population-size 50 --generations 200
+
+# Zero API calls, with real GHDL RTL simulation
+python verif/run_generic.py --dut fifo --run-locally --dut-mode all --population-size 50 --generations 50
+
+# LLM-driven generation + RTL simulation
+python verif/run_generic.py --dut fifo --use-llm --dut-mode all --population-size 50 --generations 100
+
+# Any other shipped DUT works identically
+python verif/run_generic.py --dut spc_fsm --use-llm --dut-mode all
+python verif/run_generic.py --dut gaussian_filter --run-locally --dut-mode all
 ```
 
-`pydantic_ai` chooses the provider from the model prefix, such as `openai:` or `anthropic:`.
+See `run_sc` for a running cheatsheet.
 
-## Main Run Command
-
-Small smoke test:
-
-```powershell
-conda activate lenv
-python verif\main.py --population-size 2 --generations 3 --run-name smoke_001
-```
-
-Normal experiment:
-
-```powershell
-python verif\main.py --population-size 6 --generations 100 --run-name flow_run_001
-```
-
-Software-model-only mode:
-
-```powershell
-python verif\main.py --dut-mode off --population-size 2 --generations 3
-```
-
-## Main Arguments
+### Key Arguments
 
 ```text
---model MODEL
-    pydantic_ai model name. Overrides PYDANTIC_AI_MODEL.
-
---population-size N
-    Number of stimulus candidates per generation.
-    This is the N in "population = N" from the flow diagram.
-
---generations N
-    Maximum number of GA generations.
-
---target-score N
-    Stop when coverage score reaches this value and DUT mismatches are zero.
-
---mutation-rate F
-    Probability of mutating each transaction in a GA child.
-
---seed N
-    Random seed for reproducible crossover/mutation.
-
---run-name NAME
-    Name of the output folder under output/runs/.
-
---fifo-depth N
-    FIFO depth used by the software model. Default is 32 to match the VHDL generic.
-
---dut-mode all|off
-    all: run every candidate on the VHDL DUT using cocotb.
-    off: run software model only.
+--dut NAME|PATH        DUT package under verif/duts/, or a path (required)
+--population-size N     candidates per generation (default 50)
+--generations N         max GA generations (default 200)
+--mutation-rate F        per-transaction mutation probability (default 0.08)
+--diversity-threshold F  (default 0.08)
+--stagnation-patience N generations without improvement before escalation (default 5)
+--seed N                 RNG seed
+--dut-mode off|all      off = golden model only; all = also run RTL via cocotb/GHDL
+--use-llm                LLM-generated/escalated stimuli; falls back to local patterns if unavailable
+--run-locally            zero API calls - every stimulus from local structural patterns
+--model MODEL            pydantic-ai model name, overrides PYDANTIC_AI_MODEL
+--golden-format python|c|cpp|systemc   language of the golden model (needs --golden-cmd if non-python)
+--golden-cmd CMD         command to launch an external golden-model executable
+--golden-persistent      keep one external golden-model process alive across stimuli
+--run-name NAME          output folder name under output/generic_runs/
 ```
 
-`--population-size 6` is not a fixed reference value. It is just a practical starting value. Larger populations explore more candidates but run slower because each candidate can invoke cocotb/GHDL.
+## Stimulus Generation (`verif/core/generator.py`)
 
-## Data Models
+The LLM output type is built dynamically from the DUT's `TransactionSchema` via `pydantic.create_model`, so the LLM is structurally constrained to the DUT's exact fields and bit-width ranges - it cannot emit an invalid field or out-of-range value. The system prompt lists drivable fields, coverage bins (with descriptions), the reset convention, and any mandatory values. Up to 10 stimuli are requested per API call. Every returned stimulus is re-validated (`StimulusValidator`) before entering the population; anything invalid is rejected and backfilled with a local structural pattern, so the LLM can never corrupt a run.
 
-The main data models are in `verif/models.py`.
+## Genetic Algorithm (`verif/core/ga.py`, `engine.py`)
 
-`FIFOTransaction` contains the input stimulus for one cycle:
+Operators read the schema instead of naming a port, so the same code mutates a FIFO, a UART BFM, a filter pipeline, or an FSM without changes:
+
+- **crossover**: single-point split across the transaction sequence
+- **mutation**: per-transaction point mutation (control toggle / data-corner jump / idle) plus structural operators - random mid-stream reset injection and correlated control-line burst injection
+- **pattern_stimulus**: 5 deterministic structural variants used for local seeding and stagnation-escalation corners, at zero API cost
+- diversity measured via Hamming distance over control fields
+
+Each generation: evaluate -> rank by fitness -> keep top 25% as elites -> fill the rest via fitness+diversity-weighted crossover/mutation (rejecting children too similar to existing next-gen members) -> if `stagnation_patience` generations pass without improvement, overwrite the weakest slots with stimuli targeted at still-missed bins.
+
+## Evaluation (`verif/core/scoreboard.py`)
+
+- `compare_responses`: field-by-field DUT-vs-golden diff over the golden model's declared output fields, per cycle
+- `evaluate_coverage`: runs each bin's predicate over `(transaction, previous_response)`, first-hit-only, plus any paired `POST_ASSERTIONS`
+- `evaluate_assertions`: runs trace-wide `ASSERTIONS` on every cycle - the sole oracle in golden-free mode
+- `fitness_score(hits) = count(bins hit)`; engine fitness = `fitness_score - 0.25 * min(mismatches, total_bins)`
+
+## Output
+
+Each run writes to `output/generic_runs/<dut>_<timestamp>/` (or `--run-name`):
 
 ```text
-cycle
-syn_reset
-wr_en
-rd_en
-wr_data
+best_stimulus.json      best stimulus found (transactions + target bins)
+coverage_hits.json       per-bin hit map for the best stimulus
+mismatches.json          mismatch/violation records for the best stimulus
+generation_log.json      per-generation best score, fitness, mismatch count, diversity, escalation flag
+bin_success_rates.json   per-run bin hit/clean-hit stats
+dut/genXXX/<stimulus_id>/  per-candidate cocotb artifacts (candidate_stimulus.json, dut_responses.json, pytest logs)
 ```
 
-`FIFOStimulus` contains:
+Cross-run bin statistics accumulate in `output/bin_success_rates.json` (`BinSuccessTracker`): a bin's `success_rate` is `clean_hits / total_hits`, where a "clean" hit means that stimulus produced zero mismatches anywhere. Bins at or above the success threshold (default 0.6) are excluded from future LLM prompts so generation effort focuses on problem bins.
 
-```text
-stimulus_id
-target_bins
-transactions
-```
+## Coverage Plans
 
-`FIFOResponse` contains observed or expected outputs:
-
-```text
-cycle
-count
-empty
-full
-data_read
-source
-```
-
-Note: the VHDL DUT does not expose internal `count`. The software model has `count`; DUT output dumps include only real DUT pins.
-
-## LLM Stimulus Generation
-
-LLM stimulus generation is handled by `verif/targeter.py`.
-
-It uses:
-
-```python
-pydantic_ai.Agent(..., output_type=GeneratedFIFOStimulus)
-```
-
-The LLM must return structured output matching the schema. There is no fake fallback stimulus in the LLM path. If credentials are missing or the model cannot run, the program fails instead of inventing data.
-
-The prompt asks for:
-
-- exactly 50 transactions
-- cycles 0 to 49
-- reset at cycle 0
-- write-only cycles
-- read-only cycles
-- simultaneous read/write cycles
-- idle cycles
-- corner values such as `0x0000` and `0x00FF`
-- focus on missed coverage bins when feedback is available
-
-## Genetic Algorithm Behavior
-
-The GA loop is in `verif/main.py`.
-
-For each generation:
-
-1. Evaluate every candidate in the population.
-2. Run software model.
-3. Run VHDL DUT if `--dut-mode all`.
-4. Collect coverage hits.
-5. Collect DUT/SW mismatches.
-6. Calculate fitness.
-7. Rank population by fitness.
-8. Preserve elite candidates.
-9. Create children using crossover.
-10. Mutate children.
-11. Replace one candidate with a focused LLM-generated stimulus for missed bins.
-12. Check termination.
-
-Fitness is based on coverage score with a penalty for DUT mismatches.
-
-## DUT Execution
-
-The DUT flow uses:
-
-```text
-testbench/test_fifo_runner.py
-  -> cocotb_test.simulator.run(...)
-  -> testbench/test_fifo_cocotb.py
-  -> rtl_dir/fifo.vhd
-```
-
-The same stimulus file is loaded by cocotb and applied cycle by cycle to the DUT.
-
-The testbench drives:
-
-```text
-syn_reset
-write
-read
-data_write
-```
-
-It observes:
-
-```text
-empty
-full
-data_read
-```
-
-The testbench waits for:
-
-```python
-await RisingEdge(dut.syn_clock)
-await ReadOnly()
-```
-
-This is important because VHDL registered outputs settle after the clock edge in later simulation phases.
-
-## Software Model
-
-The Python reference model is in `software_model/software_model.py`.
-
-It models FIFO behavior with:
-
-- synchronous reset
-- bounded depth
-- write when not full
-- read when not empty
-- simultaneous read/write preserving count when both operations are valid
-
-The default depth used by `main.py` is 32 to match `fifo.vhd`.
-
-## Scoreboard
-
-The scoreboard is in `verif/scoreboard.py`.
-
-It compares DUT responses against software model responses for:
-
-- `cycle`
-- `empty`
-- `full`
-- `data_read`
-
-When a mismatch occurs, `mismatches.json` includes:
-
-- mismatch type
-- cycle
-- DUT value
-- software model expected value
-- exact stimulus transaction that caused the mismatch
-
-Example:
-
-```json
-{
-  "type": "data_read_mismatch",
-  "cycle": 16,
-  "dut": 5,
-  "sw": 6,
-  "stimulus": {
-    "cycle": 16,
-    "syn_reset": 0,
-    "wr_en": 0,
-    "rd_en": 1,
-    "wr_data": 0,
-    "wr_data_hex": "0x0000"
-  }
-}
-```
-
-Here `dut` is the VHDL DUT observed value and `sw` is the software model expected value.
-
-## Coverage
-
-Coverage is defined in `rtl_dir/coverplan.py`.
-
-The bins currently track FIFO situations such as:
-
-- write when empty
-- read when full
-- near-full write
-- single-entry read
-- simultaneous read/write
-- write while full
-- read while empty
-- full state
-- near-full state
-- single-entry state
-- write data `0x00`
-- write data `0xFF`
-
-Coverage output is saved as:
-
-```text
-coverage_hits.json
-```
-
-## Main Output Folders
-
-Each `verif/main.py` run creates:
-
-```text
-output/runs/<run_name>/
-```
-
-Important files:
-
-```text
-stim_001.json
-    Best final stimulus selected by GA.
-
-sw_responses.json
-    Software model responses for the best stimulus.
-
-dut_responses.json
-    DUT output pins observed by cocotb for the best stimulus.
-
-mismatches.json
-    DUT/SW mismatch records only.
-
-coverage_hits.json
-    Coverage bin results for the best stimulus.
-
-generation_log.json
-    Per-generation population ranking, score, fitness, mismatches, and DUT result paths.
-
-run_config.json
-    Model, population size, generations, seed, FIFO depth, best score, and other run settings.
-
-stim_001_sv.txt
-    SystemVerilog-style stimulus signal table.
-
-dut/genXXX/<stimulus_id>/
-    Per-candidate cocotb output folders created during the GA loop.
-```
-
-The latest main run path is stored in:
-
-```text
-output/latest_run.txt
-```
-
-## Standalone Cocotb Output
-
-Standalone cocotb runs write latest readable results to:
-
-```text
-output/cocotb/
-```
-
-Files:
-
-```text
-input_stimulus.json
-    Exact input stimulus used by this cocotb run.
-
-stim_001.json
-    Stimulus copied into the result folder.
-
-dut_responses.json
-    DUT observed output pins.
-
-sw_responses.json
-    Software model expected responses.
-
-mismatches.json
-    Only mismatching fields. Empty list means pass.
-
-coverage_hits.json
-    Coverage bin hit map.
-
-combined_trace.json
-    Cycle-by-cycle stimulus + DUT output + software expected + mismatches.
-```
-
-Before each standalone cocotb run, the previous readable files in `output/cocotb/` are moved to:
-
-```text
-output/cocotb_archive/<timestamp>/
-```
-
-The latest standalone cocotb folder is recorded in:
-
-```text
-output/latest_cocotb_run.txt
-```
-
-## Combined Trace
-
-`combined_trace.json` is the easiest file to read when debugging.
-
-Each cycle contains:
-
-- input stimulus
-- DUT outputs
-- software expected outputs
-- mismatches for that cycle
-
-Example:
-
-```json
-{
-  "cycle": 1,
-  "stimulus": {
-    "syn_reset": 0,
-    "wr_en": 1,
-    "rd_en": 0,
-    "wr_data": 1,
-    "wr_data_hex": "0x0001"
-  },
-  "dut_outputs": {
-    "cycle": 1,
-    "empty": 0,
-    "full": 0,
-    "data_read": 0,
-    "source": "dut",
-    "note": "DUT internal count is not exposed by fifo.vhd"
-  },
-  "sw_expected": {
-    "cycle": 1,
-    "count": 1,
-    "empty": 0,
-    "full": 0,
-    "data_read": 0,
-    "source": "model"
-  },
-  "mismatches": []
-}
-```
-
-## Standalone DUT/SW Check
-
-Run the most recent generated stimulus:
-
-```powershell
-python -m pytest testbench\test_fifo_runner.py -q
-```
-
-Run a specific stimulus:
-
-```powershell
-$env:STIMULUS_JSON="C:\Users\narsi\Desktop\proje\v\output\cocotb\stim_001.json"
-python -m pytest testbench\test_fifo_runner.py -q
-```
+Each DUT's bins are exported as `output/<dut>_coverplan.json` - one entry per bin with `id`, `description`, `pre_cond`, `operation`, `post_assert`, and `bug_class`. `fifo`, `gaussian_filter`, and `spc_fsm` each define 12 bins targeting FIFO/pipeline/FSM-specific bug classes (e.g. `off_by_one_full`, `overflow_not_blocked`, `saturation_overflow`, `ack_state_hang`, `reset_ignored`).
 
 ## Simulator Build Folder
 
-`output/cocotb_build/` is created by cocotb/GHDL. It contains temporary simulator build files and XML result files.
-
-This folder can be deleted. It will be regenerated.
-
-## Current FIFO Notes
-
-The VHDL FIFO is in `rtl_dir/fifo.vhd`.
-
-A previous bug was found in simultaneous read/write count handling. The old VHDL could assign `count` twice in one clock, causing the read assignment to override the write assignment. The fixed behavior is:
-
-```text
-write only      -> count + 1
-read only       -> count - 1
-read and write  -> count unchanged
-```
-
-The Python software model was aligned with the same FIFO semantics.
-
-Current standalone cocotb result after the fix:
-
-```text
-mismatches.json = []
-```
-
-## Common Commands
-
-Check help:
-
-```powershell
-python verif\main.py --help
-```
-
-Small full-flow run:
-
-```powershell
-python verif\main.py --population-size 2 --generations 3 --run-name first_loop
-```
-
-Normal full-flow run:
-
-```powershell
-python verif\main.py --population-size 6 --generations 100 --run-name flow_run_001
-```
-
-Software-only run:
-
-```powershell
-python verif\main.py --dut-mode off --population-size 2 --generations 3
-```
-
-Standalone cocotb check:
-
-```powershell
-python -m pytest testbench\test_fifo_runner.py -q
-```
-
-Compile-check Python files:
-
-```powershell
-python -m py_compile verif\main.py testbench\test_fifo_runner.py testbench\test_fifo_cocotb.py
-```
+`output/cocotb_build/` is created by cocotb/GHDL. It contains temporary simulator build files and XML result files. Safe to delete; it regenerates on the next run.
 
 ## Troubleshooting
 
-Missing LLM key:
+Missing LLM key -> create `.env` with the correct provider key.
 
-```text
-Missing credentials
-```
+`where ghdl` / `where make` return nothing -> install and reopen the terminal so PATH refreshes.
 
-Fix: create `.env` with the correct provider key.
+`cocotb produced no dut_responses.json` -> check `dut/genXXX/<stimulus_id>/pytest_stdout.txt` and `pytest_stderr.txt` in the run folder for the GHDL/cocotb error.
 
-GHDL not found:
-
-```text
-where ghdl
-```
-
-If not found, install GHDL and reopen the terminal.
-
-Make not found:
-
-```text
-where make
-```
-
-If not found, install Make and reopen the terminal.
-
-No stimulus found:
-
-```text
-Stimulus file not found
-```
-
-Fix: run `verif/main.py` first or set `STIMULUS_JSON`.
-
-Cocotb mismatch:
-
-Check:
-
-```text
-output/cocotb/mismatches.json
-output/cocotb/combined_trace.json
-```
-
-`combined_trace.json` shows the exact input and output values for each cycle.
-
-## Notes
-
-- `.env` should remain private.
-- `output/cocotb_build/` is temporary simulator data.
-- `output/cocotb_archive/` stores previous standalone cocotb experiment results.
-- `output/runs/` stores main LLM/GA experiment results.
-- The DUT does not expose internal `count`; the software model does.
+Golden-free DUT run with `--dut-mode off` -> the CLI will force `--dut-mode all` automatically and print why; there is no reference model to score against otherwise.

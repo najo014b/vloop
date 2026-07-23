@@ -1,32 +1,45 @@
-python verif\main.py --model anthropic:claude-3-5-sonnet-latest
+# =============================================================================
+# Generic Verification Engine - run cheatsheet (conda)
+# Entry point: verif/run_generic.py   (the old verif/main.py was removed)
+# =============================================================================
+#
+# Activate your conda env once per shell (change 'lenv' if yours differs):
+conda activate lenv
+#
+# Non-interactive alternative (no activate needed), prefix any command with:
+#   conda run -n lenv  <command>
+#
+# Flag map from the old main.py:  --local-only -> --run-locally
+#                                 --model X    -> --use-llm --model X
+# =============================================================================
 
 
+# --- Local, ZERO API calls (works offline / when LLM quota is exhausted) -----
+python verif/run_generic.py --dut fifo --run-locally --dut-mode off --population-size 50 --generations 200
 
-python verif\main.py --model google:gemini-2.5-flash-mini --population-size 6 --generations 100
-
-
-
-python verif\main.py --population-size 6 --generations 100
-
-
-Zero API calls (works right now, quota exhausted):
-python verif/main.py --dut-mode off --population-size 50 --local-only --generations 20
+# With GHDL RTL simulation (still zero API calls):
+python verif/run_generic.py --dut fifo --run-locally --dut-mode all --population-size 50 --generations 50
 
 
+# --- LLM-driven generation + escalation (needs a key in .env) ----------------
+python verif/run_generic.py --dut fifo --use-llm --model google:gemini-2.0-flash --population-size 6 --generations 100
 
-With GHDL DUT simulation (zero API calls):
-python verif/main.py --dut-mode all --population-size 50 --local-only --generations 20
+python verif/run_generic.py --dut fifo --use-llm --model anthropic:claude-3-5-sonnet-latest
 
+# Local LLM (Ollama / OpenAI-compatible server, set OPENAI_BASE_URL in .env):
+python verif/run_generic.py --dut fifo --use-llm --model openai:llama3 --population-size 6 --generations 100
 
-
-When quota resets tomorrow — 5 API calls, unlimited GA generations:
-python verif/main.py --dut-mode all --population-size 50 --no-llm-feedback --generations 50
-
-
-Full mode with LLM feedback every generation:
-python verif/main.py --dut-mode all --population-size 50 --generations 100
+# Full flow: LLM stimuli + GHDL RTL simulation (the old line-27 command):
+python verif/run_generic.py --dut fifo --use-llm --dut-mode all --population-size 50 --generations 100
 
 
+# --- Golden model in C / C++ / SystemC ---------------------------------------
+# Compile a reference first (see GENERIC_CORE_GUIDE.md "Setup & dependencies"),
+# then point --golden-cmd at the executable:
+python verif/run_generic.py --dut fifo --golden-format c       --golden-cmd ./fifo_model --dut-mode all --run-locally
+python verif/run_generic.py --dut fifo --golden-format cpp     --golden-cmd ./fifo_model --run-locally
+python verif/run_generic.py --dut fifo --golden-format systemc --golden-cmd ./fifo_model --run-locally
 
 
-
+# --- Any other DUT package ---------------------------------------------------
+python verif/run_generic.py --dut path/to/my_dut --use-llm --dut-mode all
