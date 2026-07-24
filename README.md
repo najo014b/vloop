@@ -192,7 +192,12 @@ See `run_sc` for a running cheatsheet.
 
 ## Stimulus Generation (`verif/core/generator.py`)
 
-The LLM output type is built dynamically from the DUT's `TransactionSchema` via `pydantic.create_model`, so the LLM is structurally constrained to the DUT's exact fields and bit-width ranges - it cannot emit an invalid field or out-of-range value. The system prompt lists drivable fields, coverage bins (with descriptions), the reset convention, and any mandatory values. Up to 10 stimuli are requested per API call. Every returned stimulus is re-validated (`StimulusValidator`) before entering the population; anything invalid is rejected and backfilled with a local structural pattern, so the LLM can never corrupt a run.
+The LLM output type is built dynamically from the DUT's `TransactionSchema` via `pydantic.create_model`, so the LLM is structurally constrained to the DUT's exact fields and bit-width ranges - it cannot emit an invalid field or out-of-range value. Up to 10 stimuli are requested per API call. Every returned stimulus is re-validated (`StimulusValidator`) before entering the population; anything invalid is rejected and backfilled with a local structural pattern, so the LLM can never corrupt a run.
+
+Two tiers of coverage-bin exposure in the prompt:
+
+- **System prompt** (fixed once per run): drivable fields + ranges, reset convention, mandatory values, and the *full* bin catalog - each bin's ID plus its one-line `BIN_DESCRIPTIONS` string from `coverage.py` (the bin's predicate lambda itself is never shown to the LLM, only this human-readable hint)
+- **User prompt** (per generation batch): a *filtered subset* of those bin IDs - `_target_bins()` picks bins still below the 0.6 clean-hit-rate threshold (`BinSuccessTracker.active_bins`), then `BinSelector.select()` round-robins a batch (default 4) of those into the "targeting these coverage bins: ..." instruction, with any bins forced by stagnation escalation (`focus_bins`) pinned first
 
 ## Genetic Algorithm (`verif/core/ga.py`, `engine.py`)
 
@@ -229,7 +234,9 @@ Cross-run bin statistics accumulate in `output/bin_success_rates.json` (`BinSucc
 
 ## Coverage Plans
 
-Each DUT's bins are exported as `output/<dut>_coverplan.json` - one entry per bin with `id`, `description`, `pre_cond`, `operation`, `post_assert`, and `bug_class`. `fifo`, `gaussian_filter`, and `spc_fsm` each define 12 bins targeting FIFO/pipeline/FSM-specific bug classes (e.g. `off_by_one_full`, `overflow_not_blocked`, `saturation_overflow`, `ack_state_hang`, `reset_ignored`).
+`coverage.py`'s `BINS` (predicates) and `BIN_DESCRIPTIONS` (LLM-facing hint strings) are the only coverage data the engine and generator actually read at runtime - there is no code that exports or derives one from the other.
+
+`output/<dut>_coverplan.json` files are a separate, hand-authored design doc per DUT - one entry per bin with `id`, `description`, `pre_cond`, `operation`, `post_assert`, and `bug_class` (e.g. `off_by_one_full`, `overflow_not_blocked`, `saturation_overflow`, `ack_state_hang`, `reset_ignored`). Bin IDs and intent line up with the corresponding `coverage.py`, but the wording isn't identical and nothing in the codebase loads these JSON files - treat them as planning/documentation artifacts, not a build output.
 
 ## Simulator Build Folder
 
