@@ -1,0 +1,11 @@
+[
+  {
+    "generation": 0,
+    "best_score": 10.0,
+    "best_fitness": 10.0,
+    "best_mismatches": 0,
+    "missed_bins": [],
+    "diversity": 0.3766581632653061,
+    "escalated": false
+  }
+]

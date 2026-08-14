@@ -1,0 +1,23 @@
+{
+  "__baseline__": {
+    "visits": 3,
+    "gens_since_improvement": 0,
+    "elite_score": 4.0,
+    "elite_fitness": 0.0,
+    "elite_stimulus_id": "gen000_001"
+  },
+  "40c91ab20d965354": {
+    "visits": 1,
+    "gens_since_improvement": 0,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_000"
+  },
+  "666d135d353c70f5": {
+    "visits": 1,
+    "gens_since_improvement": 0,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_000"
+  }
+}

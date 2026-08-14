@@ -1,0 +1,10 @@
+[
+  {
+    "bin": "B5",
+    "type": "post_assert_fail",
+    "msg": "simultaneous r/w changed count",
+    "pre_count": 0,
+    "post_count": 1,
+    "cycle": 24
+  }
+]

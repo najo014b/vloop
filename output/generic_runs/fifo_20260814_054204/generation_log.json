@@ -1,0 +1,482 @@
+[
+  {
+    "generation": 0,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.6287020408163279,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 1,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 2,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 3,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 4,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 5,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 6,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 7,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 8,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 9,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 10,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 11,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 12,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 13,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 14,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 15,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 16,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 17,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 18,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 19,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 20,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 21,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 22,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 23,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 24,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 25,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 26,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 27,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 28,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  },
+  {
+    "generation": 29,
+    "best_score": 7.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.0,
+    "mode": "combine",
+    "niche_count": 2
+  }
+]

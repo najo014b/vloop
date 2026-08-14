@@ -1,0 +1,62 @@
+{
+  "B1": {
+    "total_hits": 1560,
+    "clean_hits": 1158,
+    "success_rate": 0.742
+  },
+  "B2": {
+    "total_hits": 98,
+    "clean_hits": 94,
+    "success_rate": 0.959
+  },
+  "B3": {
+    "total_hits": 125,
+    "clean_hits": 109,
+    "success_rate": 0.872
+  },
+  "B4": {
+    "total_hits": 1333,
+    "clean_hits": 949,
+    "success_rate": 0.712
+  },
+  "B5": {
+    "total_hits": 1521,
+    "clean_hits": 1120,
+    "success_rate": 0.736
+  },
+  "B6": {
+    "total_hits": 108,
+    "clean_hits": 99,
+    "success_rate": 0.917
+  },
+  "B7": {
+    "total_hits": 1532,
+    "clean_hits": 1134,
+    "success_rate": 0.74
+  },
+  "B8": {
+    "total_hits": 120,
+    "clean_hits": 109,
+    "success_rate": 0.908
+  },
+  "B9": {
+    "total_hits": 157,
+    "clean_hits": 140,
+    "success_rate": 0.892
+  },
+  "B10": {
+    "total_hits": 1560,
+    "clean_hits": 1158,
+    "success_rate": 0.742
+  },
+  "B11": {
+    "total_hits": 1529,
+    "clean_hits": 1139,
+    "success_rate": 0.745
+  },
+  "B12": {
+    "total_hits": 1520,
+    "clean_hits": 1131,
+    "success_rate": 0.744
+  }
+}

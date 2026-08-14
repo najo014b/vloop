@@ -1,0 +1,9 @@
+{
+  "__baseline__": {
+    "visits": 20,
+    "gens_since_improvement": 4,
+    "elite_score": 7.0,
+    "elite_fitness": 0.0,
+    "elite_stimulus_id": "gen000_000_local"
+  }
+}

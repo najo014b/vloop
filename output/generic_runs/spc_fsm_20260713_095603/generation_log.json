@@ -1,0 +1,33 @@
+[
+  {
+    "generation": 0,
+    "best_score": 11.0,
+    "best_fitness": 11.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10"
+    ],
+    "diversity": 0.637057471264367,
+    "escalated": false
+  },
+  {
+    "generation": 1,
+    "best_score": 11.0,
+    "best_fitness": 11.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10"
+    ],
+    "diversity": 0.6385287356321839,
+    "escalated": false
+  },
+  {
+    "generation": 2,
+    "best_score": 12.0,
+    "best_fitness": 12.0,
+    "best_mismatches": 0,
+    "missed_bins": [],
+    "diversity": 0.6205977011494248,
+    "escalated": false
+  }
+]

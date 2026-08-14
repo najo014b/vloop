@@ -1,0 +1,47 @@
+[
+  {
+    "generation": 0,
+    "best_score": 7.0,
+    "best_fitness": 7.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.748,
+    "escalated": false
+  },
+  {
+    "generation": 1,
+    "best_score": 7.0,
+    "best_fitness": 7.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.518,
+    "escalated": false
+  },
+  {
+    "generation": 2,
+    "best_score": 7.0,
+    "best_fitness": 7.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.348,
+    "escalated": false
+  }
+]

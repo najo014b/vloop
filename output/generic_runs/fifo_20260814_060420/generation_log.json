@@ -1,0 +1,19 @@
+[
+  {
+    "generation": 0,
+    "best_score": 6.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B5",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.3033333333333333,
+    "mode": "combine",
+    "niche_count": 2
+  }
+]

@@ -1,0 +1,101 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________________________ test_generic_dut _______________________________
+
+    def test_generic_dut():
+        cfg = json.loads(os.environ["GENERIC_RUN_JSON"])
+        sources = [str(Path(s)) for s in cfg["sources"]]
+        vhdl = [s for s in sources if s.lower().endswith((".vhd", ".vhdl"))]
+        verilog = [s for s in sources if s.lower().endswith((".v", ".sv", ".svh"))]
+    
+        pythonpath = os.pathsep.join([
+            str(ROOT_DIR / "testbench"),
+            str(ROOT_DIR / "verif"),
+            os.getenv("PYTHONPATH", ""),
+        ])
+    
+        extra_env = {
+            "PYTHONPATH": pythonpath,
+            "STIMULUS_JSON": os.environ["STIMULUS_JSON"],
+            "GENERIC_CONFIG_JSON": os.environ["GENERIC_CONFIG_JSON"],
+            "COCOTB_OUTPUT_DIR": os.environ.get("COCOTB_OUTPUT_DIR", ""),
+        }
+    
+        kwargs = dict(
+            toplevel=cfg["toplevel"],
+            module=cfg.get("module", "generic_cocotb"),
+            simulator=cfg.get("simulator", "ghdl"),
+            sim_build=cfg.get("build_dir", str(ROOT_DIR / "output" / "cocotb_build")),
+            extra_env=extra_env,
+        )
+        if vhdl:
+            kwargs["vhdl_sources"] = vhdl
+        if verilog:
+            kwargs["verilog_sources"] = verilog
+    
+>       run(**kwargs)
+
+testbench\generic_runner.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\miniconda3\lib\asyncio\runners.py:44: in run
+    return loop.run_until_complete(main)
+..\..\..\miniconda3\lib\asyncio\base_events.py:649: in run_until_complete
+    return future.result()
+..\..\..\miniconda3\lib\site-packages\cocotb_test\simulator.py:271: in _exec
+    p = await asyncio.create_subprocess_exec(
+..\..\..\miniconda3\lib\asyncio\subprocess.py:218: in create_subprocess_exec
+    transport, protocol = await loop.subprocess_exec(
+..\..\..\miniconda3\lib\asyncio\base_events.py:1681: in subprocess_exec
+    transport = await self._make_subprocess_transport(
+..\..\..\miniconda3\lib\asyncio\windows_events.py:399: in _make_subprocess_transport
+    transp = _WindowsSubprocessTransport(self, protocol, args, shell,
+..\..\..\miniconda3\lib\asyncio\base_subprocess.py:36: in __init__
+    self._start(args=args, shell=shell, stdin=stdin, stdout=stdout,
+..\..\..\miniconda3\lib\asyncio\windows_events.py:901: in _start
+    self._proc = windows_utils.Popen(
+..\..\..\miniconda3\lib\asyncio\windows_utils.py:141: in __init__
+    stdout_rh, stdout_wh = pipe(overlapped=(True, False))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def pipe(*, duplex=False, overlapped=(True, True), bufsize=BUFSIZE):
+        """Like os.pipe() but with overlapped support and using handles not fds."""
+        address = tempfile.mktemp(
+            prefix=r'\\.\pipe\python-pipe-{:d}-{:d}-'.format(
+                os.getpid(), next(_mmap_counter)))
+    
+        if duplex:
+            openmode = _winapi.PIPE_ACCESS_DUPLEX
+            access = _winapi.GENERIC_READ | _winapi.GENERIC_WRITE
+            obsize, ibsize = bufsize, bufsize
+        else:
+            openmode = _winapi.PIPE_ACCESS_INBOUND
+            access = _winapi.GENERIC_WRITE
+            obsize, ibsize = 0, bufsize
+    
+        openmode |= _winapi.FILE_FLAG_FIRST_PIPE_INSTANCE
+    
+        if overlapped[0]:
+            openmode |= _winapi.FILE_FLAG_OVERLAPPED
+    
+        if overlapped[1]:
+            flags_and_attribs = _winapi.FILE_FLAG_OVERLAPPED
+        else:
+            flags_and_attribs = 0
+    
+        h1 = h2 = None
+        try:
+            h1 = _winapi.CreateNamedPipe(
+                address, openmode, _winapi.PIPE_WAIT,
+                1, obsize, ibsize, _winapi.NMPWAIT_WAIT_FOREVER, _winapi.NULL)
+    
+>           h2 = _winapi.CreateFile(
+                address, access, 0, _winapi.NULL, _winapi.OPEN_EXISTING,
+                flags_and_attribs, _winapi.NULL)
+E               PermissionError: [WinError 5] Access is denied
+
+..\..\..\miniconda3\lib\asyncio\windows_utils.py:63: PermissionError
+------------------------------ Captured log call ------------------------------
+INFO     cocotb:simulator.py:295 Running command: ghdl -i --work=fifo C:\Users\narsi\Desktop\proje\vl\rtl_dir\fifo.vhd C:\Users\narsi\Desktop\proje\vl\rtl_dir\gaussian_filter.vhd C:\Users\narsi\Desktop\proje\vl\rtl_dir\SPC_FSM.vhd
+=========================== short test summary info ===========================
+FAILED testbench/generic_runner.py::test_generic_dut - PermissionError: [WinE...
+1 failed in 0.65s

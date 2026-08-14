@@ -1,0 +1,32 @@
+[
+  {
+    "generation": 0,
+    "best_score": 7.0,
+    "best_fitness": 6.5,
+    "best_mismatches": 2,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.6746666666666669,
+    "escalated": false
+  },
+  {
+    "generation": 1,
+    "best_score": 7.0,
+    "best_fitness": 6.5,
+    "best_mismatches": 2,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.5426666666666667,
+    "escalated": false
+  }
+]

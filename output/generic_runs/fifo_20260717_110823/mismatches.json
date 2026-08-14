@@ -1,0 +1,18 @@
+[
+  {
+    "bin": "B5",
+    "type": "post_assert_fail",
+    "msg": "simultaneous r/w changed count",
+    "pre_count": 0,
+    "post_count": 1,
+    "cycle": 1
+  },
+  {
+    "bin": "B4",
+    "type": "post_assert_fail",
+    "msg": "read-to-empty did not set empty",
+    "pre_count": 1,
+    "post_empty": 0,
+    "cycle": 2
+  }
+]

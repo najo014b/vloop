@@ -1,0 +1,152 @@
+[
+  {
+    "generation": 0,
+    "best_score": 7.0,
+    "best_fitness": 6.5,
+    "best_mismatches": 2,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.98,
+    "escalated": false
+  },
+  {
+    "generation": 1,
+    "best_score": 7.0,
+    "best_fitness": 6.5,
+    "best_mismatches": 2,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.68,
+    "escalated": false
+  },
+  {
+    "generation": 2,
+    "best_score": 7.0,
+    "best_fitness": 6.5,
+    "best_mismatches": 2,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.44,
+    "escalated": false
+  },
+  {
+    "generation": 3,
+    "best_score": 7.0,
+    "best_fitness": 6.5,
+    "best_mismatches": 2,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.44,
+    "escalated": false
+  },
+  {
+    "generation": 4,
+    "best_score": 7.0,
+    "best_fitness": 6.5,
+    "best_mismatches": 2,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.26,
+    "escalated": false
+  },
+  {
+    "generation": 5,
+    "best_score": 7.0,
+    "best_fitness": 6.5,
+    "best_mismatches": 2,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.3,
+    "escalated": true
+  },
+  {
+    "generation": 6,
+    "best_score": 7.0,
+    "best_fitness": 6.5,
+    "best_mismatches": 2,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.98,
+    "escalated": false
+  },
+  {
+    "generation": 7,
+    "best_score": 7.0,
+    "best_fitness": 6.75,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.54,
+    "escalated": false
+  },
+  {
+    "generation": 8,
+    "best_score": 7.0,
+    "best_fitness": 6.75,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.54,
+    "escalated": false
+  },
+  {
+    "generation": 9,
+    "best_score": 7.0,
+    "best_fitness": 6.75,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B2",
+      "B3",
+      "B6",
+      "B8",
+      "B9"
+    ],
+    "diversity": 0.22,
+    "escalated": false
+  }
+]

@@ -1,0 +1,372 @@
+[
+  {
+    "generation": 0,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.37534693877550995,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 1,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.3466122448979581,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 2,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.32236734693877533,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 3,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.3336979591836733,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 4,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.3305632653061221,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 5,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.31395918367346903,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 6,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.32782040816326485,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 7,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.3228897959183661,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 8,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.3121142857142848,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 9,
+    "best_score": 10.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B10",
+      "B12"
+    ],
+    "diversity": 0.32641632653061153,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 10,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.32723265306122407,
+    "mode": "afl",
+    "niche_count": 0
+  },
+  {
+    "generation": 11,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.3208326530612238,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 12,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.3094204081632648,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 13,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.30068571428571406,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 14,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.2922122448979585,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 15,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.2911836734693869,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 16,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.2871836734693871,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 17,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.2963428571428567,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 18,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.30726530612244857,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 19,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.2984163265306116,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 20,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.29369795918367303,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 21,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.3120326530612248,
+    "mode": "afl",
+    "niche_count": 0
+  },
+  {
+    "generation": 22,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.30057142857142793,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 23,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.28945306122448977,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 24,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.2972897959183668,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 25,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.29248979591836716,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 26,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.2892408163265301,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 27,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.2768979591836734,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 28,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.27165714285714276,
+    "mode": "combine",
+    "niche_count": 0
+  },
+  {
+    "generation": 29,
+    "best_score": 11.0,
+    "best_fitness": 0.0,
+    "best_mismatches": 0,
+    "missed_bins": [
+      "B12"
+    ],
+    "diversity": 0.27603265306122415,
+    "mode": "combine",
+    "niche_count": 0
+  }
+]
