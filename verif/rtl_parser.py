@@ -1,16 +1,16 @@
 """
-RTL Parser - Extract port information from VHDL / Verilog / SystemVerilog RTL files.
+Pulls port info (name, direction, width) out of VHDL / Verilog / SystemVerilog
+files, so the rest of the code doesn't need to know a DUT's ports ahead of time.
 
-Designed to generalise stimulus generation across *any* DUT:
-  - balanced-paren extraction so port lists are never truncated by an internal ")"
-  - VHDL generic / Verilog parameter resolution so vectored widths are correct
-  - clear, typed errors instead of silently returning empty / wrong data
+Handles nested parens properly (so a port list with an inner ")" doesn't get
+cut off) and resolves VHDL generics / Verilog parameters so vector widths
+come out right.
 
-Public API:
-    parse_rtl_file(path)      -> Dict[name, RTLPort]      (all ports of one file)
-    parse_rtl_dir(rtl_dir)    -> (dut_name, Dict[name, RTLPort])
-    extract_dut_ports(rtl_dir)-> Dict[name, RTLPort]      (input ports, no clock)
-    get_dut_outputs(rtl_dir)  -> Dict[name, RTLPort]      (output ports)
+Main functions:
+    parse_rtl_file(path)       -> all ports of one file
+    parse_rtl_dir(rtl_dir)     -> (dut_name, all ports)
+    extract_dut_ports(rtl_dir) -> input ports only, no clock
+    get_dut_outputs(rtl_dir)   -> output ports only
 """
 from __future__ import annotations
 
@@ -50,9 +50,7 @@ class RTLPort:
                 self.bit_width == other.bit_width)
 
 
-# --------------------------------------------------------------------------- #
-# Shared helpers
-# --------------------------------------------------------------------------- #
+# shared helpers
 
 def _classify(port_name: str) -> Tuple[bool, bool]:
     """Return (is_clock, is_reset) for a port name."""
@@ -90,10 +88,8 @@ def _eval_node(node: ast.AST) -> int:
 
 
 def _safe_eval_int(expr: str, consts: Dict[str, int]) -> Optional[int]:
-    """
-    Evaluate a width / range expression to an int, substituting known
-    generics/parameters. Returns None if it cannot be resolved.
-    """
+    """Evaluate a width/range expression to an int, plugging in known
+    generics/parameters. None if it can't be resolved."""
     expr = expr.strip()
     if not expr:
         return None
@@ -118,10 +114,8 @@ def _safe_eval_int(expr: str, consts: Dict[str, int]) -> Optional[int]:
 
 
 def _extract_balanced(content: str, open_idx: int) -> Tuple[str, int]:
-    """
-    Given the index of an opening '(' in content, return (inner_text, idx_after_close)
-    using depth counting so nested parens are handled correctly.
-    """
+    """Given the index of an opening '(', return (inner_text, idx_after_close),
+    counting depth so nested parens don't confuse it."""
     if content[open_idx] != "(":
         raise ValueError("expected '(' at open_idx")
     depth = 0
@@ -165,9 +159,7 @@ def _split_top_level(text: str, sep: str) -> List[str]:
     return [p.strip() for p in parts if p.strip()]
 
 
-# --------------------------------------------------------------------------- #
-# VHDL
-# --------------------------------------------------------------------------- #
+# vhdl
 
 class VHDLParser:
     """Parse a VHDL entity declaration to extract port information."""
@@ -271,9 +263,7 @@ class VHDLParser:
         return 1
 
 
-# --------------------------------------------------------------------------- #
-# Verilog / SystemVerilog
-# --------------------------------------------------------------------------- #
+# verilog / systemverilog
 
 class VerilogParser:
     """Parse a Verilog/SystemVerilog module header to extract port information."""
@@ -398,9 +388,7 @@ class VerilogParser:
         return ports
 
 
-# --------------------------------------------------------------------------- #
-# Public API
-# --------------------------------------------------------------------------- #
+# public api
 
 def parse_rtl_file(rtl_file: Path) -> Dict[str, RTLPort]:
     """Auto-detect RTL file type and parse it into {port_name: RTLPort}."""
@@ -434,12 +422,15 @@ def _find_rtl_files(rtl_dir: Path) -> List[Path]:
     return files
 
 
-def parse_rtl_dir(rtl_dir: Path) -> Tuple[str, Dict[str, RTLPort]]:
-    """
-    Find the top RTL file in rtl_dir (largest by size) and parse it once.
-    Returns (dut_name, all_ports). Tries each file until one parses.
-    """
+def parse_rtl_dir(rtl_dir: Path, prefer: Optional[str] = None) -> Tuple[str, Dict[str, RTLPort]]:
+    """Find the top RTL file and parse it. Default guess is the biggest file
+    in the directory, falling through to the next one if a file fails to
+    parse. If `prefer` is given (typically a dut.json "toplevel" name), a
+    file whose name matches it is tried first - needed when rtl_dir holds
+    more than one unrelated design and "biggest file" would guess wrong."""
     files = sorted(_find_rtl_files(rtl_dir), key=lambda f: f.stat().st_size, reverse=True)
+    if prefer:
+        files = sorted(files, key=lambda f: f.stem.lower() != prefer.lower())
     errors: List[str] = []
     for rtl_file in files:
         try:
@@ -454,9 +445,9 @@ def parse_rtl_dir(rtl_dir: Path) -> Tuple[str, Dict[str, RTLPort]]:
     )
 
 
-def extract_dut_ports(rtl_dir: Path) -> Dict[str, RTLPort]:
+def extract_dut_ports(rtl_dir: Path, prefer: Optional[str] = None) -> Dict[str, RTLPort]:
     """Input ports usable as stimuli: direction 'in', excluding the clock."""
-    _, all_ports = parse_rtl_dir(rtl_dir)
+    _, all_ports = parse_rtl_dir(rtl_dir, prefer=prefer)
     inputs = {
         name: port for name, port in all_ports.items()
         if port.direction == "in" and not port.is_clock
@@ -469,9 +460,9 @@ def extract_dut_ports(rtl_dir: Path) -> Dict[str, RTLPort]:
     return inputs
 
 
-def get_dut_outputs(rtl_dir: Path) -> Dict[str, RTLPort]:
+def get_dut_outputs(rtl_dir: Path, prefer: Optional[str] = None) -> Dict[str, RTLPort]:
     """Output ports of the DUT (direction 'out')."""
-    _, all_ports = parse_rtl_dir(rtl_dir)
+    _, all_ports = parse_rtl_dir(rtl_dir, prefer=prefer)
     return {
         name: port for name, port in all_ports.items()
         if port.direction == "out"

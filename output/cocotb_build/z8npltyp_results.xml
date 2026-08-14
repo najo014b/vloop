@@ -1,8 +1,0 @@
-<testsuites name="results">
-  <testsuite name="all" package="all">
-    <property name="random_seed" value="1780085642" />
-    <testcase name="fifo_llm_vs_software_test" classname="test_fifo_cocotb" file="C:\Users\narsi\Desktop\proje\v\testbench\test_fifo_cocotb.py" lineno="180" time="0.03831291198730469" sim_time_ns="495.0" ratio_time="12919.9263205058">
-      <failure error_type="AssertionError" error_msg="Found 8 violation(s): 6 scoreboard, 2 bin assertions" />
-    </testcase>
-  </testsuite>
-</testsuites>

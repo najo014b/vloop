@@ -7,6 +7,8 @@ violation dict (or None). All keys are the schema field / response field names.
 """
 from __future__ import annotations
 
+from core.scoreboard import margin_from_threshold
+
 from .model import DEPTH
 
 
@@ -69,4 +71,19 @@ POST_ASSERTIONS = {
         {"bin": "B5", "type": "post_assert_fail", "msg": "simultaneous r/w changed count",
          "pre_count": pre.get("count"), "post_count": post.get("count")}
     ),
+}
+
+
+# Distance-to-failure instrumentation (optional, input #3) - fires every cycle
+# regardless of pass/fail, so the QD engine's baseline niche can reward
+# near-misses even when nothing actually broke. Reference example: the two
+# invariants above with a natural "value < threshold" shape.
+MARGIN_CHECKS = {
+    # B6 overflow guard: post_count must stay <= DEPTH. margin -> 0 as
+    # post_count approaches/exceeds DEPTH.
+    "B6": lambda s, pre, post: margin_from_threshold(post.get("count", 0), DEPTH + 1),
+    # B7 underflow guard: post_count must stay >= 0. margin -> 0 as post_count
+    # approaches/goes below 0 (shifted so threshold=1 means "count < 1 is a near-miss").
+    "B7": lambda s, pre, post: margin_from_threshold(post.get("count", 0) + 1, 1)
+        if s.get("read") == 1 else None,
 }

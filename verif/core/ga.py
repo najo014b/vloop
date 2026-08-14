@@ -1,11 +1,11 @@
 """
-Field-agnostic genetic operators.
+Genetic operators (mutation, crossover, corner patterns) - none of them know
+any specific port name, they just read the TransactionSchema for field names/
+ranges/kinds. So the same code mutates a FIFO stimulus, an ALU stimulus, a
+UART-BFM stimulus, whatever, with no changes needed.
 
-A Stimulus is a list of transaction dicts (each with a "cycle" key plus one key
-per schema field). None of these operators name a specific port - they read the
-TransactionSchema to learn which fields exist, their ranges, and their kind
-(reset / control / data). The same code therefore mutates a FIFO, an ALU, or a
-UART-BFM stimulus without edits.
+A Stimulus is a list of transaction dicts, each with a "cycle" key plus one
+key per schema field.
 """
 from __future__ import annotations
 
@@ -32,16 +32,14 @@ class Stimulus:
         )
 
 
-# --------------------------------------------------------------------------- #
-# Construction
-# --------------------------------------------------------------------------- #
+# construction
 
 def random_transaction(schema: TransactionSchema, cycle: int, rng: random.Random) -> Transaction:
     txn: Transaction = {"cycle": cycle}
 
     for f in schema.fields:
         if f.kind is FieldKind.DATA:
-            # bias data toward corners (more useful than uniform noise)
+            # half the time pick a corner value instead of pure random noise
             txn[f.name] = rng.choice(f.corners()) if rng.random() < 0.5 else rng.randint(f.low, f.high)
         else:
             txn[f.name] = rng.randint(f.low, f.high)
@@ -54,7 +52,7 @@ def random_stimulus(schema: TransactionSchema, n: int, sid: str, rng: random.Ran
 
 
 def normalize(schema: TransactionSchema, transactions: List[Transaction]) -> List[Transaction]:
-    """Re-index cycles, clamp every field to its range, re-apply reset convention."""
+    """Fix up cycle numbers, clamp fields to range, re-apply reset convention."""
     out: List[Transaction] = []
     for cycle, txn in enumerate(transactions):
         norm: Transaction = {"cycle": cycle}
@@ -65,9 +63,7 @@ def normalize(schema: TransactionSchema, transactions: List[Transaction]) -> Lis
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Crossover / mutation
-# --------------------------------------------------------------------------- #
+# crossover / mutation
 
 def crossover(schema: TransactionSchema, a: Stimulus, b: Stimulus, sid: str, rng: random.Random) -> Stimulus:
     n = min(len(a.transactions), len(b.transactions))
@@ -80,44 +76,59 @@ def crossover(schema: TransactionSchema, a: Stimulus, b: Stimulus, sid: str, rng
 
 def _apply_burst(schema: TransactionSchema, txns: List[Transaction], start: int, length: int,
                  active: Dict[str, int]) -> None:
-    """Set the given control-field values across a contiguous window (skip cycle 0)."""
+    """Set the given control-field values over a window of cycles (never touches cycle 0)."""
     for i in range(max(1, start), min(len(txns), start + length)):
         for name, val in active.items():
             txns[i][name] = val
 
 
-def mutate(schema: TransactionSchema, stim: Stimulus, rate: float, rng: random.Random) -> Stimulus:
-    out = stim.clone()
-    txns = out.transactions
+def select_mutation_site(schema: TransactionSchema, txns: List[Transaction], rng: random.Random,
+                         low: int = 1, high: int | None = None) -> int:
+    """Pick where a single-site operator (reset pulse, burst start) lands.
+    Just uniform random over [low, high] for now - kept as its own function
+    so a smarter strategy can be dropped in later without touching callers."""
     n = len(txns)
+    if high is None:
+        high = max(low, n - 1)
+    high = max(low, high)
+    return rng.randint(low, high)
+
+
+def _apply_reset_pulse(schema: TransactionSchema, txns: List[Transaction], rng: random.Random) -> None:
+    """Drop a reset pulse somewhere in the middle of the stream. Without this
+    the only reset ever happens at cycle 0, so reset-recovery mid-transaction
+    would never get exercised."""
+    rf = schema.reset_field
+    n = len(txns)
+    if rf is None or n <= 2:
+        return
+    idx = select_mutation_site(schema, txns, rng, 1, n - 1)
+    txns[idx][rf.name] = schema.reset_value_at_cycle0
+
+
+def _apply_burst_operator(schema: TransactionSchema, txns: List[Transaction], rng: random.Random) -> None:
+    """Drive a burst of control activity - like a FIFO's burst_write, but
+    generic to any DUT that has control lines."""
+    controls = schema.control_fields
+    n = len(txns)
+    if not controls:
+        return
+    target = rng.choice(controls)
+    window = rng.randint(max(2, n // 8), max(3, n // 2))
+    start = select_mutation_site(schema, txns, rng, 1, max(1, n - window))
+    body = {c.name: c.low for c in controls}
+    body[target.name] = target.high  # assert one control line across the burst
+    if rng.random() < 0.3 and len(controls) > 1:        # simultaneous assertion
+        body[rng.choice(controls).name] = target.high
+    _apply_burst(schema, txns, start, window, body)
+
+
+def _apply_point(schema: TransactionSchema, txns: List[Transaction], rate: float, rng: random.Random) -> None:
+    """Per-transaction point mutations within each field's declared range."""
     controls = schema.control_fields
     datas = schema.data_fields
-
-    # Structural operator: occasionally inject a mid-stream reset pulse. Resets
-    # are otherwise driven only by the cycle-0 convention, so reset-recovery
-    # scenarios (assert reset while the DUT is mid-transaction) are unreachable
-    # without this. Rare by design so it doesn't disrupt long fill sequences.
     rf = schema.reset_field
-    if rf is not None and n > 2 and rng.random() < rate * 2:
-        idx = rng.randint(1, n - 1)
-        txns[idx][rf.name] = schema.reset_value_at_cycle0
-
-    # Structural operator: drive a burst of correlated control activity. Generic
-    # analogue of FIFO's burst_write / overflow_probe - works for any DUT with
-    # control lines, and is the payload used by stagnation escalation.
-    if controls and rng.random() < rate * 3:
-        target = rng.choice(controls)
-        window = rng.randint(max(2, n // 8), max(3, n // 2))
-        start = rng.randint(1, max(1, n - window))
-        body = {c.name: c.low for c in controls}
-        body[target.name] = target.high  # assert one control line across the burst
-        if rng.random() < 0.3 and len(controls) > 1:        # simultaneous assertion
-            body[rng.choice(controls).name] = target.high
-        _apply_burst(schema, txns, start, window, body)
-
-    # Per-transaction point mutations within each field's declared range.
     for txn in txns[1:]:
-        rf = schema.reset_field
         if rf is not None and txn.get(rf.name, 0) == schema.reset_value_at_cycle0:
             continue
         if rng.random() >= rate:
@@ -139,22 +150,89 @@ def mutate(schema: TransactionSchema, stim: Stimulus, rate: float, rng: random.R
             for f in controls:
                 txn[f.name] = f.low
 
+
+_OPERATORS = ("reset_pulse", "burst", "point")
+
+
+def _apply_operator(schema: TransactionSchema, txns: List[Transaction], rate: float,
+                    rng: random.Random, op: str) -> None:
+    """Dispatch to exactly one mutation operator, in place, with no normalization."""
+    if op == "reset_pulse":
+        _apply_reset_pulse(schema, txns, rng)
+    elif op == "burst":
+        _apply_burst_operator(schema, txns, rng)
+    elif op == "point":
+        _apply_point(schema, txns, rate, rng)
+    else:
+        raise ValueError(f"unknown mutation operator: {op!r}")
+
+
+def mutate(schema: TransactionSchema, stim: Stimulus, rate: float, rng: random.Random) -> Stimulus:
+    out = stim.clone()
+    txns = out.transactions
+    n = len(txns)
+
+    # Structural operators fire probabilistically; point mutation always runs
+    # (its own per-transaction rate check gates individual edits).
+    if schema.reset_field is not None and n > 2 and rng.random() < rate * 2:
+        _apply_reset_pulse(schema, txns, rng)
+    if schema.control_fields and rng.random() < rate * 3:
+        _apply_burst_operator(schema, txns, rng)
+    _apply_point(schema, txns, rate, rng)
+
     out.transactions = normalize(schema, txns)
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Generic structural / corner patterns (no LLM, no quota cost)
-# --------------------------------------------------------------------------- #
+def local_variants(schema: TransactionSchema, elite: Stimulus, rate: float, rng: random.Random,
+                   sid_prefix: str) -> List[Stimulus]:
+    """Make one variant per mutation operator, each a small nudge off of
+    ``elite`` rather than something totally new."""
+    variants: List[Stimulus] = []
+    for op in _OPERATORS:
+        child = elite.clone(f"{sid_prefix}_{op}")
+        _apply_operator(schema, child.transactions, rate, rng, op)
+        child.transactions = normalize(schema, child.transactions)
+        variants.append(child)
+    return variants
+
+
+def sample_havoc_k(rng: random.Random, max_k: int = 2) -> int:
+    """Pick how many operators to stack, weighted toward small numbers (1-2)
+    so most offspring don't turn into total noise even when max_k is high."""
+    max_k = max(1, max_k)
+    weights = [0.5 ** i for i in range(max_k)]
+    total = sum(weights)
+    r = rng.random() * total
+    acc = 0.0
+    for i, w in enumerate(weights, start=1):
+        acc += w
+        if r <= acc:
+            return i
+    return max_k
+
+
+def havoc_mutate(schema: TransactionSchema, stim: Stimulus, rate: float, rng: random.Random,
+                 max_k: int = 2) -> Stimulus:
+    """Stack k random operators (k from sample_havoc_k) on one child, then
+    normalize once at the end - not after each operator, so an in-between
+    out-of-range value doesn't get clamped away before the next operator sees it."""
+    out = stim.clone()
+    txns = out.transactions
+    k = sample_havoc_k(rng, max_k)
+    for _ in range(k):
+        op = rng.choice(_OPERATORS)
+        _apply_operator(schema, txns, rate, rng, op)
+    out.transactions = normalize(schema, txns)
+    return out
+
+
+# generic structural / corner patterns (no llm, no quota cost)
 
 def pattern_stimulus(schema: TransactionSchema, n: int, sid: str, variant: int, rng: random.Random) -> Stimulus:
-    """
-    Deterministic-ish structural pattern derived purely from the schema. Used to
-    seed local diversity and as the corner payload for stagnation escalation.
-
-    Variants cycle through: all-control-on bursts, single-line walk, alternating
-    toggles, data-corner sweep, and idle/active mixes.
-    """
+    """Build a structural stimulus straight from the schema, no randomness needed.
+    Cycles through 5 patterns: all-control-on, walk one line at a time,
+    alternating toggle, first-half-on, and a random active mix."""
     controls = schema.control_fields
     datas = schema.data_fields
     txns: List[Transaction] = []
@@ -192,9 +270,7 @@ def pattern_stimulus(schema: TransactionSchema, n: int, sid: str, variant: int, 
     return Stimulus(sid, txns)
 
 
-# --------------------------------------------------------------------------- #
-# Diversity
-# --------------------------------------------------------------------------- #
+# diversity
 
 def hamming(schema: TransactionSchema, a: Stimulus, b: Stimulus) -> float:
     n = min(len(a.transactions), len(b.transactions))

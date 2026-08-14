@@ -1,6 +1,0 @@
-<testsuites name="results">
-  <testsuite name="all" package="all">
-    <property name="random_seed" value="1780086568" />
-    <testcase name="fifo_llm_vs_software_test" classname="test_fifo_cocotb" file="C:\Users\narsi\Desktop\proje\v\testbench\test_fifo_cocotb.py" lineno="180" time="0.03130388259887695" sim_time_ns="495.0" ratio_time="15812.734999771512" />
-  </testsuite>
-</testsuites>

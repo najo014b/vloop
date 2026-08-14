@@ -1,16 +1,14 @@
 """
-Generic stimulus schema.
+Stimulus schema shared by the GA, the LLM generator and the cocotb driver.
 
-A stimulus is a list of *transactions*; a transaction is a dict mapping field
-name -> integer value, plus a "cycle" index. The schema describes the drivable
-fields so the GA, the LLM generator, and the cocotb driver can all operate on
-*any* DUT without naming specific ports.
+A stimulus is just a list of transactions, and a transaction is a dict of
+field name -> int plus a "cycle" number. The schema lists which fields exist
+and their ranges, so none of the driving code needs to know port names.
 
-For a synchronous parallel DUT the schema is derived automatically from the RTL
-input ports (schema_from_ports). A protocol DUT with a transaction-level BFM can
-instead declare its own schema (byte / baud_div / inject_error / ...), and the
-same engine drives it - the only requirement is that the golden model and the
-testbench agree on the field names.
+Most DUTs get their schema auto-built from the RTL ports (schema_from_ports).
+A DUT with its own transaction-level BFM can hand-write a schema instead
+(byte, baud_div, inject_error, ...) as long as the golden model and testbench
+use the same field names.
 """
 from __future__ import annotations
 
@@ -33,15 +31,14 @@ class Field:
     high: int
     kind: FieldKind
     mutable: bool = True
-    # Optional DUT-specific values worth forcing (e.g. a protocol magic byte, or
-    # a FIFO data corner the spec cares about). Merged into corners().
+    # extra values worth forcing (protocol magic bytes etc), added into corners()
     explicit_corners: tuple = ()
 
     def clamp(self, value: int) -> int:
         return max(self.low, min(self.high, int(value)))
 
     def corners(self) -> List[int]:
-        """Boundary values worth forcing for this field, derived from its range."""
+        """Boundary values worth forcing for this field."""
         hinted = [v for v in self.explicit_corners if self.low <= v <= self.high]
         if self.high <= self.low:
             return sorted({self.low, *hinted})
@@ -61,7 +58,7 @@ class Field:
 
 
 class TransactionSchema:
-    """Ordered collection of drivable fields plus the reset convention."""
+    """List of drivable fields plus the reset convention."""
 
     def __init__(self, fields: List[Field], reset_value_at_cycle0: int = 1) -> None:
         if not fields:
@@ -70,7 +67,7 @@ class TransactionSchema:
         self._by_name = {f.name: f for f in self.fields}
         self.reset_value_at_cycle0 = reset_value_at_cycle0
 
-    # -- accessors -------------------------------------------------------------
+    # accessors
 
     @property
     def names(self) -> List[str]:
@@ -98,14 +95,14 @@ class TransactionSchema:
     def get(self, name: str) -> Field:
         return self._by_name[name]
 
-    # -- helpers ---------------------------------------------------------------
+    # helpers
 
     def idle_values(self) -> Dict[str, int]:
-        """A 'do nothing' transaction body (all fields at their low value)."""
+        """A do-nothing transaction: every field at its low value."""
         return {f.name: f.low for f in self.fields}
 
     def apply_reset_convention(self, txn: Dict[str, int], cycle: int) -> Dict[str, int]:
-        """Force the reset field at cycle 0 (and only there, unless caller set it)."""
+        """Force the reset field on at cycle 0."""
         rf = self.reset_field
         if rf is not None and cycle == 0:
             txn[rf.name] = self.reset_value_at_cycle0
@@ -119,11 +116,8 @@ def _classify_port(name: str, width: int, reset_hint: bool) -> FieldKind:
 
 
 def schema_from_ports(input_ports: Dict[str, "object"]) -> TransactionSchema:
-    """
-    Build a cycle-level schema from RTL input ports (rtl_parser.RTLPort objects).
-    Clock ports are expected to already be excluded by the caller.
-    """
-
+    """Build a schema from RTL input ports (rtl_parser.RTLPort objects). Caller should
+    have already dropped the clock port."""
     fields: List[Field] = []
     for name in sorted(input_ports):
         port = input_ports[name]

@@ -1,11 +1,11 @@
 """
-Golden-model backends in any language.
+Golden model backends for other languages.
 
-The engine's golden model (input #2) is normally a Python object, but it can be
-written in C, C++, SystemC, or anything else: compile it to an executable that
-speaks a tiny line-oriented protocol, and wrap it with SubprocessGoldenModel.
+Normally the golden model is just a Python object, but it doesn't have to be -
+compile a C/C++/SystemC model to an executable that speaks a tiny line-based
+protocol and wrap it in SubprocessGoldenModel.
 
-Wire protocol (stdin -> stdout), chosen to be trivial in C/C++/SystemC:
+Wire protocol (stdin -> stdout), kept simple so it's easy in C/C++/SystemC:
 
     stdin:
         "<N> <M>\n"                 N transactions, M input columns
@@ -48,7 +48,7 @@ class SubprocessGoldenModel:
         self.timeout = timeout
         self._proc: Optional[subprocess.Popen] = None
 
-    # -- GoldenModel contract --------------------------------------------------
+    # goldenmodel contract
 
     def reset(self) -> None:
         # State resets per run() (each stimulus is independent), nothing to do.
@@ -64,7 +64,7 @@ class SubprocessGoldenModel:
         raw = self._exchange(payload)
         return self._decode(raw, len(transactions))
 
-    # -- protocol --------------------------------------------------------------
+    # protocol
 
     def _encode(self, transactions: List[Dict[str, int]]) -> str:
         n, m = len(transactions), len(self.input_fields)
@@ -90,7 +90,7 @@ class SubprocessGoldenModel:
             out.append(resp)
         return out
 
-    # -- transport -------------------------------------------------------------
+    # transport
 
     def _exchange(self, payload: str) -> str:
         if self.persistent:
@@ -108,13 +108,8 @@ class SubprocessGoldenModel:
         return proc.stdout
 
     def _exchange_persistent(self, payload: str) -> str:
-        """
-        Keep one long-running process and exchange one stimulus per round trip
-        (avoids per-stimulus spawn cost). The model loops: read a block, reset,
-        emit a block, flush. N is known to both sides so the reader knows how
-        many output rows to consume.
-        """
-
+        """Keep one process alive and do one stimulus per round trip instead
+        of spawning a new process each time."""
         if self._proc is None or self._proc.poll() is not None:
             self._proc = subprocess.Popen(
                 self.cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,

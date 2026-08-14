@@ -1,24 +1,24 @@
 """
-The 4-input plugin contract.
+DUT plugin loading.
 
-A DUT is a directory (the "DUT package") discovered by convention:
+A DUT is just a folder found by convention:
 
     <dut_dir>/
-        rtl/                 # (1) RTL sources  (.vhd/.vhdl/.v/.sv)
-        model.py             # (2) defines GOLDEN: GoldenModel   (or build_golden())
-        coverage.py          # (3) defines BINS: dict[str, predicate]
-                             #     optional POST_ASSERTIONS: dict[str, assertion]
-        testbench.py         # (4) cocotb test module (DUT execution / BFM)
+        rtl/                 # RTL sources (.vhd/.vhdl/.v/.sv)
+        model.py             # defines GOLDEN: GoldenModel (or build_golden())
+        coverage.py          # defines BINS: dict[str, predicate]
+                             #   optional POST_ASSERTIONS: dict[str, assertion]
+        testbench.py         # cocotb test module for driving the DUT
         dut.toml | dut.json  # optional manifest: overrides + signal map
 
-Anything the manifest omits is auto-derived:
+Anything the manifest doesn't say is worked out automatically:
     - transaction schema      -> from RTL input ports
     - toplevel / dut name     -> from the RTL entity/module
-    - clock / reset ports     -> from name heuristics in rtl_parser
-    - signal map (field->pin) -> identity (field name == RTL port name)
+    - clock / reset ports     -> name guessing in rtl_parser
+    - signal map (field->pin) -> field name == RTL port name
 
-The engine then does the rest: stimulus generation (LLM/GA), mutation, corner
-injection, stagnation/escalation, DUT execution, scoreboarding, coverage.
+Everything after this (stimulus generation, mutation, DUT execution,
+scoreboarding, coverage) is generic and lives elsewhere in this package.
 """
 from __future__ import annotations
 
@@ -36,23 +36,27 @@ from .schema import TransactionSchema, schema_from_ports
 BinPredicate = Callable[[Dict[str, int], Dict[str, int]], bool]
 # Assertion over (transaction_dict, pre_response, post_response) -> violation dict | None
 PostAssertion = Callable[[Dict[str, int], Dict[str, int], Dict[str, int]], Optional[Dict[str, Any]]]
+# Margin check over (transaction_dict, pre_response, post_response) -> normalized
+# [0,1] distance-to-failure | None. Unlike PostAssertion/ASSERTIONS, this fires
+# on every cycle regardless of pass/fail - see scoreboard.evaluate_margins().
+MarginCheck = Callable[[Dict[str, int], Dict[str, int], Dict[str, int]], Optional[float]]
 
 
 @runtime_checkable
 class GoldenModel(Protocol):
     """
-    Reference behavioural model (input #2). The oracle for correctness.
+    Reference model the DUT is checked against.
 
-    A model implements EITHER ``step`` (per-transaction, easiest in Python) OR
-    ``run`` (whole-stimulus batch, used by non-Python backends like
-    SubprocessGoldenModel for C/C++/SystemC executables). ``run`` takes priority.
+    Implement either ``step`` (one transaction at a time, easiest in Python)
+    or ``run`` (whole stimulus at once - used for C/C++/SystemC backends via
+    SubprocessGoldenModel). If both exist, ``run`` wins.
 
-      - output_fields: the response keys this model emits (must match the DUT's
-        sampled output port names so the generic scoreboard can compare them).
-      - reset(): clear internal state.
-      - step(txn): consume one transaction dict, return {output_field: value}.
-      - run(transactions): consume the whole stimulus, return one response dict
-        per transaction. The engine fills in any missing "cycle"/"source".
+      - output_fields: response keys this model produces (must match the
+        DUT's output port names so the scoreboard can compare them)
+      - reset(): clear internal state
+      - step(txn): one transaction in, one {output_field: value} dict out
+      - run(transactions): whole stimulus in, one response dict per
+        transaction out (missing "cycle"/"source" get filled in for you)
     """
 
     output_fields: List[str]
@@ -63,7 +67,7 @@ class GoldenModel(Protocol):
 
 
 def golden_run(model: GoldenModel, transactions: List[Dict[str, int]]) -> List[Dict[str, int]]:
-    """Run a GoldenModel over a transaction list -> list of response dicts (with cycle)."""
+    """Run a GoldenModel over a transaction list, return the response list."""
     batch = getattr(model, "run", None)
     if callable(batch):
         responses = []
@@ -86,7 +90,7 @@ def golden_run(model: GoldenModel, transactions: List[Dict[str, int]]) -> List[D
 
 @dataclass
 class DUTAdapter:
-    """Everything the generic engine needs to verify one DUT."""
+    """Everything the engine needs to verify one DUT."""
 
     name: str
     rtl_dir: Path
@@ -94,14 +98,12 @@ class DUTAdapter:
     golden: Optional[GoldenModel]   # None -> golden-free "assertion mode"
     bins: Dict[str, BinPredicate]
     post_assertions: Dict[str, PostAssertion] = field(default_factory=dict)
-    # Trace-wide invariants, checked on EVERY cycle (the golden-free oracle).
-    assertions: Dict[str, PostAssertion] = field(default_factory=dict)
+    assertions: Dict[str, PostAssertion] = field(default_factory=dict)      # checked every cycle
+    margin_checks: Dict[str, MarginCheck] = field(default_factory=dict)     # see scoreboard.evaluate_margins
     num_transactions: int = 50
-    # Optional metadata used by the LLM generator / validator.
-    bin_descriptions: Dict[str, str] = field(default_factory=dict)
+    bin_descriptions: Dict[str, str] = field(default_factory=dict)         # for the LLM generator
     mandatory_values: Dict[str, List[int]] = field(default_factory=dict)
-    # Output field names to use when there is no golden (derived from the RTL
-    # output ports / output_signal_map). Ignored when a golden is present.
+    # used only when golden is None; otherwise golden.output_fields wins
     declared_output_fields: List[str] = field(default_factory=list)
 
     # cocotb / DUT-execution configuration
@@ -126,21 +128,15 @@ class DUTAdapter:
 
     @property
     def assertion_mode(self) -> bool:
-        """True when there is no golden model; the DUT trace is the observed
-        behaviour and coverage bins + POST_ASSERTIONS are the only oracle."""
+        """True when there's no golden model, so bins + POST_ASSERTIONS are the only oracle."""
         return self.golden is None
 
 
-# --------------------------------------------------------------------------- #
-# Loading a DUT package from disk
-# --------------------------------------------------------------------------- #
+# loading a dut package from disk
 
 def _make_loader(dut_dir: Path):
-    """
-    Load a DUT package's modules under a synthetic parent package so that
-    intra-package relative imports (e.g. ``from .model import DEPTH``) work even
-    when the package lives outside sys.path.
-    """
+    """Load a DUT package's modules under a fake parent package so relative
+    imports inside it (``from .model import DEPTH``) still work."""
     pkg_name = f"_dutpkg_{dut_dir.name}"
     if pkg_name not in sys.modules:
         pkg = types.ModuleType(pkg_name)
@@ -178,12 +174,11 @@ def _read_manifest(dut_dir: Path) -> Dict[str, Any]:
 
 
 def load_adapter(dut_dir: Path) -> DUTAdapter:
-    """
-    Build a DUTAdapter from a DUT package directory by convention.
+    """Build a DUTAdapter from a DUT package directory.
 
-    The package may also expose a build_adapter(rtl_dir, manifest) function in
-    model.py for full control; otherwise the four files are wired automatically.
-    """
+    model.py can define build_adapter(rtl_dir, manifest) to take over
+    completely; otherwise everything is wired up automatically from the
+    four files."""
     from rtl_parser import extract_dut_ports, parse_rtl_dir  # local import: path set by caller
 
     dut_dir = Path(dut_dir).resolve()
@@ -205,9 +200,8 @@ def load_adapter(dut_dir: Path) -> DUTAdapter:
 
     cov_mod = load("coverage")
 
-    # (2) golden model - OPTIONAL. A package may omit it entirely (no GOLDEN /
-    # build_golden) to run golden-free "assertion mode": the DUT trace is the
-    # observed behaviour and coverage bins + POST_ASSERTIONS are the oracle.
+    # golden model is optional - if there's none, we fall back to golden-free
+    # "assertion mode" where bins + POST_ASSERTIONS are the only oracle
     if hasattr(model_mod, "GOLDEN"):
         golden = model_mod.GOLDEN
     elif hasattr(model_mod, "build_golden"):
@@ -215,22 +209,22 @@ def load_adapter(dut_dir: Path) -> DUTAdapter:
     else:
         golden = None
 
-    # (3) coverage bins
     bins = getattr(cov_mod, "BINS", {})
     if not bins:
         raise AttributeError(f"{dut_dir/'coverage.py'} must define a non-empty BINS dict")
     post_assertions = getattr(cov_mod, "POST_ASSERTIONS", {})
     assertions = getattr(cov_mod, "ASSERTIONS", {})
+    margin_checks = getattr(cov_mod, "MARGIN_CHECKS", {})
 
     # schema: adapter-declared or auto from RTL ports
     if hasattr(model_mod, "SCHEMA"):
         schema: TransactionSchema = model_mod.SCHEMA
         input_ports = {}
     else:
-        input_ports = extract_dut_ports(rtl_dir)
+        input_ports = extract_dut_ports(rtl_dir, prefer=manifest.get("toplevel"))
         schema = schema_from_ports(input_ports)
 
-    dut_name, all_ports = parse_rtl_dir(rtl_dir)
+    dut_name, all_ports = parse_rtl_dir(rtl_dir, prefer=manifest.get("toplevel"))
     output_ports = {n: p for n, p in all_ports.items() if getattr(p, "direction", "") == "out"}
     clock = next((n for n, p in all_ports.items() if getattr(p, "is_clock", False)), "")
 
@@ -253,6 +247,7 @@ def load_adapter(dut_dir: Path) -> DUTAdapter:
         bins=bins,
         post_assertions=post_assertions,
         assertions=assertions,
+        margin_checks=margin_checks,
         num_transactions=manifest.get("num_transactions", 50),
         bin_descriptions=getattr(cov_mod, "BIN_DESCRIPTIONS", {}),
         mandatory_values=getattr(model_mod, "MANDATORY_VALUES",

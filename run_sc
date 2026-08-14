@@ -11,7 +11,21 @@ conda activate lenv
 #
 # Flag map from the old main.py:  --local-only -> --run-locally
 #                                 --model X    -> --use-llm --model X
-# =============================================================================
+# =============================================================================To use any of your 6 models, pass --use-llm --model "openai:<model-id>":
+
+Model	              --model value
+GPT-OSS 120B	      openai:openai/gpt-oss-120b
+Gemma 4 31B IT	      openai:google/gemma-4-31B-it
+MiniMax M3	          openai:MiniMaxAI/MiniMax-M3-MXFP8
+Kimi K3	              openai:moonshotai/Kimi-K3
+GLM-5.2	              openai:zai-org/GLM-5.2-FP8
+Llama 3.3 70B	      openai:meta-llama/Llama-3.3-70B-Instruct
+
+
+
+
+
+python verif/run_generic.py --dut fifo --use-llm --model "openai:moonshotai/Kimi-K3" --dut-mode off --population-size 50 --generations 30
 
 
 # --- Local, ZERO API calls (works offline / when LLM quota is exhausted) -----

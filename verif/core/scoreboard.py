@@ -1,9 +1,7 @@
 """
-Generic scoreboard + coverage evaluation.
-
-Both are DUT-agnostic: the scoreboard compares two response vectors field-by-
-field over the golden model's declared output fields; coverage evaluation runs
-the adapter's bin predicates and post-assertions. Nothing here names a port.
+Scoreboard + coverage evaluation. Neither one names a specific DUT port -
+the scoreboard just diffs two response lists field by field, and coverage
+evaluation runs whatever bin predicates / assertions the adapter gives it.
 """
 from __future__ import annotations
 
@@ -20,7 +18,7 @@ def compare_responses(
     sw_responses: List[Response],
     output_fields: List[str],
 ) -> List[Dict[str, Any]]:
-    """Field-by-field DUT-vs-golden comparison over the declared output fields."""
+    """Compare DUT output to golden model output, field by field."""
     mismatches: List[Dict[str, Any]] = []
     if len(dut_responses) != len(sw_responses):
         return [{"type": "length_mismatch",
@@ -45,18 +43,12 @@ def evaluate_coverage(
     transactions: List[Transaction],
     responses: List[Response],
 ) -> Tuple[Dict[str, bool], List[Dict[str, Any]]]:
-    """
-    Run bin predicates over (transaction, previous-response) and any post-
-    assertions over (transaction, pre-response, post-response).
-
-    Returns (hits, violations). 'previous response' for cycle 0 is an all-zero
-    response so the first transaction can still fire edge bins.
-    """
+    """Run each bin predicate over (transaction, previous response), and any
+    matching post-assertion when a bin first fires. Returns (hits, violations)."""
 
     hits = {b: False for b in adapter.bins}
     violations: List[Dict[str, Any]] = []
-    # Seed the pre-state. A golden model may expose initial_response() to define
-    # its reset state (e.g. a FIFO is empty=1 at cycle 0); otherwise use zeros.
+    # start from the golden model's reset state if it has one, else all zeros
     init = getattr(adapter.golden, "initial_response", None)
     prev: Response = dict(init()) if callable(init) else {fname: 0 for fname in adapter.output_fields}
     prev["cycle"] = -1
@@ -89,15 +81,9 @@ def evaluate_assertions(
     transactions: List[Transaction],
     responses: List[Response],
 ) -> List[Dict[str, Any]]:
-    """
-    Run the adapter's trace-wide ASSERTIONS over EVERY cycle (unlike
-    POST_ASSERTIONS, which fire only when a paired coverage bin first trips).
-
-    Each assertion is ``check(txn, prev_response, response) -> violation | None``
-    and is the golden-free oracle: it encodes an invariant the DUT trace must
-    never break (mutual exclusion, reset flush, range, stability, ...). Returns
-    the list of violations across the whole trace.
-    """
+    """Run the adapter's ASSERTIONS on every cycle (unlike POST_ASSERTIONS,
+    which only check once when their bin first fires). This is the oracle
+    used in golden-free mode."""
     checks = getattr(adapter, "assertions", {})
     if not checks:
         return []
@@ -125,3 +111,47 @@ def evaluate_assertions(
 
 def fitness_score(hits: Dict[str, bool]) -> float:
     return float(sum(hits.values()))
+
+
+# distance-to-failure instrumentation
+
+def margin_from_threshold(value: float, threshold: float) -> float:
+    """Turn a (value, threshold) pair into a 0-1 "how close to failing" number.
+    0 means it already failed, small positive means a near-miss."""
+    if threshold == 0:
+        return 0.0 if value >= 0 else 1.0
+    margin = (threshold - value) / threshold
+    return max(0.0, min(1.0, margin))
+
+
+def evaluate_margins(
+    adapter: DUTAdapter,
+    transactions: List[Transaction],
+    responses: List[Response],
+) -> Dict[str, float]:
+    """Run the adapter's optional MARGIN_CHECKS over every cycle, return the
+    smallest margin seen per check id. No MARGIN_CHECKS defined means an
+    empty dict back - callers treat that as "no signal"."""
+    checks = getattr(adapter, "margin_checks", {})
+    if not checks:
+        return {}
+
+    mins: Dict[str, float] = {}
+    init = getattr(adapter.golden, "initial_response", None)
+    prev: Response = dict(init()) if callable(init) else {f: 0 for f in adapter.output_fields}
+    prev["cycle"] = -1
+
+    for txn, resp in zip(transactions, responses):
+        for aid, check in checks.items():
+            try:
+                m = check(txn, prev, resp)
+            except Exception:
+                m = None  # a faulty margin check must not crash the engine
+            if m is None:
+                continue
+            m = max(0.0, min(1.0, float(m)))
+            if aid not in mins or m < mins[aid]:
+                mins[aid] = m
+        prev = resp
+
+    return mins

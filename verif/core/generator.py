@@ -1,13 +1,15 @@
 """
-LLM-driven, coverage-targeted stimulus generation - generic over any DUT.
+LLM-driven stimulus generation, aimed at whatever coverage bins are still
+missing.
 
-Builds pydantic output models *from the TransactionSchema* (so the LLM is forced
-into the DUT's exact field set and bit-width ranges), prompts a pydantic-ai agent
-to target still-uncovered coverage bins, validates every returned stimulus, and
-hands back core.ga.Stimulus objects the engine can evolve.
+Builds a pydantic output model straight from the TransactionSchema (so the
+LLM can only emit fields/ranges the DUT actually has), asks a pydantic-ai
+agent to target the uncovered bins, validates what comes back, and turns it
+into core.ga.Stimulus objects.
 
-If pydantic-ai / an API key is unavailable, or generation fails, the caller's
-local pattern fallback is used instead - the engine never hard-fails on the LLM.
+If pydantic-ai or the API key isn't available, or a call fails, the caller
+just falls back to local patterns - the engine never hard-fails because of
+the LLM.
 """
 from __future__ import annotations
 
@@ -23,23 +25,12 @@ from .ga import Stimulus
 from .schema import FieldKind, TransactionSchema
 
 
-# --------------------------------------------------------------------------- #
-# Structural validator
-# --------------------------------------------------------------------------- #
+# structural validator
 
 class StimulusValidator:
-    """
-    Checks that a generated stimulus is structurally correct AND meets the DUT's
-    stated requirements before it enters the population.
-
-    Structural (always):
-      - exactly num_transactions transactions
-      - cycles are 0..n-1 in order
-      - every schema field present and within its [low, high] range
-      - reset convention satisfied at cycle 0
-    Requirements (optional, from the DUT package):
-      - mandatory_values: each listed value must appear in its field at least once
-    """
+    """Checks a generated stimulus before letting it into the population:
+    right number of transactions, cycles in order, every field in range,
+    reset asserted at cycle 0, and any mandatory_values the DUT requires."""
 
     def __init__(self, schema: TransactionSchema, n: int,
                  mandatory_values: Optional[Dict[str, List[int]]] = None) -> None:
@@ -77,9 +68,7 @@ class StimulusValidator:
         return (not errs), errs
 
 
-# --------------------------------------------------------------------------- #
-# Dynamic pydantic output models (from the schema)
-# --------------------------------------------------------------------------- #
+# dynamic pydantic output models (from the schema)
 
 def build_transaction_model(schema: TransactionSchema, name: str = "Txn") -> Type[BaseModel]:
     fields: Dict[str, Any] = {"cycle": (int, PField(ge=0))}
@@ -101,9 +90,7 @@ def build_output_models(schema: TransactionSchema, n: int):
     return one, batch
 
 
-# --------------------------------------------------------------------------- #
-# Retry with backoff (transient API errors)
-# --------------------------------------------------------------------------- #
+# retry with backoff (transient api errors)
 
 def _retry(func, *args, max_retries: int = 4, initial: float = 2.0, max_delay: float = 30.0, **kwargs):
     delay, last = initial, None
@@ -125,9 +112,7 @@ def _retry(func, *args, max_retries: int = 4, initial: float = 2.0, max_delay: f
     raise last  # pragma: no cover
 
 
-# --------------------------------------------------------------------------- #
-# Generator
-# --------------------------------------------------------------------------- #
+# generator
 
 class LLMStimulusGenerator:
     """Implements the engine's StimulusGenerator protocol."""
@@ -150,7 +135,7 @@ class LLMStimulusGenerator:
         self.agent = Agent(self.model_name, output_type=one_model, system_prompt=sysprompt)
         self.batch_agent = Agent(self.model_name, output_type=batch_model, system_prompt=sysprompt)
 
-    # -- prompts ---------------------------------------------------------------
+    # prompts
 
     def _system_prompt(self) -> str:
         lines = [f"DUT: {self.adapter.name}", "", "Drivable input fields (set only these + 'cycle'):"]
@@ -194,7 +179,7 @@ class LLMStimulusGenerator:
         verb = f"Generate {count} diverse stimuli" if count > 1 else "Generate a diverse stimulus"
         return f"{verb} ({self.n} transactions each) targeting these coverage bins: {targets}"
 
-    # -- conversion ------------------------------------------------------------
+    # conversion
 
     def _to_stimulus(self, gen_obj, sid: str, target_bins: Set[str]) -> Optional[Stimulus]:
         txns = [t.model_dump() if isinstance(t, BaseModel) else dict(t) for t in gen_obj.transactions]
@@ -205,7 +190,7 @@ class LLMStimulusGenerator:
             return None
         return Stimulus(sid, txns, set(target_bins))
 
-    # -- public API (StimulusGenerator protocol) ------------------------------
+    # public api (stimulusgenerator protocol)
 
     def generate_population(self, count: int, prefix: str,
                             focus_bins: Optional[Set[str]] = None) -> List[Stimulus]:

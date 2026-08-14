@@ -1,4 +1,10 @@
 v 4
-file / "C:\Users\narsi\Desktop\proje\v\rtl_dir\fifo.vhd" "64d16f69d28004acaf6b5024d0474e1bdf05d028" "20260529203035.857":
+file / "C:\Users\narsi\Desktop\proje\vl\rtl_dir\gaussian_filter.vhd" "f21417a8a8c7603ca51f16cf55a273034a4cf817" "20260814085758.061":
+  entity g_filter_cgat at 32( 829) + 0 on 4;
+  architecture behavioral of g_filter_cgat at 55( 1510) + 0 on 4;
+file / "C:\Users\narsi\Desktop\proje\vl\rtl_dir\SPC_FSM.vhd" "b42395ba5628da9219ca90679c6ecdbbb7c11e17" "20260814085758.061":
+  entity spc_fsm_stuck at 22( 492) + 0 on 4;
+  architecture behavioral of spc_fsm_stuck at 48( 1255) + 0 on 4;
+file / "C:\Users\narsi\Desktop\proje\vl\rtl_dir\fifo.vhd" "64d16f69d28004acaf6b5024d0474e1bdf05d028" "20260814085758.175":
   entity fifo at 22( 483) + 0 on 11;
   architecture behavioral of fifo at 54( 1321) + 0 on 12;
