@@ -1,0 +1,66 @@
+{
+  "_comment": "size_class assigned explicitly by the user, never inferred from the model name. Regenerate by re-running the assignment; load_api_list.py reads this file and leaves size_class None for any model absent from it.",
+  "_assigned_by": "user",
+  "models": [
+    {
+      "name": "alias-code",
+      "model_string": "openai:alias-code",
+      "size_class": "large",
+      "slug": "openai_alias_code"
+    },
+    {
+      "name": "alias-ha",
+      "model_string": "openai:alias-ha",
+      "size_class": "large",
+      "slug": "openai_alias_ha"
+    },
+    {
+      "name": "alias-reasoning",
+      "model_string": "openai:alias-reasoning",
+      "size_class": "large",
+      "slug": "openai_alias_reasoning"
+    },
+    {
+      "name": "alias-vision",
+      "model_string": "openai:alias-vision",
+      "size_class": "large",
+      "slug": "openai_alias_vision"
+    },
+    {
+      "name": "deepseek-ai/DeepSeek-V4-Flash",
+      "model_string": "openai:deepseek-ai/DeepSeek-V4-Flash",
+      "size_class": "large",
+      "slug": "openai_deepseek_ai_DeepSeek_V4_Flash"
+    },
+    {
+      "name": "google/gemma-4-26B-A4B-it",
+      "model_string": "openai:google/gemma-4-26B-A4B-it",
+      "size_class": "large",
+      "slug": "openai_google_gemma_4_26B_A4B_it"
+    },
+    {
+      "name": "meta-llama/Llama-3.3-70B-Instruct",
+      "model_string": "openai:meta-llama/Llama-3.3-70B-Instruct",
+      "size_class": "large",
+      "slug": "openai_meta_llama_Llama_3_3_70B_Instruct"
+    },
+    {
+      "name": "openai/gpt-oss-120b",
+      "model_string": "openai:openai/gpt-oss-120b",
+      "size_class": "large",
+      "slug": "openai_openai_gpt_oss_120b"
+    },
+    {
+      "name": "Qwen/Qwen3.8-27B",
+      "model_string": "openai:Qwen/Qwen3.8-27B",
+      "size_class": "large",
+      "slug": "openai_Qwen_Qwen3_8_27B"
+    },
+    {
+      "name": "zai-org/GLM-5.3-Flash",
+      "model_string": "openai:zai-org/GLM-5.3-Flash",
+      "size_class": "large",
+      "slug": "openai_zai_org_GLM_5_3_Flash"
+    }
+  ]
+}

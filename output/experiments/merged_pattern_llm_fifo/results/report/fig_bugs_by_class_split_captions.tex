@@ -1,0 +1,27 @@
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_bugs_class_data_read.pdf}
+  \caption{\textbf{data\_read output mismatch.} Stimuli in which the DUT's data output differed from the golden model. Counts are stimuli (out of 500 per method). Solid bars are llm-seeded, hatched bars random-seeded; colour is the search strategy.}
+  \label{fig:bugs-class-data-read}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_bugs_class_empty.pdf}
+  \caption{\textbf{Empty-flag output mismatch.} Stimuli in which the DUT's empty flag differed from the golden model. Counts are stimuli (out of 500 per method). Solid bars are llm-seeded, hatched bars random-seeded; colour is the search strategy.}
+  \label{fig:bugs-class-empty}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_bugs_class_full.pdf}
+  \caption{\textbf{Full-flag output mismatch.} Stimuli in which the DUT's full flag differed from the golden model. Exposing it requires first filling the FIFO, which makes it the hardest functional defect to reach. Counts are stimuli (out of 500 per method). Solid bars are llm-seeded, hatched bars random-seeded; colour is the search strategy.}
+  \label{fig:bugs-class-full}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_bugs_class_abort.pdf}
+  \caption{\textbf{Simulator aborts.} Stimuli whose DUT simulation aborted and produced no output. Nothing was compared, so these are not functional findings. Counts are stimuli (out of 500 per method). Solid bars are llm-seeded, hatched bars random-seeded; colour is the search strategy.}
+  \label{fig:bugs-class-abort}
+\end{figure}

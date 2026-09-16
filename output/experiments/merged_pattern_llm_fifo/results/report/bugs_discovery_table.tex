@@ -1,0 +1,21 @@
+\begin{table}[htp]
+\centering\small
+\caption{\textbf{When each defect category was first found.} Stimulus at which each method first exposed each defect category (-- : never found within 500 stimuli), the number of categories found, the stimulus by which all four had been found, and how the run ended: stimuli with a valid bug (DUT output mismatched the golden model) and stimuli that aborted the simulator. One stimulus is 50 transactions. One seed per method.}
+\label{tab:bug-discovery}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{First found at stimulus} & & & \multicolumn{2}{c}{Stimuli (of 500)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){8-9}
+Method & data\_read & empty & full & abort & Found & All 4 by & Valid & Aborted \\
+\midrule
+GA -- llm & 36 & 36 & 37 & 1 & 4 & 37 & 188 & 312 \\
+GA -- random & 1 & 1 & 125 & 15 & 4 & 125 & 466 & 34 \\
+\addlinespace[2pt]
+PSO -- llm & 11 & 12 & 434 & 1 & 4 & 434 & 490 & 10 \\
+PSO -- random & 1 & 1 & -- & -- & 2 & -- & 500 & 0 \\
+\addlinespace[2pt]
+CDG -- llm & 11 & 11 & -- & 1 & 3 & -- & 489 & 11 \\
+CDG -- random & 1 & 1 & -- & 11 & 3 & -- & 489 & 11 \\
+\bottomrule
+\end{tabular}
+\end{table}

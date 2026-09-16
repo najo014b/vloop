@@ -1,0 +1,71 @@
+{
+  "stimulus_id": "gen005_008",
+  "target_bins": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "transactions": [
+    {
+      "cycle": 0,
+      "rst": 1,
+      "write": 0,
+      "data_write": 0
+    },
+    {
+      "cycle": 1,
+      "rst": 0,
+      "write": 0,
+      "data_write": 1
+    },
+    {
+      "cycle": 2,
+      "rst": 0,
+      "write": 1,
+      "data_write": 255
+    },
+    {
+      "cycle": 3,
+      "rst": 0,
+      "write": 1,
+      "data_write": 1
+    },
+    {
+      "cycle": 4,
+      "rst": 0,
+      "write": 1,
+      "data_write": 2
+    },
+    {
+      "cycle": 5,
+      "rst": 0,
+      "write": 1,
+      "data_write": 3
+    },
+    {
+      "cycle": 6,
+      "rst": 0,
+      "write": 0,
+      "data_write": 0
+    },
+    {
+      "cycle": 7,
+      "rst": 0,
+      "write": 0,
+      "data_write": 0
+    },
+    {
+      "cycle": 8,
+      "rst": 0,
+      "write": 0,
+      "data_write": 0
+    },
+    {
+      "cycle": 9,
+      "rst": 0,
+      "write": 1,
+      "data_write": 42
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+ strategy      : ga
+ dut           : fifo  bins=12
+ budget        : 10 x 50 = 500 stimuli
+ run dir       : C:\Users\narsi\Desktop\proje\vl_rf\output\llm_runs\alias_reasoning\seed_1
+  [LLM] batch 0 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 2 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 3 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 4 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 5 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 6 failed: UnexpectedModelBehavior: Exceeded maximum retries (1) for output validation <- ValidationError: 1 validation error for GeneratedStimulus
+transactions
+  List should have at most 80 items after validation, not 84 [type=too_long, input_value=[{'data_write': '0', 'rea...et': '0', 'write': '1'}], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.12/v/too_long
+  [LLM] batch 8 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 9 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+ gen 000 [combine] covered 12/12  bugs 10  classes 3  div 0.724
+ all 12 bins covered after 10 stimuli; stopping early
+ llm requests  : 10 (8 failed), tokens=18328
+
+ wrote C:\Users\narsi\Desktop\proje\vl_rf\output\llm_runs\alias_reasoning\seed_1\metrics.json

@@ -1,0 +1,8 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1789524329" />
+    <testcase name="generic_dut_test" classname="generic_cocotb" file="C:\Users\narsi\Desktop\proje\vl_rf\testbench\generic_cocotb.py" lineno="34" time="0.04094576835632324" sim_time_ns="200.0" ratio_time="4884.509633804785">
+      <failure error_type="SimFailure" error_msg="Simulator shut down prematurely" />
+    </testcase>
+  </testsuite>
+</testsuites>

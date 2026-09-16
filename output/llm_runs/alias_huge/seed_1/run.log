@@ -1,0 +1,16 @@
+ strategy      : ga
+ dut           : fifo  bins=12
+ budget        : 10 x 50 = 500 stimuli
+ run dir       : C:\Users\narsi\Desktop\proje\vl_rf\output\llm_runs\alias_huge\seed_1
+  [LLM] batch 0 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 1 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 2 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 3 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 4 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 5 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 6 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 7 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 8 failed: ModelHTTPError: status_code: 429, model_name: alias-huge, body: {'message': 'litellm.RateLimitError: Rate limit exceeded for model_per_key: f3364c073cfb3a027fa106ae1eed289346e3fda8cf894085509fc6f8e18d959a:alias-huge. Limit type: tokens. Current limit: 3000, Remaining: 0. Limit resets at: 2026-09-11 23:27:47 UTC', 'type': 'None', 'param': 'None', 'code': '429'} <- RateLimitError: Error code: 429 - {'error': {'message': 'litellm.RateLimitError: Rate limit exceeded for model_per_key: f3364c073cfb3a027fa106ae1eed289346e3fda8cf894085509fc6f8e18d959a:alias-huge. Limit type: tokens. Current limit: 3000, Remaining: 0. Limit resets at: 2026-09-11 23:27:47 UTC', 'type': 'None', 'param': 'None', 'code': '429'}} <- HTTPStatusError: Client error '429 Too Many Requests' for url 'https://llm.scads.ai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+  [LLM] batch 9 failed: ModelHTTPError: status_code: 429, model_name: alias-huge, body: {'message': 'litellm.RateLimitError: Rate limit exceeded for model_per_key: f3364c073cfb3a027fa106ae1eed289346e3fda8cf894085509fc6f8e18d959a:alias-huge. Limit type: tokens. Current limit: 3000, Remaining: 0. Limit resets at: 2026-09-11 23:28:01 UTC', 'type': 'None', 'param': 'None', 'code': '429'} <- RateLimitError: Error code: 429 - {'error': {'message': 'litellm.RateLimitError: Rate limit exceeded for model_per_key: f3364c073cfb3a027fa106ae1eed289346e3fda8cf894085509fc6f8e18d959a:alias-huge. Limit type: tokens. Current limit: 3000, Remaining: 0. Limit resets at: 2026-09-11 23:28:01 UTC', 'type': 'None', 'param': 'None', 'code': '429'}} <- HTTPStatusError: Client error '429 Too Many Requests' for url 'https://llm.scads.ai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429

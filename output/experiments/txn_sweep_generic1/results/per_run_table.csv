@@ -1,0 +1,6 @@
+num_transactions,seed,stimuli_executed,transactions_simulated,total_bins,reachable_bins,bins_covered,final_coverage_pct,coverage_of_reachable_pct,auc_per_stimulus,auc_of_reachable,stimuli_to_common,cycles_to_common,stimuli_to_reachable,cycles_to_reachable,stimuli_to_all_bins,cycles_to_all_bins,defect_classes,bugs_found,mismatch_records,first_bug_at,zero_hit_bins,unreachable_bins,llm_requests,llm_failed,total_tokens,valid_fraction,wall_clock_s,stopped_early
+10,0,500,5000,12,7,7,58.33,100.00,0.5820,0.9977,2,20,2,20,,,None,500,2623,1,5,5,,,,,0.0,None
+20,0,500,10000,12,7,7,58.33,100.00,0.5820,0.9977,2,40,2,40,,,None,500,4440,1,5,5,,,,,0.0,None
+50,0,500,25000,12,12,12,100.00,100.00,0.9979,0.9979,1,50,2,100,2,100,None,500,8970,1,0,0,,,,,0.0,None
+80,0,250,20000,12,12,12,100.00,100.00,0.9930,0.9930,2,160,6,480,6,480,None,250,3613,1,0,0,,,,,0.0,None
+100,0,150,15000,12,12,12,100.00,100.00,0.9925,0.9925,1,100,3,300,3,300,None,150,150,1,0,0,,,,,0.0,None

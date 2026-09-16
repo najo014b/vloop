@@ -1,0 +1,122 @@
+[
+  {
+    "generation": 0,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.37688163265306135,
+    "mode": "combine",
+    "niche_count": 14
+  },
+  {
+    "generation": 1,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.24757551020408222,
+    "mode": "combine",
+    "niche_count": 15
+  },
+  {
+    "generation": 2,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.24582857142857156,
+    "mode": "combine",
+    "niche_count": 15
+  },
+  {
+    "generation": 3,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.3476081632653073,
+    "mode": "combine",
+    "niche_count": 15
+  },
+  {
+    "generation": 4,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.2563755102040818,
+    "mode": "combine",
+    "niche_count": 15
+  },
+  {
+    "generation": 5,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.2199673469387759,
+    "mode": "combine",
+    "niche_count": 15
+  },
+  {
+    "generation": 6,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.21350204081632645,
+    "mode": "combine",
+    "niche_count": 15
+  },
+  {
+    "generation": 7,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.2768653061224493,
+    "mode": "combine",
+    "niche_count": 15
+  },
+  {
+    "generation": 8,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.29918367346938773,
+    "mode": "combine",
+    "niche_count": 15
+  },
+  {
+    "generation": 9,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B11"
+    ],
+    "diversity": 0.3752163265306116,
+    "mode": "combine",
+    "niche_count": 15
+  }
+]

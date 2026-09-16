@@ -1,0 +1,16 @@
+strategy,category,coverage_pct,mean_stimuli_to_first_hit,seeds_category_fully_covered
+cdg_random,basic,66.7,1 (50 txn),0
+cdg_random,state_aware,66.7,1 (50 txn),0
+cdg_random,corner_case,33.3,1 (50 txn),0
+ga_llm,basic,66.7,1 (50 txn),0
+ga_llm,state_aware,66.7,1 (50 txn),0
+ga_llm,corner_case,33.3,1 (50 txn),0
+ga_random,basic,66.7,1 (50 txn),0
+ga_random,state_aware,66.7,1 (50 txn),0
+ga_random,corner_case,33.3,1 (50 txn),0
+pso_llm,basic,66.7,1 (50 txn),0
+pso_llm,state_aware,66.7,1 (50 txn),0
+pso_llm,corner_case,33.3,1 (50 txn),0
+pso_random,basic,66.7,1 (50 txn),0
+pso_random,state_aware,66.7,1 (50 txn),0
+pso_random,corner_case,33.3,1 (50 txn),0

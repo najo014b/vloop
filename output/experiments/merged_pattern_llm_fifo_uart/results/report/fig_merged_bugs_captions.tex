@@ -1,0 +1,20 @@
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_bugs_by_class.pdf}
+  \caption{\textbf{Defect classes exposed, by method.} Number of stimuli (out of 500 per method) that exposed each defect class. Solid bars are llm-seeded, hatched bars random-seeded; colour is the search strategy. Each panel has its own scale. Stimuli exposing the full-flag mismatch: GA -- llm 0, GA -- random 0, PSO -- llm 0, PSO -- random 0, CDG -- llm 0, CDG -- random 0. The shaded panel counts simulator aborts, which produce no DUT output and are not functional findings: GA -- llm 0, GA -- random 0, PSO -- llm 0, PSO -- random 0, CDG -- llm 0, CDG -- random 0.}
+  \label{fig:merged-bugs-by-class}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_classes_over_stimuli.pdf}
+  \caption{\textbf{Distinct defect classes found over the run.} Cumulative number of distinct defect classes, stepping at the stimulus where each class first appeared, one panel per search strategy. Solid lines are llm-seeded, dashed random-seeded. One seed per method.}
+  \label{fig:merged-classes-over-stimuli}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_stimuli_to_all.pdf}
+  \caption{\textbf{Stimuli until the defect class was found.} Methods that never found it within 500 stimuli are marked with the number they did find. One seed per method.}
+  \label{fig:merged-stimuli-to-all}
+\end{figure}

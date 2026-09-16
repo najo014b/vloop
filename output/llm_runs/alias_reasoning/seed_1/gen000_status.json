@@ -1,0 +1,28 @@
+{
+  "generation": 0,
+  "strategy": "ga",
+  "mode": "combine",
+  "escalated": false,
+  "stimuli_evaluated": 10,
+  "stimuli_executed_total": 10,
+  "covered_bins": [
+    "B1",
+    "B10",
+    "B11",
+    "B12",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+  ],
+  "uncovered_bins": [],
+  "coverage_count": 12,
+  "bugs_found_total": 10,
+  "distinct_signatures_total": 21,
+  "diversity": 0.7241666666666668,
+  "wall_clock_s": 213.78911972045898
+}

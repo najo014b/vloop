@@ -1,0 +1,16 @@
+{
+  "name": "fir",
+  "rtl_dir": "../../../rtl_dir",
+  "toplevel": "FIR_Filter_cgat",
+  "cocotb_module": "generic_cocotb",
+  "simulator": "ghdl",
+  "num_transactions": 48,
+  "clock_signal": "clk",
+  "input_signal_map": {
+    "reset": "reset",
+    "data_in": "data_in"
+  },
+  "output_signal_map": {
+    "data_out": "data_out"
+  }
+}

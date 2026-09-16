@@ -1,0 +1,21 @@
+\begin{table}[htp]
+\centering\small
+\caption{\textbf{Defect detection by method.} Number of stimuli (out of 500 per method) that exposed each defect class, the number of distinct classes found, and the stimuli until that class had been found, with the corresponding simulated transactions in brackets. Simulator aborts produce no DUT output and are not functional findings. One seed per method.}
+\label{tab:merged-bugs}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{1}{c}{Output mismatch} & & & \\
+\cmidrule(lr){2-2}
+Method & tx\_serial & Aborts & Classes & Stimuli to all 1 \\
+\midrule
+GA -- llm & 500 & 0 & 1 & 1 (64) \\
+GA -- random & 500 & 0 & 1 & 1 (64) \\
+\addlinespace[2pt]
+PSO -- llm & 458 & 0 & 1 & 1 (64) \\
+PSO -- random & 475 & 0 & 1 & 1 (64) \\
+\addlinespace[2pt]
+CDG -- llm & 500 & 0 & 1 & 1 (64) \\
+CDG -- random & 500 & 0 & 1 & 1 (64) \\
+\bottomrule
+\end{tabular}
+\end{table}

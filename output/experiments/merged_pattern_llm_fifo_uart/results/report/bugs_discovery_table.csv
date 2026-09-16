@@ -1,0 +1,7 @@
+method,first_tx_serial_stimulus,first_tx_serial_transaction,first_abort_stimulus,first_abort_transaction,categories_found_of_1,all_1_found_at_stimulus,valid_bug_stimuli,aborted_stimuli,stimuli_executed
+ga_llm,1,64,never,never,1,1,500,0,500
+ga_random,1,64,never,never,1,1,500,0,500
+pso_llm,1,64,never,never,1,1,458,0,500
+pso_random,1,64,never,never,1,1,475,0,500
+cdg_llm,1,64,never,never,1,1,500,0,500
+cdg_random,1,64,never,never,1,1,500,0,500

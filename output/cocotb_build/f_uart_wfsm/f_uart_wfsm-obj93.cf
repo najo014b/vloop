@@ -1,0 +1,10 @@
+v 4
+file / "C:\Users\narsi\Desktop\proje\vl_rf\rtl_dir\FIFO_UART\FIFO.vhd" "7a0685e4cb36c97ab3bc354ccb428a8de5ba159a" "20260916042205.267":
+  entity fifo at 21( 469) + 0 on 11;
+  architecture behavioral of fifo at 53( 1306) + 0 on 12;
+file / "C:\Users\narsi\Desktop\proje\vl_rf\rtl_dir\FIFO_UART\UART_TX.vhd" "bf174d01b7a00a6ba6bcf83e5d0e2886c0bc1a1b" "20260916042205.267":
+  entity uart_tx_wfsm at 21( 472) + 0 on 13;
+  architecture rtl of uart_tx_wfsm at 42( 899) + 0 on 14;
+file / "C:\Users\narsi\Desktop\proje\vl_rf\rtl_dir\FIFO_UART\TOP_WRAPPER.vhd" "bbe36019b071db12e3c5defa796a73ed83ad6be7" "20260916042205.267":
+  entity f_uart_wfsm at 1( 0) + 0 on 15;
+  architecture behavioral of f_uart_wfsm at 27( 489) + 0 on 16;

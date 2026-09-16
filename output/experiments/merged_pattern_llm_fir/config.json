@@ -1,0 +1,51 @@
+{
+  "merged_from": {
+    "random": "C:\\Users\\narsi\\Desktop\\proje\\vl_rf\\output\\experiments\\exp_20260914_212731",
+    "llm": "C:\\Users\\narsi\\Desktop\\proje\\vl_rf\\output\\experiments\\exp_20260915_011944"
+  },
+  "reference_label": null,
+  "source_configs": {
+    "random": {
+      "strategies": [
+        "ga",
+        "pso",
+        "cdg"
+      ],
+      "seeds": 1,
+      "population_size": 50,
+      "generations": 10,
+      "budget_per_run": 500,
+      "dut": "duts/fir",
+      "dut_mode": "all",
+      "use_llm": false,
+      "model": null,
+      "mutation_rate": 0.08,
+      "no_bug_patience": 5,
+      "seed_mode": "pattern",
+      "golden_format": "vhdl",
+      "golden_rtl_dir": "verif/duts/fir/fir_VHDL_golden",
+      "started": "2026-09-14T21:27:31"
+    },
+    "llm": {
+      "strategies": [
+        "ga",
+        "pso",
+        "cdg"
+      ],
+      "seeds": 1,
+      "population_size": 50,
+      "generations": 10,
+      "budget_per_run": 500,
+      "dut": "duts/fir",
+      "dut_mode": "all",
+      "use_llm": true,
+      "model": "openai:alias-code",
+      "mutation_rate": 0.08,
+      "no_bug_patience": 5,
+      "seed_mode": "pattern",
+      "golden_format": "vhdl",
+      "golden_rtl_dir": "verif/duts/fir/fir_VHDL_golden",
+      "started": "2026-09-15T01:19:44"
+    }
+  }
+}

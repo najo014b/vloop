@@ -1,0 +1,20 @@
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_bugs_rate.pdf}
+  \caption{\textbf{Findings per unit of DUT time.} Mismatch records per 1000 simulated transactions at each stimulus length $N$, split into output mismatches (the DUT drove a value the golden model disagrees with) and simulator aborts (no DUT output was produced). Output-mismatch records fall from 524.6 at $N=10$ to 0.0 at $N=100$.}
+  \label{fig:bugs-rate}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_bugs_composition.pdf}
+  \caption{\textbf{Composition: finding vs crash.} Share of mismatch records that are output mismatches or simulator aborts. A share of records understates aborts, because an aborted stimulus yields a single record while a completed one yields many; measured by stimuli instead, 57.6\% at $N=50$, 81.6\% at $N=80$, 100.0\% at $N=100$ aborted the simulator.}
+  \label{fig:bugs-composition}
+\end{figure}
+
+\begin{figure}[htp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_bugs_classes.pdf}
+  \caption{\textbf{Distinct defect classes.} Number of distinct defect classes found at each stimulus length, split into functional classes (output mismatches on a named signal) and the simulator-abort class.}
+  \label{fig:bugs-classes}
+\end{figure}

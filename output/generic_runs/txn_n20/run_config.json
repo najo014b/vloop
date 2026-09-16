@@ -1,0 +1,16 @@
+{
+  "dut": "fifo",
+  "seed": 0,
+  "num_transactions": 20,
+  "cycles": 10,
+  "stimuli_per_cycle": 50,
+  "stimuli_planned": 500,
+  "max_target_bins": 4,
+  "completion_threshold": 0.6,
+  "model": "openai:alias-code",
+  "use_llm": true,
+  "dut_mode": "all",
+  "golden_format": "vhdl",
+  "total_bins": 12,
+  "started_at": "2026-09-12T23:20:03"
+}

@@ -1,0 +1,16 @@
+{
+  "__baseline__": {
+    "visits": 0,
+    "gens_since_improvement": 3,
+    "elite_score": null,
+    "elite_fitness": -Infinity,
+    "elite_stimulus_id": null
+  },
+  "ce0cf7abdcaff86f": {
+    "visits": 20,
+    "gens_since_improvement": 2,
+    "elite_score": 11.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_000"
+  }
+}

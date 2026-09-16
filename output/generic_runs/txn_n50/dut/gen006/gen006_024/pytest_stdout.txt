@@ -1,0 +1,79 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________________________ test_generic_dut _______________________________
+
+    def test_generic_dut():
+        """Pytest entry point that builds the DUT and launches the cocotb test.
+    
+        Reads ``GENERIC_RUN_JSON`` for sources/toplevel/simulator settings, splits
+        the source list into VHDL vs. Verilog buckets for ``cocotb_test``, and
+        forwards the stimulus/config/output-dir env vars into the cocotb
+        subprocess's environment so ``generic_cocotb.generic_dut_test`` can pick
+        them up. Never references a specific DUT - all identity comes from env.
+        """
+        cfg = json.loads(os.environ["GENERIC_RUN_JSON"])
+        sources = [str(Path(s)) for s in cfg["sources"]]
+        vhdl = [s for s in sources if s.lower().endswith((".vhd", ".vhdl"))]
+        verilog = [s for s in sources if s.lower().endswith((".v", ".sv", ".svh"))]
+    
+        pythonpath = os.pathsep.join([
+            str(ROOT_DIR / "testbench"),
+            str(ROOT_DIR / "verif"),
+            os.getenv("PYTHONPATH", ""),
+        ])
+    
+        extra_env = {
+            "PYTHONPATH": pythonpath,
+            "STIMULUS_JSON": os.environ["STIMULUS_JSON"],
+            "GENERIC_CONFIG_JSON": os.environ["GENERIC_CONFIG_JSON"],
+            "COCOTB_OUTPUT_DIR": os.environ.get("COCOTB_OUTPUT_DIR", ""),
+        }
+    
+        kwargs = dict(
+            toplevel=cfg["toplevel"],
+            module=cfg.get("module", "generic_cocotb"),
+            simulator=cfg.get("simulator", "ghdl"),
+            sim_build=cfg.get("build_dir", str(ROOT_DIR / "output" / "cocotb_build")),
+            extra_env=extra_env,
+        )
+        if vhdl:
+            kwargs["vhdl_sources"] = vhdl
+        if verilog:
+            kwargs["verilog_sources"] = verilog
+    
+>       run(**kwargs)
+E       SystemExit: Process ghdl terminated with error 1
+
+testbench\generic_runner.py:67: SystemExit
+------------------------------ Captured log call ------------------------------
+INFO     cocotb:simulator.py:295 Running command: ghdl -i --work=fifo_overflow C:\Users\narsi\Desktop\proje\vl_rf\rtl_dir\fifo.vhd C:\Users\narsi\Desktop\proje\vl_rf\rtl_dir\fir.vhd C:\Users\narsi\Desktop\proje\vl_rf\rtl_dir\gaussian_filter.vhd C:\Users\narsi\Desktop\proje\vl_rf\rtl_dir\SPI_FSM.vhd
+INFO     cocotb:simulator.py:295 Running command: ghdl -m --work=fifo_overflow fifo_overflow
+INFO     cocotb:simulator.py:295 Running command: ghdl -r --work=fifo_overflow fifo_overflow --vpi=C:\Users\narsi\miniconda3\envs\lenv\Lib\site-packages\cocotb\libs\cocotbvpi_ghdl.dll
+ERROR    cocotb:simulator.py:266 loading VPI module 'C:\Users\narsi\miniconda3\envs\lenv\Lib\site-packages\cocotb\libs\cocotbvpi_ghdl.dll'
+INFO     cocotb:simulator.py:266      -.--ns INFO     gpi                                ..mbed\gpi_embed.cpp:94   in _embed_init_python              Using Python 3.10.11 interpreter at C:\Users\narsi\miniconda3\envs\lenv\python.exe
+INFO     cocotb:simulator.py:266      -.--ns ERROR    gpi                                ..mbed\gpi_embed.cpp:155  in _embed_init_python              Unexpected sys.executable value (expected 'C:\Users\narsi\miniconda3\envs\lenv\python.exe', got 'C:\Users\narsi\AppData\Local\Microsoft\WinGet\Packages\ghdl.ghdl.ucrt64.mcode_Microsoft.Winget.Source_8wekyb3d8bbwe\bin\ghdl.exe')
+ERROR    cocotb:simulator.py:266 VPI module loaded!
+INFO     cocotb:simulator.py:266      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb                             Running on GHDL version 6.0.0 (6.0.0.r0.ge589c698c.dirty) [Dunoon edition]
+INFO     cocotb:simulator.py:266      0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb                             Seeding Python random module with 1789244843
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from C:\Users\narsi\miniconda3\envs\lenv\lib\site-packages\cocotb
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb                             Running tests
+INFO     cocotb:simulator.py:266      0.00ns INFO     cocotb.regression                  running generic_cocotb.generic_dut_test (1/1)
+INFO     cocotb:simulator.py:266                                                             Drive ``dut`` cycle-by-cycle from the stimulus transactions and record
+INFO     cocotb:simulator.py:266      0.00ns WARNING  py.warnings                        C:\Users\narsi\Desktop\proje\vl_rf\testbench\generic_cocotb.py:73: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+INFO     cocotb:simulator.py:266                                                           cocotb.start_soon(Clock(getattr(dut, clock), 10, units="ns").start())
+INFO     cocotb:simulator.py:266 ghdl:error: bound check failure at C:\Users\narsi\Desktop\proje\vl_rf\rtl_dir\fifo.vhd:48
+INFO     cocotb:simulator.py:266   instance: /fifo_overflow/P0
+INFO     cocotb:simulator.py:266    180.00ns WARNING  cocotb.regression                  generic_cocotb.generic_dut_test failed
+INFO     cocotb:simulator.py:266    180.00ns INFO     cocotb.regression                  *****************************************************************************************
+INFO     cocotb:simulator.py:266                                                         ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+INFO     cocotb:simulator.py:266                                                         *****************************************************************************************
+INFO     cocotb:simulator.py:266                                                         ** generic_cocotb.generic_dut_test   FAIL         180.00           0.03       6621.54  **
+INFO     cocotb:simulator.py:266                                                         *****************************************************************************************
+INFO     cocotb:simulator.py:266                                                         ** TESTS=1 PASS=0 FAIL=1 SKIP=0                   180.00           0.04       4414.77  **
+INFO     cocotb:simulator.py:266                                                         *****************************************************************************************
+INFO     cocotb:simulator.py:266 ghdl:error: simulation failed
+=========================== short test summary info ===========================
+FAILED testbench/generic_runner.py::test_generic_dut - SystemExit: Process gh...
+1 failed in 4.42s

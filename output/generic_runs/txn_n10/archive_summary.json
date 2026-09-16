@@ -1,0 +1,37 @@
+{
+  "__baseline__": {
+    "visits": 0,
+    "gens_since_improvement": 10,
+    "elite_score": null,
+    "elite_fitness": -Infinity,
+    "elite_stimulus_id": null
+  },
+  "7d81fa2fcc942cfd": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 5.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_000"
+  },
+  "5ba325d8cc49cd67": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_001"
+  },
+  "d55f8f3239b11231": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_001"
+  },
+  "2fe1e6ba37b894e2": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 6.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_015"
+  }
+}

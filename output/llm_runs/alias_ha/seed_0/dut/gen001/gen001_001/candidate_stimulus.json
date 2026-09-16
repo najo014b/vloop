@@ -1,0 +1,566 @@
+{
+  "stimulus_id": "gen001_001",
+  "target_bins": [],
+  "transactions": [
+    {
+      "cycle": 0,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 0,
+      "data_write": 65535
+    },
+    {
+      "cycle": 1,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 46930
+    },
+    {
+      "cycle": 2,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 1,
+      "data_write": 1
+    },
+    {
+      "cycle": 3,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 1,
+      "data_write": 1
+    },
+    {
+      "cycle": 4,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 0,
+      "data_write": 32768
+    },
+    {
+      "cycle": 5,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 34143
+    },
+    {
+      "cycle": 6,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 52274
+    },
+    {
+      "cycle": 7,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 32768
+    },
+    {
+      "cycle": 8,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 255
+    },
+    {
+      "cycle": 9,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 0,
+      "data_write": 64131
+    },
+    {
+      "cycle": 10,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 43614
+    },
+    {
+      "cycle": 11,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 43690
+    },
+    {
+      "cycle": 12,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 1,
+      "data_write": 255
+    },
+    {
+      "cycle": 13,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 255
+    },
+    {
+      "cycle": 14,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 51287
+    },
+    {
+      "cycle": 15,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 0,
+      "data_write": 54974
+    },
+    {
+      "cycle": 16,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 46840
+    },
+    {
+      "cycle": 17,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 0,
+      "data_write": 32768
+    },
+    {
+      "cycle": 18,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 15353
+    },
+    {
+      "cycle": 19,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 0,
+      "data_write": 0
+    },
+    {
+      "cycle": 20,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 65535
+    },
+    {
+      "cycle": 21,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 15688
+    },
+    {
+      "cycle": 22,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 1,
+      "data_write": 15210
+    },
+    {
+      "cycle": 23,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 24244
+    },
+    {
+      "cycle": 24,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 0,
+      "data_write": 8006
+    },
+    {
+      "cycle": 25,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 0,
+      "data_write": 9175
+    },
+    {
+      "cycle": 26,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 1,
+      "data_write": 255
+    },
+    {
+      "cycle": 27,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 0,
+      "data_write": 51285
+    },
+    {
+      "cycle": 28,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 61632
+    },
+    {
+      "cycle": 29,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 20736
+    },
+    {
+      "cycle": 30,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 65280
+    },
+    {
+      "cycle": 31,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 1,
+      "data_write": 40821
+    },
+    {
+      "cycle": 32,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 0
+    },
+    {
+      "cycle": 33,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 1,
+      "data_write": 36815
+    },
+    {
+      "cycle": 34,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 1,
+      "data_write": 32767
+    },
+    {
+      "cycle": 35,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 1,
+      "data_write": 43690
+    },
+    {
+      "cycle": 36,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 20981
+    },
+    {
+      "cycle": 37,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 1,
+      "data_write": 43690
+    },
+    {
+      "cycle": 38,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 6131
+    },
+    {
+      "cycle": 39,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 0,
+      "data_write": 255
+    },
+    {
+      "cycle": 40,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 0,
+      "data_write": 64825
+    },
+    {
+      "cycle": 41,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 43690
+    },
+    {
+      "cycle": 42,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 52666
+    },
+    {
+      "cycle": 43,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 0,
+      "data_write": 0
+    },
+    {
+      "cycle": 44,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 26019
+    },
+    {
+      "cycle": 45,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 0,
+      "data_write": 43690
+    },
+    {
+      "cycle": 46,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 1,
+      "data_write": 15175
+    },
+    {
+      "cycle": 47,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 1,
+      "data_write": 255
+    },
+    {
+      "cycle": 48,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 0,
+      "data_write": 32767
+    },
+    {
+      "cycle": 49,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 0,
+      "data_write": 64813
+    },
+    {
+      "cycle": 50,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 23368
+    },
+    {
+      "cycle": 51,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 255
+    },
+    {
+      "cycle": 52,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 12282
+    },
+    {
+      "cycle": 53,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 0,
+      "data_write": 255
+    },
+    {
+      "cycle": 54,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 16992
+    },
+    {
+      "cycle": 55,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 1,
+      "data_write": 6325
+    },
+    {
+      "cycle": 56,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 0,
+      "data_write": 32768
+    },
+    {
+      "cycle": 57,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 0,
+      "data_write": 65280
+    },
+    {
+      "cycle": 58,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 1
+    },
+    {
+      "cycle": 59,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 0,
+      "data_write": 255
+    },
+    {
+      "cycle": 60,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 0,
+      "data_write": 1
+    },
+    {
+      "cycle": 61,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 1
+    },
+    {
+      "cycle": 62,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 28475
+    },
+    {
+      "cycle": 63,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 1,
+      "data_write": 32767
+    },
+    {
+      "cycle": 64,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 0,
+      "data_write": 1
+    },
+    {
+      "cycle": 65,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 0,
+      "data_write": 43690
+    },
+    {
+      "cycle": 66,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 0,
+      "data_write": 28297
+    },
+    {
+      "cycle": 67,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 32768
+    },
+    {
+      "cycle": 68,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 1,
+      "data_write": 43690
+    },
+    {
+      "cycle": 69,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 65358
+    },
+    {
+      "cycle": 70,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 32768
+    },
+    {
+      "cycle": 71,
+      "syn_reset": 1,
+      "write": 0,
+      "read": 0,
+      "data_write": 20434
+    },
+    {
+      "cycle": 72,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 1
+    },
+    {
+      "cycle": 73,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 32767
+    },
+    {
+      "cycle": 74,
+      "syn_reset": 0,
+      "write": 1,
+      "read": 1,
+      "data_write": 19506
+    },
+    {
+      "cycle": 75,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 4406
+    },
+    {
+      "cycle": 76,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 1,
+      "data_write": 27014
+    },
+    {
+      "cycle": 77,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 1,
+      "data_write": 50930
+    },
+    {
+      "cycle": 78,
+      "syn_reset": 0,
+      "write": 0,
+      "read": 0,
+      "data_write": 39641
+    },
+    {
+      "cycle": 79,
+      "syn_reset": 1,
+      "write": 1,
+      "read": 0,
+      "data_write": 32767
+    }
+  ]
+}

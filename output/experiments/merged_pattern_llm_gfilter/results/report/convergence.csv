@@ -1,0 +1,6 @@
+strategy,stimuli_to_50pct,stimuli_to_80pct,stimuli_to_100pct,final_coverage_pct,generations_to_plateau,auc
+cdg_random,1 (50 txn),never,never,50.00,0,0.499
+ga_llm,1 (50 txn),never,never,50.00,0,0.499
+ga_random,1 (50 txn),never,never,50.00,0,0.499
+pso_llm,1 (50 txn),never,never,50.00,0,0.499
+pso_random,1 (50 txn),never,never,50.00,0,0.499

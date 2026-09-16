@@ -1,0 +1,6 @@
+strategy,natural_detection_rate,escalation_rate,escalation_success
+cdg_random,1.000,0.000,never
+ga_llm,1.000,0.000,never
+ga_random,1.000,0.000,never
+pso_llm,1.000,0.000,never
+pso_random,1.000,0.000,never

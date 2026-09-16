@@ -1,0 +1,4 @@
+v 4
+file / "C:\Users\narsi\Desktop\proje\vl_rf\verif\duts\gaussian_filter\gaussian_filter_golden\gaussian_filter_golden.vhd" "6d6b04d7551ddcfaac7abccab31d2da0e6eea4cf" "20260916032835.089":
+  entity gaussian_filter at 35( 1249) + 0 on 11;
+  architecture behavioral of gaussian_filter at 56( 1783) + 0 on 12;

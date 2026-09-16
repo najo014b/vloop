@@ -1,0 +1,23 @@
+ strategy      : ga
+ dut           : fifo  bins=12
+ budget        : 10 x 50 = 500 stimuli
+ run dir       : C:\Users\narsi\Desktop\proje\vl_rf\output\llm_runs\alias_ha\seed_0
+  [validator] rejected gen000_seed_001: required value data_write=255 never appears
+  [validator] rejected gen000_seed_002: required value data_write=255 never appears
+  [validator] rejected gen000_seed_003: required value data_write=255 never appears
+  [validator] rejected gen000_seed_005: required value data_write=255 never appears
+  [validator] rejected gen000_seed_006: required value data_write=255 never appears
+  [validator] rejected gen000_seed_007: required value data_write=255 never appears
+  [validator] rejected gen000_seed_008: required value data_write=255 never appears
+  [validator] rejected gen000_seed_009: required value data_write=255 never appears
+ gen 000 [combine] covered 11/12  bugs 10  classes 3  div 0.720
+ gen 001 [combine] covered 11/12  bugs 20  classes 3  div 0.746
+  [validator] rejected gen002_seed_000: required value data_write=255 never appears
+ gen 002 [combine] covered 11/12  bugs 30  classes 3  div 0.746
+  [validator] rejected gen003_seed_000: required value data_write=255 never appears
+ gen 003 [combine] covered 11/12  bugs 40  classes 3  div 0.754
+ gen 004 [combine] covered 12/12  bugs 50  classes 3  div 0.754
+ all 12 bins covered after 50 stimuli; stopping early
+ llm requests  : 14 (0 failed), tokens=47488
+
+ wrote C:\Users\narsi\Desktop\proje\vl_rf\output\llm_runs\alias_ha\seed_0\metrics.json

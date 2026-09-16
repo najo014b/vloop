@@ -1,0 +1,70 @@
+{
+  "generation": 0,
+  "stimuli_evaluated": 50,
+  "targeted_bins": [
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+  ],
+  "cycle_success_rate": {
+    "B1": 1.0,
+    "B2": 0.86,
+    "B3": 0.86,
+    "B4": 0.78
+  },
+  "newly_completed": [
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+  ],
+  "completed_bins": [
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+  ],
+  "target_bins_next": [],
+  "remaining_bins": [
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B11",
+    "B12"
+  ],
+  "cumulative_hit_counts": {
+    "B1": 50,
+    "B2": 43,
+    "B3": 43,
+    "B4": 39,
+    "B5": 39,
+    "B6": 4,
+    "B7": 11,
+    "B8": 43,
+    "B9": 43,
+    "B10": 50,
+    "B11": 46,
+    "B12": 49
+  },
+  "cycle_hit_counts": {
+    "B1": 50,
+    "B2": 43,
+    "B3": 43,
+    "B4": 39,
+    "B5": 39,
+    "B6": 4,
+    "B7": 11,
+    "B8": 43,
+    "B9": 43,
+    "B10": 50,
+    "B11": 46,
+    "B12": 49
+  },
+  "cycle_mismatches": 50,
+  "total_mismatches_so_far": 50,
+  "missed_this_cycle": []
+}

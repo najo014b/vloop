@@ -1,0 +1,72 @@
+[
+  {
+    "cycle": 0,
+    "source": "dut",
+    "data_read": -1,
+    "empty": 1,
+    "full": 0
+  },
+  {
+    "cycle": 1,
+    "source": "dut",
+    "data_read": -1,
+    "empty": 0,
+    "full": 0
+  },
+  {
+    "cycle": 2,
+    "source": "dut",
+    "data_read": -1,
+    "empty": 0,
+    "full": 0
+  },
+  {
+    "cycle": 3,
+    "source": "dut",
+    "data_read": -1,
+    "empty": 0,
+    "full": 0
+  },
+  {
+    "cycle": 4,
+    "source": "dut",
+    "data_read": 0,
+    "empty": 0,
+    "full": 0
+  },
+  {
+    "cycle": 5,
+    "source": "dut",
+    "data_read": 255,
+    "empty": 0,
+    "full": 0
+  },
+  {
+    "cycle": 6,
+    "source": "dut",
+    "data_read": 65535,
+    "empty": 0,
+    "full": 0
+  },
+  {
+    "cycle": 7,
+    "source": "dut",
+    "data_read": 1,
+    "empty": 0,
+    "full": 0
+  },
+  {
+    "cycle": 8,
+    "source": "dut",
+    "data_read": 0,
+    "empty": 0,
+    "full": 0
+  },
+  {
+    "cycle": 9,
+    "source": "dut",
+    "data_read": 0,
+    "empty": 0,
+    "full": 0
+  }
+]

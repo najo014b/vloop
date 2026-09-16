@@ -1,0 +1,7 @@
+strategy,seeds,final_coverage_pct,auc,defect_classes,cycle_bucketed_signatures,first_bug_at,first_bug_at_transactions
+cdg_llm,1,100.00,0.996,1,6,1,48
+cdg_random,1,91.67,0.913,1,1,1,48
+ga_llm,1,100.00,0.996,1,6,1,48
+ga_random,1,100.00,0.986,1,1,1,48
+pso_llm,1,100.00,0.997,2,7,1,48
+pso_random,1,91.67,0.913,1,1,1,48

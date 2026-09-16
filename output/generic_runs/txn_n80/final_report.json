@@ -1,0 +1,52 @@
+{
+  "stop_reason": "all_bins_completed",
+  "generations_run": 5,
+  "llm_calls": 5,
+  "total_bins": 12,
+  "total_mismatches": 3613,
+  "coverage_pct": 100.0,
+  "bin_hit_counts": {
+    "B1": 250,
+    "B2": 162,
+    "B3": 162,
+    "B4": 133,
+    "B5": 170,
+    "B6": 70,
+    "B7": 136,
+    "B8": 162,
+    "B9": 171,
+    "B10": 250,
+    "B11": 214,
+    "B12": 232
+  },
+  "bin_status": {
+    "B1": "COVERED",
+    "B2": "COVERED",
+    "B3": "COVERED",
+    "B4": "COVERED",
+    "B5": "COVERED",
+    "B6": "COVERED",
+    "B7": "COVERED",
+    "B8": "COVERED",
+    "B9": "COVERED",
+    "B10": "COVERED",
+    "B11": "COVERED",
+    "B12": "COVERED"
+  },
+  "completed_bins": [
+    "B1",
+    "B10",
+    "B11",
+    "B12",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+  ],
+  "never_completed_bins": [],
+  "uncovered_bins": []
+}

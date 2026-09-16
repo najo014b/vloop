@@ -1,0 +1,9 @@
+ strategy      : ga
+ dut           : fifo  bins=12
+ budget        : 5 x 50 = 250 stimuli
+ run dir       : C:\Users\narsi\Desktop\proje\vl_rf\output\llm_runs\alias_code\seed_0
+ gen 000 [combine] covered 12/12  bugs 5  classes 2  div 0.169
+ all 12 bins covered after 5 stimuli; stopping early
+ llm requests  : 5 (0 failed), tokens=37082
+
+ wrote C:\Users\narsi\Desktop\proje\vl_rf\output\llm_runs\alias_code\seed_0\metrics.json

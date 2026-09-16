@@ -1,0 +1,4 @@
+v 4
+file / "C:\Users\narsi\Desktop\proje\vl_rf\verif\duts\fifo\fifo_golden\fifo_golden.vhd" "71d6551265118c554f6c46e894f214bf0db49550" "20260916021433.072":
+  entity fifo at 22( 483) + 0 on 11;
+  architecture behavioral of fifo at 58( 1606) + 0 on 12;

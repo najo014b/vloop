@@ -1,0 +1,62 @@
+{
+  "F1": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F2": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F3": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F4": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F5": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F6": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F7": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F8": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F9": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F10": {
+    "total_hits": 119,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F11": {
+    "total_hits": 166,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  },
+  "F12": {
+    "total_hits": 500,
+    "clean_hits": 0,
+    "success_rate": 0.0
+  }
+}

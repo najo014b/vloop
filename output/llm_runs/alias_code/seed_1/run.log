@@ -1,0 +1,18 @@
+ strategy      : ga
+ dut           : fifo  bins=12
+ budget        : 10 x 50 = 500 stimuli
+ run dir       : C:\Users\narsi\Desktop\proje\vl_rf\output\llm_runs\alias_code\seed_1
+  [LLM] batch 0 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 1 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 2 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 3 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 4 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 5 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 6 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 7 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+  [LLM] batch 8 failed: ModelAPIError: Request timed out. <- APITimeoutError: Request timed out. <- ReadTimeout: ReadTimeout('')
+ gen 000 [combine] covered 12/12  bugs 10  classes 3  div 0.713
+ all 12 bins covered after 10 stimuli; stopping early
+ llm requests  : 11 (10 failed), tokens=8587
+
+ wrote C:\Users\narsi\Desktop\proje\vl_rf\output\llm_runs\alias_code\seed_1\metrics.json

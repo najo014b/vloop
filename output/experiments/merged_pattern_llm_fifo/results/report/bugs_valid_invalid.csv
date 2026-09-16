@@ -1,0 +1,7 @@
+method,stimuli_executed,total_bug_stimuli,valid_bug_stimuli,invalid_bug_stimuli,valid_mismatch_records,invalid_mismatch_records
+ga_llm,500,500,188,312,5336,312
+ga_random,500,500,466,34,21922,34
+pso_llm,500,500,490,10,19583,10
+pso_random,500,500,500,0,20057,0
+cdg_llm,500,500,489,11,15637,11
+cdg_random,500,500,489,11,15746,11

@@ -1,0 +1,6 @@
+strategy,defect_classes,mismatch_records,stimuli_with_a_mismatch,cycle_bucketed_signatures,stimuli_to_first_bug,mean_stimuli_per_defect_class,seeds_with_zero_bugs
+cdg_llm,5,47378,500,29,1 (50 txn),3.8 (190 txn),0
+cdg_random,5,47386,500,29,1 (50 txn),3.8 (190 txn),0
+ga_llm,4,43920,500,28,1 (50 txn),1 (50 txn),0
+ga_random,4,47247,500,28,1 (50 txn),1 (50 txn),0
+pso_llm,5,37475,500,29,1 (50 txn),3.8 (190 txn),0

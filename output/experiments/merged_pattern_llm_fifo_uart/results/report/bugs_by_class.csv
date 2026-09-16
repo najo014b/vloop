@@ -1,0 +1,13 @@
+arm,defect_class,stimuli_exposing,mismatch_records,first_found_at_stimulus,first_found_at_transaction,stimuli_executed
+ga_llm,tx_serial|output_mismatch,500,25005,1,64,500
+ga_llm,simulation_abort|dut_simulation_failure,0,0,,,500
+ga_random,tx_serial|output_mismatch,500,26906,1,64,500
+ga_random,simulation_abort|dut_simulation_failure,0,0,,,500
+pso_llm,tx_serial|output_mismatch,458,4040,1,64,500
+pso_llm,simulation_abort|dut_simulation_failure,0,0,,,500
+pso_random,tx_serial|output_mismatch,475,4654,1,64,500
+pso_random,simulation_abort|dut_simulation_failure,0,0,,,500
+cdg_llm,tx_serial|output_mismatch,500,28311,1,64,500
+cdg_llm,simulation_abort|dut_simulation_failure,0,0,,,500
+cdg_random,tx_serial|output_mismatch,500,28481,1,64,500
+cdg_random,simulation_abort|dut_simulation_failure,0,0,,,500

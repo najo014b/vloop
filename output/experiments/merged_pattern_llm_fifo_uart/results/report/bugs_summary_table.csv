@@ -1,0 +1,7 @@
+method,stimuli_executed,tx_serial_mismatch,simulator_aborts,classes_found_of_1,stimuli_until_all_1,transactions_until_all_1
+ga_llm,500,500,0,1,1,64
+ga_random,500,500,0,1,1,64
+pso_llm,500,458,0,1,1,64
+pso_random,500,475,0,1,1,64
+cdg_llm,500,500,0,1,1,64
+cdg_random,500,500,0,1,1,64

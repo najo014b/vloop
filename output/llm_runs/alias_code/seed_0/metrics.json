@@ -1,0 +1,168 @@
+{
+  "strategy": "ga",
+  "seed": 0,
+  "dut": "fifo",
+  "population_size": 5,
+  "generations": 50,
+  "stimuli_executed": 5,
+  "coverage_curve": [
+    [
+      1,
+      12
+    ],
+    [
+      2,
+      12
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      5,
+      12
+    ]
+  ],
+  "first_hit": {
+    "B1": 1,
+    "B2": 1,
+    "B3": 1,
+    "B4": 1,
+    "B5": 1,
+    "B6": 1,
+    "B7": 1,
+    "B8": 1,
+    "B9": 1,
+    "B10": 1,
+    "B11": 1,
+    "B12": 1
+  },
+  "final_coverage_pct": 100.0,
+  "zero_hit_bins": [],
+  "bin_category": {
+    "B1": "state_aware",
+    "B2": "corner_case",
+    "B3": "corner_case",
+    "B4": "corner_case",
+    "B5": "basic",
+    "B6": "corner_case",
+    "B7": "state_aware",
+    "B8": "corner_case",
+    "B9": "corner_case",
+    "B10": "state_aware",
+    "B11": "basic",
+    "B12": "basic"
+  },
+  "bugs_found": 5,
+  "distinct_bug_signatures": 3,
+  "stimuli_to_each_distinct_bug": {
+    "ce0cf7abdcaff86f": 1,
+    "4670105dc43dabb7": 2,
+    "065300c48c1599b8": 4
+  },
+  "distinct_defect_classes": 2,
+  "stimuli_to_each_defect_class": {
+    "unknown|dut_simulation_failure": 1,
+    "B5|post_assert_fail": 2
+  },
+  "defect_class_names": [
+    "B5|post_assert_fail",
+    "unknown|dut_simulation_failure"
+  ],
+  "mismatch_records": 7,
+  "first_bug_at": 1,
+  "per_stimulus": [
+    {
+      "n": 1,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_000",
+      "score": 12.0,
+      "fitness": 1.0,
+      "mismatches": 1,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 2,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_001",
+      "score": 12.0,
+      "fitness": 1.0,
+      "mismatches": 2,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 3,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_002",
+      "score": 12.0,
+      "fitness": 1.0,
+      "mismatches": 1,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 4,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_003",
+      "score": 12.0,
+      "fitness": 1.0,
+      "mismatches": 2,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 5,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_004",
+      "score": 12.0,
+      "fitness": 1.0,
+      "mismatches": 1,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    }
+  ],
+  "wall_clock_per_generation": [
+    40.653812408447266
+  ],
+  "diversity_per_generation": [
+    0.16874999999999998
+  ],
+  "escalation_semantics": "afl_havoc_switch (no force-debug mode in core)",
+  "llm_every_gen": true,
+  "stopped_early": true,
+  "stop_on_full_coverage": true,
+  "llm_model": "openai:alias-code",
+  "llm_generation_calls": 1,
+  "llm_usage": {
+    "model": "openai:alias-code",
+    "requests": 5,
+    "successful_requests": 5,
+    "failed_requests": 0,
+    "retry_rate": 0.0,
+    "seconds": 292.388,
+    "prompt_tokens": 4475,
+    "completion_tokens": 32607,
+    "total_tokens": 37082
+  },
+  "llm_validity": {
+    "llm_stimuli_accepted": 5,
+    "local_backfills": 0,
+    "valid_fraction": 1.0
+  },
+  "stimuli_to_full_coverage": 5,
+  "golden_format": "vhdl",
+  "dut_mode": "all",
+  "strategy_backend": null,
+  "generated_at": "2026-09-04T08:30:37"
+}

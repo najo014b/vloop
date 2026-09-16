@@ -1,0 +1,89 @@
+{
+  "_comment": "STEP 4 bin categorisation for the strategy comparison. Derived from the actual predicates in verif/duts/fifo/coverage.py (BINS + POST_ASSERTIONS), not from bin names. DEPTH = 32.",
+  "_definitions": {
+    "basic": "Satisfiable by a single transaction's own stimulus fields. No dependence on FIFO internal state and no required cycle history.",
+    "state_aware": "Predicate reads the previous response's internal state (empty / full / count), so it depends on where the FIFO already is - but any occupancy that reaches the state will do.",
+    "corner_case": "Needs a specific multi-cycle sequence to construct the state: driving occupancy to a boundary (0, 1, DEPTH-1, DEPTH) and then acting at exactly that point, or an overflow/underflow attempt that must be blocked."
+  },
+  "_dut": "fifo",
+  "_depth": 32,
+  "categories": {
+    "B1": {
+      "category": "state_aware",
+      "description": "write while FIFO empty",
+      "predicate": "write==1 and prev.empty==1 and prev.full==0",
+      "why": "Reads prev.empty/prev.full, but the empty state is where the FIFO starts after reset - reachable without constructing a sequence."
+    },
+    "B2": {
+      "category": "corner_case",
+      "description": "read while FIFO full",
+      "predicate": "read==1 and prev.full==1 and prev.empty==0",
+      "why": "Requires 32 net writes to reach full, then a read at exactly that point."
+    },
+    "B3": {
+      "category": "corner_case",
+      "description": "write when count == DEPTH-1 (fills to full)",
+      "predicate": "write==1 and prev.count==31 and prev.full==0",
+      "why": "Boundary crossing: occupancy driven to exactly 31, then a write. Has a post-assertion checking full asserts afterwards."
+    },
+    "B4": {
+      "category": "corner_case",
+      "description": "read when count == 1 (drains to empty)",
+      "predicate": "read==1 and prev.count==1 and prev.empty==0",
+      "why": "Boundary crossing in the other direction; post-assertion checks empty asserts afterwards."
+    },
+    "B5": {
+      "category": "basic",
+      "description": "simultaneous write and read",
+      "predicate": "write==1 and read==1",
+      "why": "Depends only on the stimulus fields of one transaction. No state read at all."
+    },
+    "B6": {
+      "category": "corner_case",
+      "description": "write while full (overflow attempt, must be blocked)",
+      "predicate": "write==1 and prev.full==1",
+      "why": "Overflow attempt at the DEPTH boundary; post-assertion checks count never exceeds DEPTH."
+    },
+    "B7": {
+      "category": "state_aware",
+      "description": "read while empty (underflow attempt, must be blocked)",
+      "predicate": "read==1 and prev.empty==1",
+      "why": "Underflow attempt, but empty is the post-reset state, so a read in the first cycles hits it without a constructed sequence. Post-assertion checks count never goes negative."
+    },
+    "B8": {
+      "category": "corner_case",
+      "description": "FIFO at full occupancy (count == DEPTH)",
+      "predicate": "prev.count==32",
+      "why": "Needs 32 net writes with no intervening drain - the deepest sequence requirement in the plan."
+    },
+    "B9": {
+      "category": "corner_case",
+      "description": "FIFO one below full (count == DEPTH-1)",
+      "predicate": "prev.count==31",
+      "why": "Same fill sequence as B8, one cycle earlier."
+    },
+    "B10": {
+      "category": "state_aware",
+      "description": "FIFO at count == 1",
+      "predicate": "prev.count==1",
+      "why": "Reads internal occupancy, but count==1 follows from a single write after reset."
+    },
+    "B11": {
+      "category": "basic",
+      "description": "write data 0x0000",
+      "predicate": "write==1 and data_write==0x0000",
+      "why": "Pure stimulus-field condition; 0x0000 is a declared schema corner and a mandatory value."
+    },
+    "B12": {
+      "category": "basic",
+      "description": "write data 0x00FF",
+      "predicate": "write==1 and data_write==0x00FF",
+      "why": "Pure stimulus-field condition; 0x00FF is a declared schema corner and a mandatory value."
+    }
+  },
+  "summary": {
+    "basic": ["B5", "B11", "B12"],
+    "state_aware": ["B1", "B7", "B10"],
+    "corner_case": ["B2", "B3", "B4", "B6", "B8", "B9"]
+  }
+}

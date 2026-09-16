@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1789529244" />
+    <testcase name="generic_dut_test" classname="generic_cocotb" file="C:\Users\narsi\Desktop\proje\vl_rf\testbench\generic_cocotb.py" lineno="34" time="0.03847217559814453" sim_time_ns="495.0" ratio_time="12866.441585483752" />
+  </testsuite>
+</testsuites>

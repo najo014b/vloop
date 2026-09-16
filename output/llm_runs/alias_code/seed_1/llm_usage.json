@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "model": "openai:alias-code",
+    "requests": 11,
+    "successful_requests": 1,
+    "failed_requests": 10,
+    "retry_rate": 0.9091,
+    "seconds": 1226.772,
+    "prompt_tokens": 911,
+    "completion_tokens": 7676,
+    "total_tokens": 8587
+  },
+  "requests": [
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 121.911,
+      "error": "Request timed out.",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 120.096,
+      "error": "Request timed out.",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 49.142,
+      "error": "status_code: 503, model_name: alias-code, body: upstream connect error or disconnect/reset before headers. reset reason: connection termination",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 120.02,
+      "error": "Request timed out.",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 120.101,
+      "error": "Request timed out.",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 120.164,
+      "error": "Request timed out.",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 120.124,
+      "error": "Request timed out.",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 120.099,
+      "error": "Request timed out.",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 120.11,
+      "error": "Request timed out.",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": false,
+      "seconds": 120.075,
+      "error": "Request timed out.",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 94.93,
+      "error": null,
+      "prompt_tokens": 911,
+      "completion_tokens": 7676,
+      "total_tokens": 8587
+    }
+  ]
+}

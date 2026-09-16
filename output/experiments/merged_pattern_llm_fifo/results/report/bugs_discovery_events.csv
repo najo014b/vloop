@@ -1,0 +1,16 @@
+method,stimulus,transaction,new_categories,valid_bugs_so_far,categories_found_so_far
+ga_llm,1,50,abort,0,1
+ga_llm,36,1800,data_read + empty,1,3
+ga_llm,37,1850,full,2,4
+ga_random,1,50,data_read + empty,1,2
+ga_random,15,750,abort,14,3
+ga_random,125,6250,full,112,4
+pso_llm,1,50,abort,0,1
+pso_llm,11,550,data_read,1,2
+pso_llm,12,600,empty,2,3
+pso_llm,434,21700,full,424,4
+pso_random,1,50,data_read + empty,1,2
+cdg_llm,1,50,abort,0,1
+cdg_llm,11,550,data_read + empty,1,3
+cdg_random,1,50,data_read + empty,1,2
+cdg_random,11,550,abort,10,3

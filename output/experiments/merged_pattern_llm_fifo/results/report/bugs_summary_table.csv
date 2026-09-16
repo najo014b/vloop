@@ -1,0 +1,7 @@
+method,stimuli_executed,data_read_mismatch,empty_flag_mismatch,full_flag_mismatch,simulator_aborts,classes_found_of_4,stimuli_until_all_4,transactions_until_all_4
+ga_llm,500,188,144,6,312,4,37,1850
+ga_random,500,466,461,2,34,4,125,6250
+pso_llm,500,490,416,1,10,4,434,21700
+pso_random,500,500,478,0,0,2,never,never
+cdg_llm,500,489,436,0,11,3,never,never
+cdg_random,500,489,436,0,11,3,never,never

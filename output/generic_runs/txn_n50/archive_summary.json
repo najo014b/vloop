@@ -1,0 +1,114 @@
+{
+  "__baseline__": {
+    "visits": 0,
+    "gens_since_improvement": 10,
+    "elite_score": null,
+    "elite_fitness": -Infinity,
+    "elite_stimulus_id": null
+  },
+  "ce0cf7abdcaff86f": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 11.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_000"
+  },
+  "8bca1c84b1fc6ce6": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "5ba325d8cc49cd67": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "1a8fd2c8c0772d5c": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "d55f8f3239b11231": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "7e23f19999ef1eab": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "f2a492597656a7cf": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "7d81fa2fcc942cfd": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "e25f9741f0870db6": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "d0a5d389da9d570d": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "f41fd83b793b6369": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "67e133c9474706ee": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "2fe1e6ba37b894e2": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "af3b13cc71f59532": {
+    "visits": 20,
+    "gens_since_improvement": 9,
+    "elite_score": 7.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen000_002"
+  },
+  "869f5a0c999a3710": {
+    "visits": 20,
+    "gens_since_improvement": 0,
+    "elite_score": 6.0,
+    "elite_fitness": 1.0,
+    "elite_stimulus_id": "gen009_025"
+  }
+}

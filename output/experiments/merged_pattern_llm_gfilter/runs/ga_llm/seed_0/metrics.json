@@ -1,0 +1,7710 @@
+{
+  "strategy": "ga_llm",
+  "seed": 0,
+  "dut": "gaussian_filter",
+  "population_size": 10,
+  "generations": 50,
+  "cycles": 50,
+  "stimuli_per_cycle": 10,
+  "max_target_bins": 4,
+  "cli_semantics": "run_generic",
+  "stimuli_executed": 500,
+  "num_transactions": 50,
+  "transactions_simulated": 25000,
+  "coverage_curve": [
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      14,
+      6
+    ],
+    [
+      15,
+      6
+    ],
+    [
+      16,
+      6
+    ],
+    [
+      17,
+      6
+    ],
+    [
+      18,
+      6
+    ],
+    [
+      19,
+      6
+    ],
+    [
+      20,
+      6
+    ],
+    [
+      21,
+      6
+    ],
+    [
+      22,
+      6
+    ],
+    [
+      23,
+      6
+    ],
+    [
+      24,
+      6
+    ],
+    [
+      25,
+      6
+    ],
+    [
+      26,
+      6
+    ],
+    [
+      27,
+      6
+    ],
+    [
+      28,
+      6
+    ],
+    [
+      29,
+      6
+    ],
+    [
+      30,
+      6
+    ],
+    [
+      31,
+      6
+    ],
+    [
+      32,
+      6
+    ],
+    [
+      33,
+      6
+    ],
+    [
+      34,
+      6
+    ],
+    [
+      35,
+      6
+    ],
+    [
+      36,
+      6
+    ],
+    [
+      37,
+      6
+    ],
+    [
+      38,
+      6
+    ],
+    [
+      39,
+      6
+    ],
+    [
+      40,
+      6
+    ],
+    [
+      41,
+      6
+    ],
+    [
+      42,
+      6
+    ],
+    [
+      43,
+      6
+    ],
+    [
+      44,
+      6
+    ],
+    [
+      45,
+      6
+    ],
+    [
+      46,
+      6
+    ],
+    [
+      47,
+      6
+    ],
+    [
+      48,
+      6
+    ],
+    [
+      49,
+      6
+    ],
+    [
+      50,
+      6
+    ],
+    [
+      51,
+      6
+    ],
+    [
+      52,
+      6
+    ],
+    [
+      53,
+      6
+    ],
+    [
+      54,
+      6
+    ],
+    [
+      55,
+      6
+    ],
+    [
+      56,
+      6
+    ],
+    [
+      57,
+      6
+    ],
+    [
+      58,
+      6
+    ],
+    [
+      59,
+      6
+    ],
+    [
+      60,
+      6
+    ],
+    [
+      61,
+      6
+    ],
+    [
+      62,
+      6
+    ],
+    [
+      63,
+      6
+    ],
+    [
+      64,
+      6
+    ],
+    [
+      65,
+      6
+    ],
+    [
+      66,
+      6
+    ],
+    [
+      67,
+      6
+    ],
+    [
+      68,
+      6
+    ],
+    [
+      69,
+      6
+    ],
+    [
+      70,
+      6
+    ],
+    [
+      71,
+      6
+    ],
+    [
+      72,
+      6
+    ],
+    [
+      73,
+      6
+    ],
+    [
+      74,
+      6
+    ],
+    [
+      75,
+      6
+    ],
+    [
+      76,
+      6
+    ],
+    [
+      77,
+      6
+    ],
+    [
+      78,
+      6
+    ],
+    [
+      79,
+      6
+    ],
+    [
+      80,
+      6
+    ],
+    [
+      81,
+      6
+    ],
+    [
+      82,
+      6
+    ],
+    [
+      83,
+      6
+    ],
+    [
+      84,
+      6
+    ],
+    [
+      85,
+      6
+    ],
+    [
+      86,
+      6
+    ],
+    [
+      87,
+      6
+    ],
+    [
+      88,
+      6
+    ],
+    [
+      89,
+      6
+    ],
+    [
+      90,
+      6
+    ],
+    [
+      91,
+      6
+    ],
+    [
+      92,
+      6
+    ],
+    [
+      93,
+      6
+    ],
+    [
+      94,
+      6
+    ],
+    [
+      95,
+      6
+    ],
+    [
+      96,
+      6
+    ],
+    [
+      97,
+      6
+    ],
+    [
+      98,
+      6
+    ],
+    [
+      99,
+      6
+    ],
+    [
+      100,
+      6
+    ],
+    [
+      101,
+      6
+    ],
+    [
+      102,
+      6
+    ],
+    [
+      103,
+      6
+    ],
+    [
+      104,
+      6
+    ],
+    [
+      105,
+      6
+    ],
+    [
+      106,
+      6
+    ],
+    [
+      107,
+      6
+    ],
+    [
+      108,
+      6
+    ],
+    [
+      109,
+      6
+    ],
+    [
+      110,
+      6
+    ],
+    [
+      111,
+      6
+    ],
+    [
+      112,
+      6
+    ],
+    [
+      113,
+      6
+    ],
+    [
+      114,
+      6
+    ],
+    [
+      115,
+      6
+    ],
+    [
+      116,
+      6
+    ],
+    [
+      117,
+      6
+    ],
+    [
+      118,
+      6
+    ],
+    [
+      119,
+      6
+    ],
+    [
+      120,
+      6
+    ],
+    [
+      121,
+      6
+    ],
+    [
+      122,
+      6
+    ],
+    [
+      123,
+      6
+    ],
+    [
+      124,
+      6
+    ],
+    [
+      125,
+      6
+    ],
+    [
+      126,
+      6
+    ],
+    [
+      127,
+      6
+    ],
+    [
+      128,
+      6
+    ],
+    [
+      129,
+      6
+    ],
+    [
+      130,
+      6
+    ],
+    [
+      131,
+      6
+    ],
+    [
+      132,
+      6
+    ],
+    [
+      133,
+      6
+    ],
+    [
+      134,
+      6
+    ],
+    [
+      135,
+      6
+    ],
+    [
+      136,
+      6
+    ],
+    [
+      137,
+      6
+    ],
+    [
+      138,
+      6
+    ],
+    [
+      139,
+      6
+    ],
+    [
+      140,
+      6
+    ],
+    [
+      141,
+      6
+    ],
+    [
+      142,
+      6
+    ],
+    [
+      143,
+      6
+    ],
+    [
+      144,
+      6
+    ],
+    [
+      145,
+      6
+    ],
+    [
+      146,
+      6
+    ],
+    [
+      147,
+      6
+    ],
+    [
+      148,
+      6
+    ],
+    [
+      149,
+      6
+    ],
+    [
+      150,
+      6
+    ],
+    [
+      151,
+      6
+    ],
+    [
+      152,
+      6
+    ],
+    [
+      153,
+      6
+    ],
+    [
+      154,
+      6
+    ],
+    [
+      155,
+      6
+    ],
+    [
+      156,
+      6
+    ],
+    [
+      157,
+      6
+    ],
+    [
+      158,
+      6
+    ],
+    [
+      159,
+      6
+    ],
+    [
+      160,
+      6
+    ],
+    [
+      161,
+      6
+    ],
+    [
+      162,
+      6
+    ],
+    [
+      163,
+      6
+    ],
+    [
+      164,
+      6
+    ],
+    [
+      165,
+      6
+    ],
+    [
+      166,
+      6
+    ],
+    [
+      167,
+      6
+    ],
+    [
+      168,
+      6
+    ],
+    [
+      169,
+      6
+    ],
+    [
+      170,
+      6
+    ],
+    [
+      171,
+      6
+    ],
+    [
+      172,
+      6
+    ],
+    [
+      173,
+      6
+    ],
+    [
+      174,
+      6
+    ],
+    [
+      175,
+      6
+    ],
+    [
+      176,
+      6
+    ],
+    [
+      177,
+      6
+    ],
+    [
+      178,
+      6
+    ],
+    [
+      179,
+      6
+    ],
+    [
+      180,
+      6
+    ],
+    [
+      181,
+      6
+    ],
+    [
+      182,
+      6
+    ],
+    [
+      183,
+      6
+    ],
+    [
+      184,
+      6
+    ],
+    [
+      185,
+      6
+    ],
+    [
+      186,
+      6
+    ],
+    [
+      187,
+      6
+    ],
+    [
+      188,
+      6
+    ],
+    [
+      189,
+      6
+    ],
+    [
+      190,
+      6
+    ],
+    [
+      191,
+      6
+    ],
+    [
+      192,
+      6
+    ],
+    [
+      193,
+      6
+    ],
+    [
+      194,
+      6
+    ],
+    [
+      195,
+      6
+    ],
+    [
+      196,
+      6
+    ],
+    [
+      197,
+      6
+    ],
+    [
+      198,
+      6
+    ],
+    [
+      199,
+      6
+    ],
+    [
+      200,
+      6
+    ],
+    [
+      201,
+      6
+    ],
+    [
+      202,
+      6
+    ],
+    [
+      203,
+      6
+    ],
+    [
+      204,
+      6
+    ],
+    [
+      205,
+      6
+    ],
+    [
+      206,
+      6
+    ],
+    [
+      207,
+      6
+    ],
+    [
+      208,
+      6
+    ],
+    [
+      209,
+      6
+    ],
+    [
+      210,
+      6
+    ],
+    [
+      211,
+      6
+    ],
+    [
+      212,
+      6
+    ],
+    [
+      213,
+      6
+    ],
+    [
+      214,
+      6
+    ],
+    [
+      215,
+      6
+    ],
+    [
+      216,
+      6
+    ],
+    [
+      217,
+      6
+    ],
+    [
+      218,
+      6
+    ],
+    [
+      219,
+      6
+    ],
+    [
+      220,
+      6
+    ],
+    [
+      221,
+      6
+    ],
+    [
+      222,
+      6
+    ],
+    [
+      223,
+      6
+    ],
+    [
+      224,
+      6
+    ],
+    [
+      225,
+      6
+    ],
+    [
+      226,
+      6
+    ],
+    [
+      227,
+      6
+    ],
+    [
+      228,
+      6
+    ],
+    [
+      229,
+      6
+    ],
+    [
+      230,
+      6
+    ],
+    [
+      231,
+      6
+    ],
+    [
+      232,
+      6
+    ],
+    [
+      233,
+      6
+    ],
+    [
+      234,
+      6
+    ],
+    [
+      235,
+      6
+    ],
+    [
+      236,
+      6
+    ],
+    [
+      237,
+      6
+    ],
+    [
+      238,
+      6
+    ],
+    [
+      239,
+      6
+    ],
+    [
+      240,
+      6
+    ],
+    [
+      241,
+      6
+    ],
+    [
+      242,
+      6
+    ],
+    [
+      243,
+      6
+    ],
+    [
+      244,
+      6
+    ],
+    [
+      245,
+      6
+    ],
+    [
+      246,
+      6
+    ],
+    [
+      247,
+      6
+    ],
+    [
+      248,
+      6
+    ],
+    [
+      249,
+      6
+    ],
+    [
+      250,
+      6
+    ],
+    [
+      251,
+      6
+    ],
+    [
+      252,
+      6
+    ],
+    [
+      253,
+      6
+    ],
+    [
+      254,
+      6
+    ],
+    [
+      255,
+      6
+    ],
+    [
+      256,
+      6
+    ],
+    [
+      257,
+      6
+    ],
+    [
+      258,
+      6
+    ],
+    [
+      259,
+      6
+    ],
+    [
+      260,
+      6
+    ],
+    [
+      261,
+      6
+    ],
+    [
+      262,
+      6
+    ],
+    [
+      263,
+      6
+    ],
+    [
+      264,
+      6
+    ],
+    [
+      265,
+      6
+    ],
+    [
+      266,
+      6
+    ],
+    [
+      267,
+      6
+    ],
+    [
+      268,
+      6
+    ],
+    [
+      269,
+      6
+    ],
+    [
+      270,
+      6
+    ],
+    [
+      271,
+      6
+    ],
+    [
+      272,
+      6
+    ],
+    [
+      273,
+      6
+    ],
+    [
+      274,
+      6
+    ],
+    [
+      275,
+      6
+    ],
+    [
+      276,
+      6
+    ],
+    [
+      277,
+      6
+    ],
+    [
+      278,
+      6
+    ],
+    [
+      279,
+      6
+    ],
+    [
+      280,
+      6
+    ],
+    [
+      281,
+      6
+    ],
+    [
+      282,
+      6
+    ],
+    [
+      283,
+      6
+    ],
+    [
+      284,
+      6
+    ],
+    [
+      285,
+      6
+    ],
+    [
+      286,
+      6
+    ],
+    [
+      287,
+      6
+    ],
+    [
+      288,
+      6
+    ],
+    [
+      289,
+      6
+    ],
+    [
+      290,
+      6
+    ],
+    [
+      291,
+      6
+    ],
+    [
+      292,
+      6
+    ],
+    [
+      293,
+      6
+    ],
+    [
+      294,
+      6
+    ],
+    [
+      295,
+      6
+    ],
+    [
+      296,
+      6
+    ],
+    [
+      297,
+      6
+    ],
+    [
+      298,
+      6
+    ],
+    [
+      299,
+      6
+    ],
+    [
+      300,
+      6
+    ],
+    [
+      301,
+      6
+    ],
+    [
+      302,
+      6
+    ],
+    [
+      303,
+      6
+    ],
+    [
+      304,
+      6
+    ],
+    [
+      305,
+      6
+    ],
+    [
+      306,
+      6
+    ],
+    [
+      307,
+      6
+    ],
+    [
+      308,
+      6
+    ],
+    [
+      309,
+      6
+    ],
+    [
+      310,
+      6
+    ],
+    [
+      311,
+      6
+    ],
+    [
+      312,
+      6
+    ],
+    [
+      313,
+      6
+    ],
+    [
+      314,
+      6
+    ],
+    [
+      315,
+      6
+    ],
+    [
+      316,
+      6
+    ],
+    [
+      317,
+      6
+    ],
+    [
+      318,
+      6
+    ],
+    [
+      319,
+      6
+    ],
+    [
+      320,
+      6
+    ],
+    [
+      321,
+      6
+    ],
+    [
+      322,
+      6
+    ],
+    [
+      323,
+      6
+    ],
+    [
+      324,
+      6
+    ],
+    [
+      325,
+      6
+    ],
+    [
+      326,
+      6
+    ],
+    [
+      327,
+      6
+    ],
+    [
+      328,
+      6
+    ],
+    [
+      329,
+      6
+    ],
+    [
+      330,
+      6
+    ],
+    [
+      331,
+      6
+    ],
+    [
+      332,
+      6
+    ],
+    [
+      333,
+      6
+    ],
+    [
+      334,
+      6
+    ],
+    [
+      335,
+      6
+    ],
+    [
+      336,
+      6
+    ],
+    [
+      337,
+      6
+    ],
+    [
+      338,
+      6
+    ],
+    [
+      339,
+      6
+    ],
+    [
+      340,
+      6
+    ],
+    [
+      341,
+      6
+    ],
+    [
+      342,
+      6
+    ],
+    [
+      343,
+      6
+    ],
+    [
+      344,
+      6
+    ],
+    [
+      345,
+      6
+    ],
+    [
+      346,
+      6
+    ],
+    [
+      347,
+      6
+    ],
+    [
+      348,
+      6
+    ],
+    [
+      349,
+      6
+    ],
+    [
+      350,
+      6
+    ],
+    [
+      351,
+      6
+    ],
+    [
+      352,
+      6
+    ],
+    [
+      353,
+      6
+    ],
+    [
+      354,
+      6
+    ],
+    [
+      355,
+      6
+    ],
+    [
+      356,
+      6
+    ],
+    [
+      357,
+      6
+    ],
+    [
+      358,
+      6
+    ],
+    [
+      359,
+      6
+    ],
+    [
+      360,
+      6
+    ],
+    [
+      361,
+      6
+    ],
+    [
+      362,
+      6
+    ],
+    [
+      363,
+      6
+    ],
+    [
+      364,
+      6
+    ],
+    [
+      365,
+      6
+    ],
+    [
+      366,
+      6
+    ],
+    [
+      367,
+      6
+    ],
+    [
+      368,
+      6
+    ],
+    [
+      369,
+      6
+    ],
+    [
+      370,
+      6
+    ],
+    [
+      371,
+      6
+    ],
+    [
+      372,
+      6
+    ],
+    [
+      373,
+      6
+    ],
+    [
+      374,
+      6
+    ],
+    [
+      375,
+      6
+    ],
+    [
+      376,
+      6
+    ],
+    [
+      377,
+      6
+    ],
+    [
+      378,
+      6
+    ],
+    [
+      379,
+      6
+    ],
+    [
+      380,
+      6
+    ],
+    [
+      381,
+      6
+    ],
+    [
+      382,
+      6
+    ],
+    [
+      383,
+      6
+    ],
+    [
+      384,
+      6
+    ],
+    [
+      385,
+      6
+    ],
+    [
+      386,
+      6
+    ],
+    [
+      387,
+      6
+    ],
+    [
+      388,
+      6
+    ],
+    [
+      389,
+      6
+    ],
+    [
+      390,
+      6
+    ],
+    [
+      391,
+      6
+    ],
+    [
+      392,
+      6
+    ],
+    [
+      393,
+      6
+    ],
+    [
+      394,
+      6
+    ],
+    [
+      395,
+      6
+    ],
+    [
+      396,
+      6
+    ],
+    [
+      397,
+      6
+    ],
+    [
+      398,
+      6
+    ],
+    [
+      399,
+      6
+    ],
+    [
+      400,
+      6
+    ],
+    [
+      401,
+      6
+    ],
+    [
+      402,
+      6
+    ],
+    [
+      403,
+      6
+    ],
+    [
+      404,
+      6
+    ],
+    [
+      405,
+      6
+    ],
+    [
+      406,
+      6
+    ],
+    [
+      407,
+      6
+    ],
+    [
+      408,
+      6
+    ],
+    [
+      409,
+      6
+    ],
+    [
+      410,
+      6
+    ],
+    [
+      411,
+      6
+    ],
+    [
+      412,
+      6
+    ],
+    [
+      413,
+      6
+    ],
+    [
+      414,
+      6
+    ],
+    [
+      415,
+      6
+    ],
+    [
+      416,
+      6
+    ],
+    [
+      417,
+      6
+    ],
+    [
+      418,
+      6
+    ],
+    [
+      419,
+      6
+    ],
+    [
+      420,
+      6
+    ],
+    [
+      421,
+      6
+    ],
+    [
+      422,
+      6
+    ],
+    [
+      423,
+      6
+    ],
+    [
+      424,
+      6
+    ],
+    [
+      425,
+      6
+    ],
+    [
+      426,
+      6
+    ],
+    [
+      427,
+      6
+    ],
+    [
+      428,
+      6
+    ],
+    [
+      429,
+      6
+    ],
+    [
+      430,
+      6
+    ],
+    [
+      431,
+      6
+    ],
+    [
+      432,
+      6
+    ],
+    [
+      433,
+      6
+    ],
+    [
+      434,
+      6
+    ],
+    [
+      435,
+      6
+    ],
+    [
+      436,
+      6
+    ],
+    [
+      437,
+      6
+    ],
+    [
+      438,
+      6
+    ],
+    [
+      439,
+      6
+    ],
+    [
+      440,
+      6
+    ],
+    [
+      441,
+      6
+    ],
+    [
+      442,
+      6
+    ],
+    [
+      443,
+      6
+    ],
+    [
+      444,
+      6
+    ],
+    [
+      445,
+      6
+    ],
+    [
+      446,
+      6
+    ],
+    [
+      447,
+      6
+    ],
+    [
+      448,
+      6
+    ],
+    [
+      449,
+      6
+    ],
+    [
+      450,
+      6
+    ],
+    [
+      451,
+      6
+    ],
+    [
+      452,
+      6
+    ],
+    [
+      453,
+      6
+    ],
+    [
+      454,
+      6
+    ],
+    [
+      455,
+      6
+    ],
+    [
+      456,
+      6
+    ],
+    [
+      457,
+      6
+    ],
+    [
+      458,
+      6
+    ],
+    [
+      459,
+      6
+    ],
+    [
+      460,
+      6
+    ],
+    [
+      461,
+      6
+    ],
+    [
+      462,
+      6
+    ],
+    [
+      463,
+      6
+    ],
+    [
+      464,
+      6
+    ],
+    [
+      465,
+      6
+    ],
+    [
+      466,
+      6
+    ],
+    [
+      467,
+      6
+    ],
+    [
+      468,
+      6
+    ],
+    [
+      469,
+      6
+    ],
+    [
+      470,
+      6
+    ],
+    [
+      471,
+      6
+    ],
+    [
+      472,
+      6
+    ],
+    [
+      473,
+      6
+    ],
+    [
+      474,
+      6
+    ],
+    [
+      475,
+      6
+    ],
+    [
+      476,
+      6
+    ],
+    [
+      477,
+      6
+    ],
+    [
+      478,
+      6
+    ],
+    [
+      479,
+      6
+    ],
+    [
+      480,
+      6
+    ],
+    [
+      481,
+      6
+    ],
+    [
+      482,
+      6
+    ],
+    [
+      483,
+      6
+    ],
+    [
+      484,
+      6
+    ],
+    [
+      485,
+      6
+    ],
+    [
+      486,
+      6
+    ],
+    [
+      487,
+      6
+    ],
+    [
+      488,
+      6
+    ],
+    [
+      489,
+      6
+    ],
+    [
+      490,
+      6
+    ],
+    [
+      491,
+      6
+    ],
+    [
+      492,
+      6
+    ],
+    [
+      493,
+      6
+    ],
+    [
+      494,
+      6
+    ],
+    [
+      495,
+      6
+    ],
+    [
+      496,
+      6
+    ],
+    [
+      497,
+      6
+    ],
+    [
+      498,
+      6
+    ],
+    [
+      499,
+      6
+    ],
+    [
+      500,
+      6
+    ]
+  ],
+  "first_hit": {
+    "B1": 1,
+    "B2": 1,
+    "B3": null,
+    "B4": null,
+    "B5": 1,
+    "B6": 1,
+    "B7": 1,
+    "B8": null,
+    "B9": null,
+    "B10": null,
+    "B11": 1,
+    "B12": null
+  },
+  "final_coverage_pct": 50.0,
+  "zero_hit_bins": [
+    "B3",
+    "B4",
+    "B8",
+    "B9",
+    "B10",
+    "B12"
+  ],
+  "bin_category": {
+    "B1": "state_aware",
+    "B2": "corner_case",
+    "B3": "corner_case",
+    "B4": "corner_case",
+    "B5": "basic",
+    "B6": "corner_case",
+    "B7": "state_aware",
+    "B8": "corner_case",
+    "B9": "corner_case",
+    "B10": "state_aware",
+    "B11": "basic",
+    "B12": "basic"
+  },
+  "bugs_found": 500,
+  "distinct_bug_signatures": 7,
+  "stimuli_to_each_distinct_bug": {
+    "74a5f5d56b71715b": 1,
+    "b8f4255d231c17ba": 1,
+    "d3d7e84e6e2b28e5": 1,
+    "848adfbb781262a8": 1,
+    "02ea7626d15f6930": 1,
+    "7f18135a9d83c26c": 1,
+    "f9f1fb2e4f23b38d": 1
+  },
+  "distinct_defect_classes": 1,
+  "stimuli_to_each_defect_class": {
+    "pixel_out|output_mismatch": 1
+  },
+  "defect_class_names": [
+    "pixel_out|output_mismatch"
+  ],
+  "mismatch_records": 15840,
+  "simulation_failures": 0,
+  "first_bug_at": 1,
+  "per_stimulus": [
+    {
+      "n": 1,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 2,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 3,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 4,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 5,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 6,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 7,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 8,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 9,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 3,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 10,
+      "generation": 0,
+      "stimulus_id": "gen000_seed_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 10,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 11,
+      "generation": 1,
+      "stimulus_id": "gen001_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 12,
+      "generation": 1,
+      "stimulus_id": "gen001_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 13,
+      "generation": 1,
+      "stimulus_id": "gen001_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 14,
+      "generation": 1,
+      "stimulus_id": "gen001_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 15,
+      "generation": 1,
+      "stimulus_id": "gen001_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 16,
+      "generation": 1,
+      "stimulus_id": "gen001_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 12,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 17,
+      "generation": 1,
+      "stimulus_id": "gen001_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 18,
+      "generation": 1,
+      "stimulus_id": "gen001_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 3,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 19,
+      "generation": 1,
+      "stimulus_id": "gen001_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 20,
+      "generation": 1,
+      "stimulus_id": "gen001_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 21,
+      "generation": 2,
+      "stimulus_id": "gen002_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 22,
+      "generation": 2,
+      "stimulus_id": "gen002_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 23,
+      "generation": 2,
+      "stimulus_id": "gen002_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 24,
+      "generation": 2,
+      "stimulus_id": "gen002_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 25,
+      "generation": 2,
+      "stimulus_id": "gen002_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 26,
+      "generation": 2,
+      "stimulus_id": "gen002_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 12,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 27,
+      "generation": 2,
+      "stimulus_id": "gen002_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 28,
+      "generation": 2,
+      "stimulus_id": "gen002_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 29,
+      "generation": 2,
+      "stimulus_id": "gen002_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 30,
+      "generation": 2,
+      "stimulus_id": "gen002_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 31,
+      "generation": 3,
+      "stimulus_id": "gen003_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 32,
+      "generation": 3,
+      "stimulus_id": "gen003_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 33,
+      "generation": 3,
+      "stimulus_id": "gen003_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 34,
+      "generation": 3,
+      "stimulus_id": "gen003_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 12,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 35,
+      "generation": 3,
+      "stimulus_id": "gen003_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 36,
+      "generation": 3,
+      "stimulus_id": "gen003_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 12,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 37,
+      "generation": 3,
+      "stimulus_id": "gen003_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 38,
+      "generation": 3,
+      "stimulus_id": "gen003_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 39,
+      "generation": 3,
+      "stimulus_id": "gen003_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 8,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 40,
+      "generation": 3,
+      "stimulus_id": "gen003_009",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 41,
+      "generation": 4,
+      "stimulus_id": "gen004_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 42,
+      "generation": 4,
+      "stimulus_id": "gen004_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 43,
+      "generation": 4,
+      "stimulus_id": "gen004_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 44,
+      "generation": 4,
+      "stimulus_id": "gen004_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 45,
+      "generation": 4,
+      "stimulus_id": "gen004_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 46,
+      "generation": 4,
+      "stimulus_id": "gen004_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 47,
+      "generation": 4,
+      "stimulus_id": "gen004_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 12,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 48,
+      "generation": 4,
+      "stimulus_id": "gen004_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 49,
+      "generation": 4,
+      "stimulus_id": "gen004_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 50,
+      "generation": 4,
+      "stimulus_id": "gen004_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 51,
+      "generation": 5,
+      "stimulus_id": "gen005_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 52,
+      "generation": 5,
+      "stimulus_id": "gen005_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 53,
+      "generation": 5,
+      "stimulus_id": "gen005_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 54,
+      "generation": 5,
+      "stimulus_id": "gen005_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 55,
+      "generation": 5,
+      "stimulus_id": "gen005_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 56,
+      "generation": 5,
+      "stimulus_id": "gen005_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 57,
+      "generation": 5,
+      "stimulus_id": "gen005_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 58,
+      "generation": 5,
+      "stimulus_id": "gen005_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 1,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 59,
+      "generation": 5,
+      "stimulus_id": "gen005_008",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 60,
+      "generation": 5,
+      "stimulus_id": "gen005_009",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 61,
+      "generation": 6,
+      "stimulus_id": "gen006_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 62,
+      "generation": 6,
+      "stimulus_id": "gen006_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 63,
+      "generation": 6,
+      "stimulus_id": "gen006_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 64,
+      "generation": 6,
+      "stimulus_id": "gen006_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 65,
+      "generation": 6,
+      "stimulus_id": "gen006_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 66,
+      "generation": 6,
+      "stimulus_id": "gen006_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 1,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 67,
+      "generation": 6,
+      "stimulus_id": "gen006_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 68,
+      "generation": 6,
+      "stimulus_id": "gen006_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 1,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 69,
+      "generation": 6,
+      "stimulus_id": "gen006_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 70,
+      "generation": 6,
+      "stimulus_id": "gen006_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 71,
+      "generation": 7,
+      "stimulus_id": "gen007_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 72,
+      "generation": 7,
+      "stimulus_id": "gen007_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 73,
+      "generation": 7,
+      "stimulus_id": "gen007_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 74,
+      "generation": 7,
+      "stimulus_id": "gen007_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 75,
+      "generation": 7,
+      "stimulus_id": "gen007_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 76,
+      "generation": 7,
+      "stimulus_id": "gen007_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 77,
+      "generation": 7,
+      "stimulus_id": "gen007_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 1,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 78,
+      "generation": 7,
+      "stimulus_id": "gen007_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 79,
+      "generation": 7,
+      "stimulus_id": "gen007_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 80,
+      "generation": 7,
+      "stimulus_id": "gen007_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 81,
+      "generation": 8,
+      "stimulus_id": "gen008_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 82,
+      "generation": 8,
+      "stimulus_id": "gen008_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 83,
+      "generation": 8,
+      "stimulus_id": "gen008_002",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 1,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 84,
+      "generation": 8,
+      "stimulus_id": "gen008_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 85,
+      "generation": 8,
+      "stimulus_id": "gen008_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 86,
+      "generation": 8,
+      "stimulus_id": "gen008_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 87,
+      "generation": 8,
+      "stimulus_id": "gen008_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 88,
+      "generation": 8,
+      "stimulus_id": "gen008_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 89,
+      "generation": 8,
+      "stimulus_id": "gen008_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 90,
+      "generation": 8,
+      "stimulus_id": "gen008_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 91,
+      "generation": 9,
+      "stimulus_id": "gen009_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 92,
+      "generation": 9,
+      "stimulus_id": "gen009_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 93,
+      "generation": 9,
+      "stimulus_id": "gen009_002",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 94,
+      "generation": 9,
+      "stimulus_id": "gen009_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 95,
+      "generation": 9,
+      "stimulus_id": "gen009_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 96,
+      "generation": 9,
+      "stimulus_id": "gen009_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 97,
+      "generation": 9,
+      "stimulus_id": "gen009_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 98,
+      "generation": 9,
+      "stimulus_id": "gen009_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 99,
+      "generation": 9,
+      "stimulus_id": "gen009_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 100,
+      "generation": 9,
+      "stimulus_id": "gen009_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 101,
+      "generation": 10,
+      "stimulus_id": "gen010_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 102,
+      "generation": 10,
+      "stimulus_id": "gen010_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 103,
+      "generation": 10,
+      "stimulus_id": "gen010_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 104,
+      "generation": 10,
+      "stimulus_id": "gen010_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 105,
+      "generation": 10,
+      "stimulus_id": "gen010_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 106,
+      "generation": 10,
+      "stimulus_id": "gen010_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 8,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 107,
+      "generation": 10,
+      "stimulus_id": "gen010_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 108,
+      "generation": 10,
+      "stimulus_id": "gen010_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 109,
+      "generation": 10,
+      "stimulus_id": "gen010_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 110,
+      "generation": 10,
+      "stimulus_id": "gen010_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 111,
+      "generation": 11,
+      "stimulus_id": "gen011_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 112,
+      "generation": 11,
+      "stimulus_id": "gen011_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 113,
+      "generation": 11,
+      "stimulus_id": "gen011_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 114,
+      "generation": 11,
+      "stimulus_id": "gen011_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 115,
+      "generation": 11,
+      "stimulus_id": "gen011_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 116,
+      "generation": 11,
+      "stimulus_id": "gen011_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 117,
+      "generation": 11,
+      "stimulus_id": "gen011_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 8,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 118,
+      "generation": 11,
+      "stimulus_id": "gen011_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 119,
+      "generation": 11,
+      "stimulus_id": "gen011_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 120,
+      "generation": 11,
+      "stimulus_id": "gen011_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 121,
+      "generation": 12,
+      "stimulus_id": "gen012_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 122,
+      "generation": 12,
+      "stimulus_id": "gen012_001",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 123,
+      "generation": 12,
+      "stimulus_id": "gen012_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 8,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 124,
+      "generation": 12,
+      "stimulus_id": "gen012_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 125,
+      "generation": 12,
+      "stimulus_id": "gen012_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 126,
+      "generation": 12,
+      "stimulus_id": "gen012_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 127,
+      "generation": 12,
+      "stimulus_id": "gen012_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 128,
+      "generation": 12,
+      "stimulus_id": "gen012_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 129,
+      "generation": 12,
+      "stimulus_id": "gen012_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 130,
+      "generation": 12,
+      "stimulus_id": "gen012_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 131,
+      "generation": 13,
+      "stimulus_id": "gen013_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 132,
+      "generation": 13,
+      "stimulus_id": "gen013_001",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 133,
+      "generation": 13,
+      "stimulus_id": "gen013_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 134,
+      "generation": 13,
+      "stimulus_id": "gen013_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 135,
+      "generation": 13,
+      "stimulus_id": "gen013_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 136,
+      "generation": 13,
+      "stimulus_id": "gen013_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 137,
+      "generation": 13,
+      "stimulus_id": "gen013_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 138,
+      "generation": 13,
+      "stimulus_id": "gen013_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 139,
+      "generation": 13,
+      "stimulus_id": "gen013_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 140,
+      "generation": 13,
+      "stimulus_id": "gen013_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 141,
+      "generation": 14,
+      "stimulus_id": "gen014_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 142,
+      "generation": 14,
+      "stimulus_id": "gen014_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 143,
+      "generation": 14,
+      "stimulus_id": "gen014_002",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 144,
+      "generation": 14,
+      "stimulus_id": "gen014_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 145,
+      "generation": 14,
+      "stimulus_id": "gen014_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 146,
+      "generation": 14,
+      "stimulus_id": "gen014_005",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 147,
+      "generation": 14,
+      "stimulus_id": "gen014_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 148,
+      "generation": 14,
+      "stimulus_id": "gen014_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 149,
+      "generation": 14,
+      "stimulus_id": "gen014_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 150,
+      "generation": 14,
+      "stimulus_id": "gen014_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 151,
+      "generation": 15,
+      "stimulus_id": "gen015_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 152,
+      "generation": 15,
+      "stimulus_id": "gen015_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 153,
+      "generation": 15,
+      "stimulus_id": "gen015_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 154,
+      "generation": 15,
+      "stimulus_id": "gen015_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 17,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 155,
+      "generation": 15,
+      "stimulus_id": "gen015_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 156,
+      "generation": 15,
+      "stimulus_id": "gen015_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 49,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 157,
+      "generation": 15,
+      "stimulus_id": "gen015_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 158,
+      "generation": 15,
+      "stimulus_id": "gen015_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 159,
+      "generation": 15,
+      "stimulus_id": "gen015_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 160,
+      "generation": 15,
+      "stimulus_id": "gen015_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 161,
+      "generation": 16,
+      "stimulus_id": "gen016_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 162,
+      "generation": 16,
+      "stimulus_id": "gen016_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 163,
+      "generation": 16,
+      "stimulus_id": "gen016_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 164,
+      "generation": 16,
+      "stimulus_id": "gen016_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 165,
+      "generation": 16,
+      "stimulus_id": "gen016_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 166,
+      "generation": 16,
+      "stimulus_id": "gen016_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 17,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 167,
+      "generation": 16,
+      "stimulus_id": "gen016_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 168,
+      "generation": 16,
+      "stimulus_id": "gen016_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 169,
+      "generation": 16,
+      "stimulus_id": "gen016_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 170,
+      "generation": 16,
+      "stimulus_id": "gen016_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 17,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 171,
+      "generation": 17,
+      "stimulus_id": "gen017_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 172,
+      "generation": 17,
+      "stimulus_id": "gen017_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 49,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 173,
+      "generation": 17,
+      "stimulus_id": "gen017_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 174,
+      "generation": 17,
+      "stimulus_id": "gen017_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 175,
+      "generation": 17,
+      "stimulus_id": "gen017_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 176,
+      "generation": 17,
+      "stimulus_id": "gen017_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 177,
+      "generation": 17,
+      "stimulus_id": "gen017_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 178,
+      "generation": 17,
+      "stimulus_id": "gen017_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 17,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 179,
+      "generation": 17,
+      "stimulus_id": "gen017_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 180,
+      "generation": 17,
+      "stimulus_id": "gen017_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 17,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 181,
+      "generation": 18,
+      "stimulus_id": "gen018_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 182,
+      "generation": 18,
+      "stimulus_id": "gen018_001",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 183,
+      "generation": 18,
+      "stimulus_id": "gen018_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 184,
+      "generation": 18,
+      "stimulus_id": "gen018_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 17,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 185,
+      "generation": 18,
+      "stimulus_id": "gen018_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 186,
+      "generation": 18,
+      "stimulus_id": "gen018_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 187,
+      "generation": 18,
+      "stimulus_id": "gen018_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 188,
+      "generation": 18,
+      "stimulus_id": "gen018_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 12,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 189,
+      "generation": 18,
+      "stimulus_id": "gen018_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 190,
+      "generation": 18,
+      "stimulus_id": "gen018_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 191,
+      "generation": 19,
+      "stimulus_id": "gen019_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 192,
+      "generation": 19,
+      "stimulus_id": "gen019_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 193,
+      "generation": 19,
+      "stimulus_id": "gen019_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 194,
+      "generation": 19,
+      "stimulus_id": "gen019_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 12,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 195,
+      "generation": 19,
+      "stimulus_id": "gen019_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 196,
+      "generation": 19,
+      "stimulus_id": "gen019_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 197,
+      "generation": 19,
+      "stimulus_id": "gen019_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 198,
+      "generation": 19,
+      "stimulus_id": "gen019_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 199,
+      "generation": 19,
+      "stimulus_id": "gen019_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 200,
+      "generation": 19,
+      "stimulus_id": "gen019_009",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 201,
+      "generation": 20,
+      "stimulus_id": "gen020_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 202,
+      "generation": 20,
+      "stimulus_id": "gen020_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 203,
+      "generation": 20,
+      "stimulus_id": "gen020_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 204,
+      "generation": 20,
+      "stimulus_id": "gen020_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 12,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 205,
+      "generation": 20,
+      "stimulus_id": "gen020_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 206,
+      "generation": 20,
+      "stimulus_id": "gen020_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 207,
+      "generation": 20,
+      "stimulus_id": "gen020_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 27,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 208,
+      "generation": 20,
+      "stimulus_id": "gen020_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 209,
+      "generation": 20,
+      "stimulus_id": "gen020_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 210,
+      "generation": 20,
+      "stimulus_id": "gen020_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 211,
+      "generation": 21,
+      "stimulus_id": "gen021_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 212,
+      "generation": 21,
+      "stimulus_id": "gen021_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 213,
+      "generation": 21,
+      "stimulus_id": "gen021_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 214,
+      "generation": 21,
+      "stimulus_id": "gen021_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 215,
+      "generation": 21,
+      "stimulus_id": "gen021_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 216,
+      "generation": 21,
+      "stimulus_id": "gen021_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 217,
+      "generation": 21,
+      "stimulus_id": "gen021_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 218,
+      "generation": 21,
+      "stimulus_id": "gen021_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 27,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 219,
+      "generation": 21,
+      "stimulus_id": "gen021_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 220,
+      "generation": 21,
+      "stimulus_id": "gen021_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 221,
+      "generation": 22,
+      "stimulus_id": "gen022_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 222,
+      "generation": 22,
+      "stimulus_id": "gen022_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 223,
+      "generation": 22,
+      "stimulus_id": "gen022_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 224,
+      "generation": 22,
+      "stimulus_id": "gen022_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 225,
+      "generation": 22,
+      "stimulus_id": "gen022_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 226,
+      "generation": 22,
+      "stimulus_id": "gen022_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 227,
+      "generation": 22,
+      "stimulus_id": "gen022_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 27,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 228,
+      "generation": 22,
+      "stimulus_id": "gen022_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 27,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 229,
+      "generation": 22,
+      "stimulus_id": "gen022_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 230,
+      "generation": 22,
+      "stimulus_id": "gen022_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 231,
+      "generation": 23,
+      "stimulus_id": "gen023_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 232,
+      "generation": 23,
+      "stimulus_id": "gen023_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 233,
+      "generation": 23,
+      "stimulus_id": "gen023_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 234,
+      "generation": 23,
+      "stimulus_id": "gen023_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 235,
+      "generation": 23,
+      "stimulus_id": "gen023_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 236,
+      "generation": 23,
+      "stimulus_id": "gen023_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 237,
+      "generation": 23,
+      "stimulus_id": "gen023_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 238,
+      "generation": 23,
+      "stimulus_id": "gen023_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 32,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 239,
+      "generation": 23,
+      "stimulus_id": "gen023_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 27,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 240,
+      "generation": 23,
+      "stimulus_id": "gen023_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 241,
+      "generation": 24,
+      "stimulus_id": "gen024_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 242,
+      "generation": 24,
+      "stimulus_id": "gen024_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 27,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 243,
+      "generation": 24,
+      "stimulus_id": "gen024_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 244,
+      "generation": 24,
+      "stimulus_id": "gen024_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 245,
+      "generation": 24,
+      "stimulus_id": "gen024_004",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 246,
+      "generation": 24,
+      "stimulus_id": "gen024_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 247,
+      "generation": 24,
+      "stimulus_id": "gen024_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 248,
+      "generation": 24,
+      "stimulus_id": "gen024_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 27,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 249,
+      "generation": 24,
+      "stimulus_id": "gen024_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 250,
+      "generation": 24,
+      "stimulus_id": "gen024_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 251,
+      "generation": 25,
+      "stimulus_id": "gen025_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 252,
+      "generation": 25,
+      "stimulus_id": "gen025_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 253,
+      "generation": 25,
+      "stimulus_id": "gen025_002",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 254,
+      "generation": 25,
+      "stimulus_id": "gen025_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 21,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 255,
+      "generation": 25,
+      "stimulus_id": "gen025_004",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 256,
+      "generation": 25,
+      "stimulus_id": "gen025_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 257,
+      "generation": 25,
+      "stimulus_id": "gen025_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 258,
+      "generation": 25,
+      "stimulus_id": "gen025_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 259,
+      "generation": 25,
+      "stimulus_id": "gen025_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 260,
+      "generation": 25,
+      "stimulus_id": "gen025_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 261,
+      "generation": 26,
+      "stimulus_id": "gen026_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 262,
+      "generation": 26,
+      "stimulus_id": "gen026_001",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 11,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 263,
+      "generation": 26,
+      "stimulus_id": "gen026_002",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 264,
+      "generation": 26,
+      "stimulus_id": "gen026_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 265,
+      "generation": 26,
+      "stimulus_id": "gen026_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 266,
+      "generation": 26,
+      "stimulus_id": "gen026_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 267,
+      "generation": 26,
+      "stimulus_id": "gen026_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 268,
+      "generation": 26,
+      "stimulus_id": "gen026_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 21,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 269,
+      "generation": 26,
+      "stimulus_id": "gen026_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 270,
+      "generation": 26,
+      "stimulus_id": "gen026_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 271,
+      "generation": 27,
+      "stimulus_id": "gen027_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 272,
+      "generation": 27,
+      "stimulus_id": "gen027_001",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 20,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 273,
+      "generation": 27,
+      "stimulus_id": "gen027_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 274,
+      "generation": 27,
+      "stimulus_id": "gen027_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 275,
+      "generation": 27,
+      "stimulus_id": "gen027_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 276,
+      "generation": 27,
+      "stimulus_id": "gen027_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 277,
+      "generation": 27,
+      "stimulus_id": "gen027_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 278,
+      "generation": 27,
+      "stimulus_id": "gen027_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 279,
+      "generation": 27,
+      "stimulus_id": "gen027_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 280,
+      "generation": 27,
+      "stimulus_id": "gen027_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 281,
+      "generation": 28,
+      "stimulus_id": "gen028_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 282,
+      "generation": 28,
+      "stimulus_id": "gen028_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 283,
+      "generation": 28,
+      "stimulus_id": "gen028_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 284,
+      "generation": 28,
+      "stimulus_id": "gen028_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 10,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 285,
+      "generation": 28,
+      "stimulus_id": "gen028_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 286,
+      "generation": 28,
+      "stimulus_id": "gen028_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 39,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 287,
+      "generation": 28,
+      "stimulus_id": "gen028_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 288,
+      "generation": 28,
+      "stimulus_id": "gen028_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 289,
+      "generation": 28,
+      "stimulus_id": "gen028_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 290,
+      "generation": 28,
+      "stimulus_id": "gen028_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 291,
+      "generation": 29,
+      "stimulus_id": "gen029_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 292,
+      "generation": 29,
+      "stimulus_id": "gen029_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 293,
+      "generation": 29,
+      "stimulus_id": "gen029_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 294,
+      "generation": 29,
+      "stimulus_id": "gen029_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 30,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 295,
+      "generation": 29,
+      "stimulus_id": "gen029_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 10,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 296,
+      "generation": 29,
+      "stimulus_id": "gen029_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 297,
+      "generation": 29,
+      "stimulus_id": "gen029_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 298,
+      "generation": 29,
+      "stimulus_id": "gen029_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 299,
+      "generation": 29,
+      "stimulus_id": "gen029_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 300,
+      "generation": 29,
+      "stimulus_id": "gen029_009",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 301,
+      "generation": 30,
+      "stimulus_id": "gen030_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 302,
+      "generation": 30,
+      "stimulus_id": "gen030_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 29,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 303,
+      "generation": 30,
+      "stimulus_id": "gen030_002",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 304,
+      "generation": 30,
+      "stimulus_id": "gen030_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 10,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 305,
+      "generation": 30,
+      "stimulus_id": "gen030_004",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 306,
+      "generation": 30,
+      "stimulus_id": "gen030_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 307,
+      "generation": 30,
+      "stimulus_id": "gen030_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 308,
+      "generation": 30,
+      "stimulus_id": "gen030_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 309,
+      "generation": 30,
+      "stimulus_id": "gen030_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 310,
+      "generation": 30,
+      "stimulus_id": "gen030_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 30,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 311,
+      "generation": 31,
+      "stimulus_id": "gen031_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 312,
+      "generation": 31,
+      "stimulus_id": "gen031_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 10,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 313,
+      "generation": 31,
+      "stimulus_id": "gen031_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 30,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 314,
+      "generation": 31,
+      "stimulus_id": "gen031_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 315,
+      "generation": 31,
+      "stimulus_id": "gen031_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 316,
+      "generation": 31,
+      "stimulus_id": "gen031_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 317,
+      "generation": 31,
+      "stimulus_id": "gen031_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 318,
+      "generation": 31,
+      "stimulus_id": "gen031_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 39,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 319,
+      "generation": 31,
+      "stimulus_id": "gen031_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 10,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 320,
+      "generation": 31,
+      "stimulus_id": "gen031_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 321,
+      "generation": 32,
+      "stimulus_id": "gen032_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 322,
+      "generation": 32,
+      "stimulus_id": "gen032_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 10,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 323,
+      "generation": 32,
+      "stimulus_id": "gen032_002",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 324,
+      "generation": 32,
+      "stimulus_id": "gen032_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 325,
+      "generation": 32,
+      "stimulus_id": "gen032_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 326,
+      "generation": 32,
+      "stimulus_id": "gen032_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 327,
+      "generation": 32,
+      "stimulus_id": "gen032_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 328,
+      "generation": 32,
+      "stimulus_id": "gen032_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 329,
+      "generation": 32,
+      "stimulus_id": "gen032_008",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 9,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 330,
+      "generation": 32,
+      "stimulus_id": "gen032_009",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 331,
+      "generation": 33,
+      "stimulus_id": "gen033_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 332,
+      "generation": 33,
+      "stimulus_id": "gen033_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 333,
+      "generation": 33,
+      "stimulus_id": "gen033_002",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 334,
+      "generation": 33,
+      "stimulus_id": "gen033_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 335,
+      "generation": 33,
+      "stimulus_id": "gen033_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 336,
+      "generation": 33,
+      "stimulus_id": "gen033_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 337,
+      "generation": 33,
+      "stimulus_id": "gen033_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 338,
+      "generation": 33,
+      "stimulus_id": "gen033_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 339,
+      "generation": 33,
+      "stimulus_id": "gen033_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 2,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 340,
+      "generation": 33,
+      "stimulus_id": "gen033_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 341,
+      "generation": 34,
+      "stimulus_id": "gen034_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 342,
+      "generation": 34,
+      "stimulus_id": "gen034_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 343,
+      "generation": 34,
+      "stimulus_id": "gen034_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 344,
+      "generation": 34,
+      "stimulus_id": "gen034_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 345,
+      "generation": 34,
+      "stimulus_id": "gen034_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 346,
+      "generation": 34,
+      "stimulus_id": "gen034_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 347,
+      "generation": 34,
+      "stimulus_id": "gen034_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 35,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 348,
+      "generation": 34,
+      "stimulus_id": "gen034_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 22,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 349,
+      "generation": 34,
+      "stimulus_id": "gen034_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 350,
+      "generation": 34,
+      "stimulus_id": "gen034_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 351,
+      "generation": 35,
+      "stimulus_id": "gen035_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 352,
+      "generation": 35,
+      "stimulus_id": "gen035_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 353,
+      "generation": 35,
+      "stimulus_id": "gen035_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 354,
+      "generation": 35,
+      "stimulus_id": "gen035_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 355,
+      "generation": 35,
+      "stimulus_id": "gen035_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 356,
+      "generation": 35,
+      "stimulus_id": "gen035_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 357,
+      "generation": 35,
+      "stimulus_id": "gen035_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 358,
+      "generation": 35,
+      "stimulus_id": "gen035_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 359,
+      "generation": 35,
+      "stimulus_id": "gen035_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 26,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 360,
+      "generation": 35,
+      "stimulus_id": "gen035_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 361,
+      "generation": 36,
+      "stimulus_id": "gen036_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 362,
+      "generation": 36,
+      "stimulus_id": "gen036_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 363,
+      "generation": 36,
+      "stimulus_id": "gen036_002",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 364,
+      "generation": 36,
+      "stimulus_id": "gen036_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 365,
+      "generation": 36,
+      "stimulus_id": "gen036_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 366,
+      "generation": 36,
+      "stimulus_id": "gen036_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 367,
+      "generation": 36,
+      "stimulus_id": "gen036_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 368,
+      "generation": 36,
+      "stimulus_id": "gen036_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 369,
+      "generation": 36,
+      "stimulus_id": "gen036_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 370,
+      "generation": 36,
+      "stimulus_id": "gen036_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 371,
+      "generation": 37,
+      "stimulus_id": "gen037_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 372,
+      "generation": 37,
+      "stimulus_id": "gen037_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 373,
+      "generation": 37,
+      "stimulus_id": "gen037_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 374,
+      "generation": 37,
+      "stimulus_id": "gen037_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 375,
+      "generation": 37,
+      "stimulus_id": "gen037_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 49,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 376,
+      "generation": 37,
+      "stimulus_id": "gen037_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 43,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 377,
+      "generation": 37,
+      "stimulus_id": "gen037_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 378,
+      "generation": 37,
+      "stimulus_id": "gen037_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 379,
+      "generation": 37,
+      "stimulus_id": "gen037_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 380,
+      "generation": 37,
+      "stimulus_id": "gen037_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 381,
+      "generation": 38,
+      "stimulus_id": "gen038_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 382,
+      "generation": 38,
+      "stimulus_id": "gen038_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 383,
+      "generation": 38,
+      "stimulus_id": "gen038_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 384,
+      "generation": 38,
+      "stimulus_id": "gen038_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 385,
+      "generation": 38,
+      "stimulus_id": "gen038_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 386,
+      "generation": 38,
+      "stimulus_id": "gen038_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 387,
+      "generation": 38,
+      "stimulus_id": "gen038_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 388,
+      "generation": 38,
+      "stimulus_id": "gen038_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 389,
+      "generation": 38,
+      "stimulus_id": "gen038_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 34,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 390,
+      "generation": 38,
+      "stimulus_id": "gen038_009",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 391,
+      "generation": 39,
+      "stimulus_id": "gen039_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 392,
+      "generation": 39,
+      "stimulus_id": "gen039_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 393,
+      "generation": 39,
+      "stimulus_id": "gen039_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 394,
+      "generation": 39,
+      "stimulus_id": "gen039_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 33,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 395,
+      "generation": 39,
+      "stimulus_id": "gen039_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 27,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 396,
+      "generation": 39,
+      "stimulus_id": "gen039_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 397,
+      "generation": 39,
+      "stimulus_id": "gen039_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 45,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 398,
+      "generation": 39,
+      "stimulus_id": "gen039_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 10,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 399,
+      "generation": 39,
+      "stimulus_id": "gen039_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 400,
+      "generation": 39,
+      "stimulus_id": "gen039_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 401,
+      "generation": 40,
+      "stimulus_id": "gen040_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 402,
+      "generation": 40,
+      "stimulus_id": "gen040_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 403,
+      "generation": 40,
+      "stimulus_id": "gen040_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 404,
+      "generation": 40,
+      "stimulus_id": "gen040_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 6,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 405,
+      "generation": 40,
+      "stimulus_id": "gen040_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 406,
+      "generation": 40,
+      "stimulus_id": "gen040_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 33,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 407,
+      "generation": 40,
+      "stimulus_id": "gen040_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 408,
+      "generation": 40,
+      "stimulus_id": "gen040_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 8,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 409,
+      "generation": 40,
+      "stimulus_id": "gen040_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 410,
+      "generation": 40,
+      "stimulus_id": "gen040_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 411,
+      "generation": 41,
+      "stimulus_id": "gen041_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 412,
+      "generation": 41,
+      "stimulus_id": "gen041_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 413,
+      "generation": 41,
+      "stimulus_id": "gen041_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 14,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 414,
+      "generation": 41,
+      "stimulus_id": "gen041_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 33,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 415,
+      "generation": 41,
+      "stimulus_id": "gen041_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 416,
+      "generation": 41,
+      "stimulus_id": "gen041_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 8,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 417,
+      "generation": 41,
+      "stimulus_id": "gen041_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 418,
+      "generation": 41,
+      "stimulus_id": "gen041_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 419,
+      "generation": 41,
+      "stimulus_id": "gen041_008",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 7,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 420,
+      "generation": 41,
+      "stimulus_id": "gen041_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 421,
+      "generation": 42,
+      "stimulus_id": "gen042_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 422,
+      "generation": 42,
+      "stimulus_id": "gen042_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 33,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 423,
+      "generation": 42,
+      "stimulus_id": "gen042_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 33,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 424,
+      "generation": 42,
+      "stimulus_id": "gen042_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 425,
+      "generation": 42,
+      "stimulus_id": "gen042_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 426,
+      "generation": 42,
+      "stimulus_id": "gen042_005",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 5,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 427,
+      "generation": 42,
+      "stimulus_id": "gen042_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 33,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 428,
+      "generation": 42,
+      "stimulus_id": "gen042_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 429,
+      "generation": 42,
+      "stimulus_id": "gen042_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 430,
+      "generation": 42,
+      "stimulus_id": "gen042_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 431,
+      "generation": 43,
+      "stimulus_id": "gen043_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 432,
+      "generation": 43,
+      "stimulus_id": "gen043_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 433,
+      "generation": 43,
+      "stimulus_id": "gen043_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 434,
+      "generation": 43,
+      "stimulus_id": "gen043_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 33,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 435,
+      "generation": 43,
+      "stimulus_id": "gen043_004",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 436,
+      "generation": 43,
+      "stimulus_id": "gen043_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 437,
+      "generation": 43,
+      "stimulus_id": "gen043_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 438,
+      "generation": 43,
+      "stimulus_id": "gen043_007",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 5,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 439,
+      "generation": 43,
+      "stimulus_id": "gen043_008",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 440,
+      "generation": 43,
+      "stimulus_id": "gen043_009",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 5,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 441,
+      "generation": 44,
+      "stimulus_id": "gen044_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 442,
+      "generation": 44,
+      "stimulus_id": "gen044_001",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 443,
+      "generation": 44,
+      "stimulus_id": "gen044_002",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 444,
+      "generation": 44,
+      "stimulus_id": "gen044_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 445,
+      "generation": 44,
+      "stimulus_id": "gen044_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 446,
+      "generation": 44,
+      "stimulus_id": "gen044_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 447,
+      "generation": 44,
+      "stimulus_id": "gen044_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 448,
+      "generation": 44,
+      "stimulus_id": "gen044_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 43,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 449,
+      "generation": 44,
+      "stimulus_id": "gen044_008",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 5,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 450,
+      "generation": 44,
+      "stimulus_id": "gen044_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 451,
+      "generation": 45,
+      "stimulus_id": "gen045_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 452,
+      "generation": 45,
+      "stimulus_id": "gen045_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 453,
+      "generation": 45,
+      "stimulus_id": "gen045_002",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 454,
+      "generation": 45,
+      "stimulus_id": "gen045_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 455,
+      "generation": 45,
+      "stimulus_id": "gen045_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 456,
+      "generation": 45,
+      "stimulus_id": "gen045_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 457,
+      "generation": 45,
+      "stimulus_id": "gen045_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 458,
+      "generation": 45,
+      "stimulus_id": "gen045_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 459,
+      "generation": 45,
+      "stimulus_id": "gen045_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 30,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 460,
+      "generation": 45,
+      "stimulus_id": "gen045_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 461,
+      "generation": 46,
+      "stimulus_id": "gen046_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 462,
+      "generation": 46,
+      "stimulus_id": "gen046_001",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 30,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 463,
+      "generation": 46,
+      "stimulus_id": "gen046_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 41,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 464,
+      "generation": 46,
+      "stimulus_id": "gen046_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 465,
+      "generation": 46,
+      "stimulus_id": "gen046_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 466,
+      "generation": 46,
+      "stimulus_id": "gen046_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 467,
+      "generation": 46,
+      "stimulus_id": "gen046_006",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 468,
+      "generation": 46,
+      "stimulus_id": "gen046_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 8,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 469,
+      "generation": 46,
+      "stimulus_id": "gen046_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 30,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 470,
+      "generation": 46,
+      "stimulus_id": "gen046_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 471,
+      "generation": 47,
+      "stimulus_id": "gen047_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 472,
+      "generation": 47,
+      "stimulus_id": "gen047_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 473,
+      "generation": 47,
+      "stimulus_id": "gen047_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 474,
+      "generation": 47,
+      "stimulus_id": "gen047_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 475,
+      "generation": 47,
+      "stimulus_id": "gen047_004",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 476,
+      "generation": 47,
+      "stimulus_id": "gen047_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 477,
+      "generation": 47,
+      "stimulus_id": "gen047_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 41,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 478,
+      "generation": 47,
+      "stimulus_id": "gen047_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 479,
+      "generation": 47,
+      "stimulus_id": "gen047_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 480,
+      "generation": 47,
+      "stimulus_id": "gen047_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 481,
+      "generation": 48,
+      "stimulus_id": "gen048_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 482,
+      "generation": 48,
+      "stimulus_id": "gen048_001",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 26,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 483,
+      "generation": 48,
+      "stimulus_id": "gen048_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 41,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 484,
+      "generation": 48,
+      "stimulus_id": "gen048_003",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 485,
+      "generation": 48,
+      "stimulus_id": "gen048_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 486,
+      "generation": 48,
+      "stimulus_id": "gen048_005",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 487,
+      "generation": 48,
+      "stimulus_id": "gen048_006",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 488,
+      "generation": 48,
+      "stimulus_id": "gen048_007",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 489,
+      "generation": 48,
+      "stimulus_id": "gen048_008",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 490,
+      "generation": 48,
+      "stimulus_id": "gen048_009",
+      "score": 4.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 491,
+      "generation": 49,
+      "stimulus_id": "gen049_000",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 492,
+      "generation": 49,
+      "stimulus_id": "gen049_001",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 493,
+      "generation": 49,
+      "stimulus_id": "gen049_002",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 494,
+      "generation": 49,
+      "stimulus_id": "gen049_003",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 41,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 495,
+      "generation": 49,
+      "stimulus_id": "gen049_004",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 496,
+      "generation": 49,
+      "stimulus_id": "gen049_005",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 41,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 497,
+      "generation": 49,
+      "stimulus_id": "gen049_006",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 50,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 498,
+      "generation": 49,
+      "stimulus_id": "gen049_007",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 4,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 499,
+      "generation": 49,
+      "stimulus_id": "gen049_008",
+      "score": 5.0,
+      "fitness": 1.0,
+      "mismatches": 26,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    },
+    {
+      "n": 500,
+      "generation": 49,
+      "stimulus_id": "gen049_009",
+      "score": 6.0,
+      "fitness": 1.0,
+      "mismatches": 15,
+      "escalated": false,
+      "detected_naturally": true,
+      "detected_after_escalation": false
+    }
+  ],
+  "wall_clock_per_generation": [
+    119.26375365257263,
+    102.69324278831482,
+    95.84296298027039,
+    125.75905418395996,
+    110.32255816459656,
+    109.25675106048584,
+    115.95985007286072,
+    103.18388271331787,
+    99.68689703941345,
+    104.35484004020691,
+    95.85629081726074,
+    90.9735460281372,
+    96.8490195274353,
+    98.64493227005005,
+    91.45608162879944,
+    96.64991879463196,
+    99.60129928588867,
+    91.15989685058594,
+    94.87684416770935,
+    101.38864326477051,
+    91.0287389755249,
+    92.57001042366028,
+    99.65495276451111,
+    93.1665301322937,
+    85.08492875099182,
+    83.3516674041748,
+    81.838543176651,
+    79.18310904502869,
+    80.20842862129211,
+    84.71657228469849,
+    79.78357100486755,
+    77.57441282272339,
+    78.73331499099731,
+    80.40061736106873,
+    73.1371738910675,
+    72.51118397712708,
+    83.28155303001404,
+    78.94302105903625,
+    72.64585876464844,
+    73.95436143875122,
+    85.63191223144531,
+    84.68415880203247,
+    79.8719048500061,
+    88.51158165931702,
+    89.47490286827087,
+    79.7297146320343,
+    73.27395939826965,
+    82.57036876678467,
+    77.30480575561523,
+    72.53004479408264
+  ],
+  "diversity_per_generation": [
+    0.39244444444444454,
+    0.36977777777777787,
+    0.3857777777777778,
+    0.36622222222222217,
+    0.3764444444444445,
+    0.3360000000000001,
+    0.3697777777777778,
+    0.3591111111111112,
+    0.32755555555555566,
+    0.33377777777777784,
+    0.34844444444444445,
+    0.3395555555555556,
+    0.3520000000000001,
+    0.3315555555555556,
+    0.34666666666666673,
+    0.33733333333333343,
+    0.34044444444444444,
+    0.35688888888888887,
+    0.35911111111111127,
+    0.32622222222222236,
+    0.3355555555555556,
+    0.3675555555555557,
+    0.31866666666666676,
+    0.3422222222222223,
+    0.2648888888888889,
+    0.3164444444444445,
+    0.3431111111111111,
+    0.2968888888888889,
+    0.2644444444444445,
+    0.27688888888888885,
+    0.2231111111111111,
+    0.26977777777777784,
+    0.2457777777777778,
+    0.25466666666666676,
+    0.28133333333333344,
+    0.27599999999999997,
+    0.26799999999999996,
+    0.2591111111111112,
+    0.23422222222222228,
+    0.25422222222222224,
+    0.28444444444444444,
+    0.256,
+    0.2515555555555556,
+    0.27688888888888896,
+    0.29866666666666664,
+    0.29066666666666674,
+    0.3324444444444445,
+    0.3311111111111111,
+    0.3368888888888889,
+    0.2733333333333334
+  ],
+  "escalation_semantics": "afl_havoc_switch (no force-debug mode in core)",
+  "llm_every_gen": false,
+  "seed_mode": "pattern",
+  "stopped_early": false,
+  "stop_on_full_coverage": false,
+  "llm_model": "openai:alias-code",
+  "llm_generation_calls": 1,
+  "llm_usage": {
+    "model": "openai:alias-code",
+    "requests": 12,
+    "successful_requests": 12,
+    "failed_requests": 0,
+    "retry_rate": 0.0,
+    "seconds": 353.78,
+    "prompt_tokens": 8144,
+    "completion_tokens": 39196,
+    "total_tokens": 47340
+  },
+  "llm_validity": {
+    "llm_stimuli_accepted": 12,
+    "local_backfills": 0,
+    "valid_fraction": 1.0
+  },
+  "stimuli_to_full_coverage": null,
+  "golden_format": "vhdl",
+  "dut_mode": "all",
+  "strategy_backend": null,
+  "generated_at": "2026-09-15T07:16:01",
+  "source_experiment": "exp_20260915_055457",
+  "source_strategy": "ga"
+}

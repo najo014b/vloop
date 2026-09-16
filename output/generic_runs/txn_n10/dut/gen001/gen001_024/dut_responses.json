@@ -1,0 +1,72 @@
+[
+  {
+    "cycle": 0,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 1
+  },
+  {
+    "cycle": 1,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 0
+  },
+  {
+    "cycle": 2,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 0
+  },
+  {
+    "cycle": 3,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 0
+  },
+  {
+    "cycle": 4,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 0
+  },
+  {
+    "cycle": 5,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 0
+  },
+  {
+    "cycle": 6,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 0
+  },
+  {
+    "cycle": 7,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 0
+  },
+  {
+    "cycle": 8,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 1
+  },
+  {
+    "cycle": 9,
+    "source": "dut",
+    "tx_serial": 1,
+    "fifo_full": 0,
+    "fifo_empty": 0
+  }
+]

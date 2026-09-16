@@ -1,0 +1,54 @@
+[
+  {
+    "generation": 0,
+    "best_score": 11.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [
+      "B6"
+    ],
+    "diversity": 0.09698979591836739,
+    "mode": "combine",
+    "niche_count": 1
+  },
+  {
+    "generation": 1,
+    "best_score": 12.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [],
+    "diversity": 0.30653061224489725,
+    "mode": "combine",
+    "niche_count": 20
+  },
+  {
+    "generation": 2,
+    "best_score": 12.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [],
+    "diversity": 0.44608163265306144,
+    "mode": "combine",
+    "niche_count": 21
+  },
+  {
+    "generation": 3,
+    "best_score": 12.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [],
+    "diversity": 0.38360204081632604,
+    "mode": "combine",
+    "niche_count": 21
+  },
+  {
+    "generation": 4,
+    "best_score": 12.0,
+    "best_fitness": 1.0,
+    "best_mismatches": 1,
+    "missed_bins": [],
+    "diversity": 0.35714285714285643,
+    "mode": "combine",
+    "niche_count": 21
+  }
+]

@@ -1,0 +1,45 @@
+\begin{table}[htp]
+\centering\small
+\caption{FIFO coverage plan, per-bin hit rate, and convergence summary across stimulus lengths $N$. A dash marks a bin that cannot fire at that length: occupancy moves by at most one per transaction, so the bins at the DEPTH = 32 boundary are out of reach in short stimuli (a best-case probe first reached every bin at $N = 35$). Hit rates are percentages of the stimuli each run executed, which differ because a run that retires every bin stops early. Every run used one seed. Every run found its first bug at stimulus~1. Every run covered 100\% of the bins reachable at its length.}
+\label{tab:coverplan_txn}
+\begin{tabular}{llp{4.6cm}rrrrr}
+\toprule
+Bin & Category & Bin description & \multicolumn{5}{c}{$N$ transactions per stimulus} \\
+\cmidrule(lr){4-8}
+ & & & 10 & 20 & 50 & 80 & 100 \\
+\midrule
+\multicolumn{8}{l}{\emph{Hit rate (\% of stimuli executed)}} \\
+\addlinespace[2pt]
+B5 & basic & simultaneous write and read & 100.0 & 71.8 & 68.0 & 68.0 & 92.7 \\
+B11 & basic & write data 0x0000 & 77.6 & 82.0 & 86.0 & 85.6 & 97.3 \\
+B12 & basic & write data 0x00FF & 96.8 & 99.4 & 96.8 & 92.8 & 99.3 \\
+B1 & state\_aware & write while FIFO empty & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+B7 & state\_aware & read while empty (underflow attempt, must be blocked) & 26.6 & 28.4 & 57.2 & 54.4 & 50.0 \\
+B10 & state\_aware & FIFO at count == 1 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+B2 & corner\_case & read while FIFO full & \textemdash & \textemdash & 37.0 & 64.8 & 93.3 \\
+B3 & corner\_case & write when count == DEPTH-1 (fills to full) & \textemdash & \textemdash & 37.0 & 64.8 & 93.3 \\
+B4 & corner\_case & read when count == 1 (drains to empty) & 46.4 & 54.8 & 56.0 & 53.2 & 80.0 \\
+B6 & corner\_case & write while full (overflow attempt, must be blocked) & \textemdash & \textemdash & 18.0 & 28.0 & 50.0 \\
+B8 & corner\_case & FIFO at full occupancy (count == DEPTH) & \textemdash & \textemdash & 37.0 & 64.8 & 93.3 \\
+B9 & corner\_case & FIFO one below full (count == DEPTH-1) & \textemdash & \textemdash & 38.2 & 68.4 & 94.7 \\
+\midrule
+\multicolumn{8}{l}{\emph{Coverage reached}} \\
+\addlinespace[2pt]
+\multicolumn{3}{l}{Bins reachable at this length} & 7 & 7 & 12 & 12 & 12 \\
+\multicolumn{3}{l}{Bins unreachable at this length} & 5 & 5 & 0 & 0 & 0 \\
+\multicolumn{3}{l}{Bins covered} & 7 & 7 & 12 & 12 & 12 \\
+\multicolumn{3}{l}{Coverage of the full plan (\%)} & 58.3 & 58.3 & 100.0 & 100.0 & 100.0 \\
+\multicolumn{3}{l}{AUC per stimulus} & 0.582 & 0.582 & 0.998 & 0.993 & 0.993 \\
+\midrule
+\multicolumn{8}{l}{\emph{Cost of reaching it}} \\
+\addlinespace[2pt]
+\multicolumn{3}{l}{Stimuli to the 7 common bins} & 2 & 2 & 1 & 2 & 1 \\
+\multicolumn{3}{l}{Transactions to the 7 common bins} & 20 & 40 & 50 & 160 & 100 \\
+\multicolumn{3}{l}{Stimuli to all reachable bins} & 2 & 2 & 2 & 6 & 3 \\
+\multicolumn{3}{l}{Transactions to all reachable bins} & 20 & 40 & 100 & 480 & 300 \\
+\multicolumn{3}{l}{Stimuli executed} & 500 & 500 & 500 & 250 & 150 \\
+\multicolumn{3}{l}{Transactions simulated} & 5000 & 10000 & 25000 & 20000 & 15000 \\
+\addlinespace[2pt]\multicolumn{8}{l}{\footnotesize Dashed bins: B2, B3, B6, B8, B9.} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,20 @@
+{
+  "stop_reason": "generation_limit",
+  "total_bins": 12,
+  "bins_hit": 12,
+  "uncovered_bins": [],
+  "bin_hit_counts": {
+    "B1": 500,
+    "B2": 185,
+    "B3": 185,
+    "B4": 280,
+    "B5": 340,
+    "B6": 90,
+    "B7": 286,
+    "B8": 185,
+    "B9": 191,
+    "B10": 500,
+    "B11": 430,
+    "B12": 484
+  }
+}

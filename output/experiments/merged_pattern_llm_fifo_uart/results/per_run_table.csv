@@ -1,0 +1,7 @@
+strategy,seed,stimuli,transactions_per_stimulus,transactions_simulated,final_coverage_pct,auc,bugs,defect_classes,cycle_bucketed_signatures,first_bug_at,first_bug_at_transactions,zero_hit_bins
+cdg_llm,0,500,64,32000,100.00,0.9966,500,1,8,1,64,0
+cdg_random,0,500,64,32000,100.00,0.9980,500,1,8,1,64,0
+ga_llm,0,500,64,32000,100.00,0.9970,500,1,8,1,64,0
+ga_random,0,500,64,32000,100.00,0.9980,500,1,8,1,64,0
+pso_llm,0,500,64,32000,100.00,0.9966,458,1,8,1,64,0
+pso_random,0,500,64,32000,100.00,0.9980,475,1,8,1,64,0

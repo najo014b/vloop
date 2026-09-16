@@ -1,0 +1,60 @@
+{
+  "summary": {
+    "model": "openai:alias-code",
+    "requests": 5,
+    "successful_requests": 5,
+    "failed_requests": 0,
+    "retry_rate": 0.0,
+    "seconds": 292.388,
+    "prompt_tokens": 4475,
+    "completion_tokens": 32607,
+    "total_tokens": 37082
+  },
+  "requests": [
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 42.606,
+      "error": null,
+      "prompt_tokens": 895,
+      "completion_tokens": 4583,
+      "total_tokens": 5478
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 57.773,
+      "error": null,
+      "prompt_tokens": 895,
+      "completion_tokens": 6594,
+      "total_tokens": 7489
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 49.328,
+      "error": null,
+      "prompt_tokens": 895,
+      "completion_tokens": 5545,
+      "total_tokens": 6440
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 84.279,
+      "error": null,
+      "prompt_tokens": 895,
+      "completion_tokens": 9327,
+      "total_tokens": 10222
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 58.403,
+      "error": null,
+      "prompt_tokens": 895,
+      "completion_tokens": 6558,
+      "total_tokens": 7453
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "stop_reason": "all_bins_completed",
+  "total_bins": 12,
+  "bins_hit": 12,
+  "uncovered_bins": [],
+  "bin_hit_counts": {
+    "B1": 150,
+    "B2": 140,
+    "B3": 140,
+    "B4": 120,
+    "B5": 139,
+    "B6": 75,
+    "B7": 75,
+    "B8": 140,
+    "B9": 142,
+    "B10": 150,
+    "B11": 146,
+    "B12": 149
+  }
+}

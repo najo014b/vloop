@@ -1,0 +1,21 @@
+{
+  "name": "spc_fsm",
+  "rtl_dir": "../../../rtl_dir",
+  "toplevel": "SPC_FSM_wfsm",
+  "cocotb_module": "generic_cocotb",
+  "simulator": "ghdl",
+  "num_transactions": 50,
+  "clock_signal": "clk",
+  "input_signal_map": {
+    "rst": "rst",
+    "req": "req",
+    "ready": "ready",
+    "data_in": "data_in"
+  },
+  "output_signal_map": {
+    "ack": "ack",
+    "busy": "busy",
+    "done": "done",
+    "data_out": "data_out"
+  }
+}

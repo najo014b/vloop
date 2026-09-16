@@ -1,0 +1,7 @@
+method,stimulus,transaction,new_categories,valid_bugs_so_far,categories_found_so_far
+ga_llm,1,64,tx_serial,1,1
+ga_random,1,64,tx_serial,1,1
+pso_llm,1,64,tx_serial,1,1
+pso_random,1,64,tx_serial,1,1
+cdg_llm,1,64,tx_serial,1,1
+cdg_random,1,64,tx_serial,1,1

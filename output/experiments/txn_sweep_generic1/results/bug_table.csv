@@ -1,0 +1,6 @@
+num_transactions,stimuli_executed,transactions_simulated,mismatch_records,output_mismatch,dut_simulation_failure,stimuli_with_output_mismatch,stimuli_with_abort,records_per_1000_txn,functional_records_per_1000_txn,distinct_defect_classes,functional_defect_classes,class:data_read|output_mismatch,class:empty|output_mismatch,class:simulation_abort|dut_simulation_failure
+10,500,5000,2623,2623,0,500,0,524.60,524.60,2,2,2192,431,0
+20,500,10000,4440,4440,0,500,0,444.00,444.00,2,2,3679,761,0
+50,500,25000,8970,8682,288,212,288,358.80,347.28,3,2,6912,1770,288
+80,250,20000,3613,3409,204,46,204,180.65,170.45,3,2,2960,449,204
+100,150,15000,150,0,150,0,150,10.00,0.00,1,0,0,0,150

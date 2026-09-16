@@ -1,0 +1,141 @@
+{
+  "summary": {
+    "model": "openai:alias-ha",
+    "requests": 14,
+    "successful_requests": 14,
+    "failed_requests": 0,
+    "retry_rate": 0.0,
+    "seconds": 431.081,
+    "prompt_tokens": 11438,
+    "completion_tokens": 36050,
+    "total_tokens": 47488
+  },
+  "requests": [
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 33.771,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 32.065,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 30.014,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 29.488,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 30.508,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 30.084,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 32.166,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 31.431,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 31.126,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 29.597,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 29.707,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 29.868,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 31.64,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    },
+    {
+      "agent": "single",
+      "ok": true,
+      "seconds": 29.616,
+      "error": null,
+      "prompt_tokens": 817,
+      "completion_tokens": 2575,
+      "total_tokens": 3392
+    }
+  ]
+}

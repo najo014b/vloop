@@ -1,0 +1,7 @@
+strategy,category,coverage_pct,mean_stimuli_to_first_hit,seeds_category_fully_covered
+cdg_llm,basic,100,2.2 (104 txn),1
+cdg_random,basic,91.7,2.2 (105 txn),0
+ga_llm,basic,100,2.3 (112 txn),1
+ga_random,basic,100,7 (336 txn),1
+pso_llm,basic,100,1.7 (80 txn),1
+pso_random,basic,91.7,1.9 (92 txn),0
